@@ -88,7 +88,13 @@ Do it as soon as the deploy finishes:
    ```
    expected: `cache-control: max-age=31536000`, `content-type: image/webp`
 
-3. Open the homepage and the tappe page: news articles (`.md`) and photos (`.webp`) must load.
+   ```bash
+   curl -sI https://www.corrineiborghi.it/public/fonts/rubik-400.woff2 | grep -i "cache-control\|content-type"
+   ```
+   expected: `cache-control: max-age=31536000`, `content-type: font/woff2`
+
+3. Open the homepage and the tappe page: news articles (`.md`) and photos (`.webp`) must load, and the
+   text must be in the site fonts (Rubik, with headings in Bitter), not in the browser's default ones.
 
 ## History
 

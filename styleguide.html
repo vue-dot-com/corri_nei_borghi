@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    styleguide.html — living reference of the design system: every token and every shared
+    component on one page. For the developer, not for visitors: noindex, not in sitemap.xml,
+    not linked from the site. Open it after a change to tokens.css, style.css or chrome.css.
+    Loads: src/javascript/core/components.js (navbar, sponsor, footer), src/javascript/styleguide.js.
+    Rules behind what is shown here: docs/DESIGN_SYSTEM.md.
+    No year and no edition in this file: it is not rewritten by tools/new-year.py.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Style guide - Corri nei Borghi</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="public/images/logos/favicon.ico"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="public/style/tokens.css" />
+    <link rel="stylesheet" href="public/style/style.css?v=2" />
+    <link rel="stylesheet" href="public/style/chrome.css" />
+    <style>
+      /* Layout of this page only */
+      .sg-section {
+        margin-bottom: var(--space-8);
+      }
+      .sg-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+        gap: var(--space-3);
+      }
+      .sg-swatch {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 5.5rem;
+        padding: var(--space-3);
+        font-size: var(--text-xs);
+        border: 1px solid var(--cnb-line);
+        border-radius: var(--radius-sm);
+      }
+      .sg-sample {
+        padding: var(--space-2) var(--space-3);
+        font-weight: 500;
+      }
+      .sg-maroon {
+        padding: var(--space-5);
+        color: var(--cnb-white);
+        background-color: var(--cnb-red);
+        border-radius: var(--radius);
+      }
+      .sg-box {
+        display: grid;
+        place-items: center;
+        height: 5rem;
+        font-size: var(--text-xs);
+        background-color: var(--cnb-white);
+        border: 1px solid var(--cnb-line);
+      }
+      .sg-space {
+        height: 1rem;
+        background-color: var(--cnb-orange);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <main role="main" class="container container-main">
+      <p class="cnb-kicker">Corri nei Borghi</p>
+      <h1>Style guide</h1>
+      <p class="lead">
+        Every token of <code>tokens.css</code> and every shared component of
+        <code>style.css</code> and <code>chrome.css</code>. The navbar above, the
+        sponsor band and the footer below are the real ones.
+      </p>
+
+      <section class="sg-section">
+        <h2>Colours</h2>
+        <h3 class="h5">Brand and neutrals</h3>
+        <div class="sg-grid mb-4">
+          <div class="sg-swatch" data-token="--cnb-red"></div>
+          <div class="sg-swatch" data-token="--cnb-red-flyer"></div>
+          <div class="sg-swatch" data-token="--cnb-orange"></div>
+          <div class="sg-swatch" data-token="--cnb-gold"></div>
+          <div class="sg-swatch" data-token="--cnb-white"></div>
+          <div class="sg-swatch" data-token="--cnb-ink"></div>
+          <div class="sg-swatch" data-token="--cnb-surface"></div>
+          <div class="sg-swatch" data-token="--cnb-line"></div>
+          <div class="sg-swatch" data-token="--cnb-muted"></div>
+        </div>
+        <h3 class="h5">Maroon scale</h3>
+        <div class="sg-grid mb-4">
+          <div class="sg-swatch" data-token="--cnb-red-100"></div>
+          <div class="sg-swatch" data-token="--cnb-red-200"></div>
+          <div class="sg-swatch" data-token="--cnb-red-300"></div>
+          <div class="sg-swatch" data-token="--cnb-red-400"></div>
+          <div class="sg-swatch" data-token="--cnb-red-500"></div>
+          <div class="sg-swatch" data-token="--cnb-red-600"></div>
+          <div class="sg-swatch" data-token="--cnb-red-700"></div>
+          <div class="sg-swatch" data-token="--cnb-red-800"></div>
+          <div class="sg-swatch" data-token="--cnb-red-900"></div>
+        </div>
+        <h3 class="h5">Orange scale</h3>
+        <div class="sg-grid mb-4">
+          <div class="sg-swatch" data-token="--cnb-orange-100"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-200"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-300"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-400"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-500"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-600"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-700"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-800"></div>
+          <div class="sg-swatch" data-token="--cnb-orange-900"></div>
+        </div>
+        <h3 class="h5">Peace flag</h3>
+        <div class="sg-grid mb-3">
+          <div class="sg-swatch" data-token="--cnb-flag-1"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-2"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-3"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-4"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-5"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-6"></div>
+          <div class="sg-swatch" data-token="--cnb-flag-7"></div>
+        </div>
+        <p class="mb-1"><code>.cnb-flag-strip</code></p>
+        <div class="cnb-flag-strip mb-4"></div>
+        <p class="mb-1"><code>--cnb-hero-overlay</code> over a photo</p>
+        <div
+          style="
+            height: 12rem;
+            border-radius: var(--radius);
+            background:
+              var(--cnb-hero-overlay),
+              url(public/images/contatti.webp) center / cover;
+          "
+        ></div>
+      </section>
+
+      <section class="sg-section">
+        <h2>Contrast</h2>
+        <p>
+          Ratios computed by the page from the tokens. A pair that is not in this
+          table, or that fails here, is not used for text.
+        </p>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Pair</th>
+                <th>Sample</th>
+                <th>Ratio</th>
+                <th>WCAG</th>
+                <th>Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-fg="--cnb-white" data-bg="--cnb-red">
+                <td>white on maroon</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text</td>
+              </tr>
+              <tr data-fg="--cnb-gold" data-bg="--cnb-red">
+                <td>gold on maroon</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text, icons</td>
+              </tr>
+              <tr data-fg="--cnb-red" data-bg="--cnb-gold">
+                <td>maroon on gold</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text (date pin)</td>
+              </tr>
+              <tr data-fg="--cnb-ink" data-bg="--cnb-orange">
+                <td>ink on orange</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text (main button)</td>
+              </tr>
+              <tr data-fg="--cnb-red" data-bg="--cnb-surface">
+                <td>maroon on surface</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text (headings, links)</td>
+              </tr>
+              <tr data-fg="--cnb-ink" data-bg="--cnb-surface">
+                <td>ink on surface</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>any text (body)</td>
+              </tr>
+              <tr data-fg="--cnb-orange" data-bg="--cnb-red">
+                <td>orange on maroon</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td>large display text only (24 px, or 19 px bold)</td>
+              </tr>
+              <tr data-fg="--cnb-white" data-bg="--cnb-orange">
+                <td>white on orange</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td><strong>never for text</strong></td>
+              </tr>
+              <tr data-fg="--cnb-orange" data-bg="--cnb-white">
+                <td>orange on white</td>
+                <td><span class="sg-sample">Tappe</span></td>
+                <td class="sg-ratio"></td>
+                <td class="sg-level"></td>
+                <td><strong>never for text</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2>Typography</h2>
+        <div class="row g-4 align-items-center mb-4">
+          <div class="col-md-3">
+            <img
+              src="public/images/logos/corri_nei_borghi.webp"
+              class="img-fluid"
+              alt="Logo Corri nei Borghi"
+            />
+          </div>
+          <div class="col-md-9">
+            <p class="cnb-kicker">.cnb-kicker — Rubik 700</p>
+            <p class="cnb-display text-cnb-red mb-0" lang="it">Corri nei Borghi</p>
+            <p class="mb-0"><code>.cnb-display</code> — Bitter 800, beside the logo</p>
+          </div>
+        </div>
+        <h1 lang="it">h1 — Una tappa tira l'altra</h1>
+        <h2 lang="it">h2 — Una tappa tira l'altra</h2>
+        <h3 lang="it">h3 — Una tappa tira l'altra</h3>
+        <h4 lang="it">h4 — Una tappa tira l'altra</h4>
+        <h5 lang="it">h5 — Una tappa tira l'altra</h5>
+        <h6 lang="it">h6 — Una tappa tira l'altra</h6>
+        <p class="lead" lang="it">
+          .lead — Otto eventi nella medio-alta Val Seriana, dall'inizio di luglio alla
+          fine di agosto.
+        </p>
+        <p lang="it">
+          Body, Rubik 400 — Gara di corsa su strada che si snoda tra le vie del centro
+          storico. <strong>Grassetto 700</strong>, <a href="#">un collegamento</a>,
+          <span class="fw-medium">medio 500</span>.
+        </p>
+        <p style="font-family: var(--font-editorial)" lang="it">
+          Editorial, Bitter 400 — Serata di grande sport nel borgo: partenza veloce,
+          gruppo compatto fino all'ultima salita. <em>Corsivo per le citazioni.</em>
+        </p>
+        <h3 class="h5 mt-4">Sizes</h3>
+        <p class="mb-1" style="font-size: var(--text-xs)">--text-xs</p>
+        <p class="mb-1" style="font-size: var(--text-sm)">--text-sm</p>
+        <p class="mb-1" style="font-size: var(--text-base)">--text-base</p>
+        <p class="mb-1" style="font-size: var(--text-lg)">--text-lg</p>
+        <p class="mb-1" style="font-size: var(--text-xl)">--text-xl</p>
+        <p class="mb-1" style="font-size: var(--text-2xl)">--text-2xl</p>
+        <p class="mb-1" style="font-size: var(--text-3xl)">--text-3xl</p>
+        <p class="mb-1" style="font-size: var(--text-4xl)">--text-4xl</p>
+      </section>
+
+      <section class="sg-section">
+        <h2>Buttons</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-primary">.btn-primary</button>
+          <button type="button" class="btn btn-secondary">.btn-secondary</button>
+          <button type="button" class="btn btn-outline-primary">
+            .btn-outline-primary
+          </button>
+          <button type="button" class="btn btn-outline-secondary">
+            .btn-outline-secondary
+          </button>
+          <button type="button" class="btn btn-primary" disabled>disabled</button>
+          <button type="button" class="btn btn-secondary" disabled>disabled</button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <button type="button" class="btn btn-primary btn-lg">.btn-lg</button>
+          <button type="button" class="btn btn-primary">default</button>
+          <button type="button" class="btn btn-primary btn-sm">.btn-sm</button>
+        </div>
+        <div class="sg-maroon">
+          <p>On maroon: the main button, links in white or gold, icons.</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn btn-primary">.btn-primary</button>
+            <div class="cnb-social">
+              <a href="#" aria-label="Sample icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"
+                  />
+                </svg>
+              </a>
+            </div>
+            <code class="text-white">.cnb-social</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2>Components</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5">Card</h3>
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title h5" lang="it">Vertova</h4>
+                <p class="card-text" lang="it">
+                  Gara di corsa su strada tra le vie del centro storico.
+                </p>
+                <span class="cnb-badge">6 km</span>
+                <span class="cnb-badge">122 m D+</span>
+              </div>
+            </div>
+            <p class="mt-2 mb-0"><code>.card</code> (Bootstrap, brand shape)</p>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5">Date pin</h3>
+            <div class="sg-maroon d-flex gap-4">
+              <div class="cnb-pin" lang="it">
+                <span class="cnb-pin__weekday">Sab</span>
+                <span class="cnb-pin__day">11</span>
+                <span class="cnb-pin__month">luglio</span>
+              </div>
+              <div class="cnb-pin" lang="it">
+                <span class="cnb-pin__weekday">Ven</span>
+                <span class="cnb-pin__day">17</span>
+                <span class="cnb-pin__month">luglio</span>
+              </div>
+            </div>
+            <p class="mt-2 mb-0">
+              <code>.cnb-pin</code> with <code>__weekday</code>, <code>__day</code>,
+              <code>__month</code>
+            </p>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <h3 class="h5">Badge</h3>
+            <p class="d-flex flex-wrap gap-2">
+              <span class="cnb-badge">.cnb-badge</span>
+              <span class="cnb-badge cnb-badge--gold">--gold</span>
+              <span class="cnb-badge cnb-badge--solid">--solid</span>
+            </p>
+            <h3 class="h5 mt-4">Dialog header</h3>
+            <div class="modal-content border overflow-hidden rounded">
+              <div class="modal-header p-3">
+                <h4 class="modal-title h5" lang="it">Programma</h4>
+                <button
+                  type="button"
+                  class="btn-close ms-auto"
+                  aria-label="Sample"
+                ></button>
+              </div>
+            </div>
+            <p class="mt-2 mb-0"><code>.modal-header</code> (Bootstrap)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2>Space and shape</h2>
+        <h3 class="h5">Spacing</h3>
+        <div class="mb-4">
+          <p class="mb-1"><code>--space-1</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-1)"></div>
+          <p class="mb-1"><code>--space-2</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-2)"></div>
+          <p class="mb-1"><code>--space-3</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-3)"></div>
+          <p class="mb-1"><code>--space-4</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-4)"></div>
+          <p class="mb-1"><code>--space-5</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-5)"></div>
+          <p class="mb-1"><code>--space-6</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-6)"></div>
+          <p class="mb-1"><code>--space-7</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-7)"></div>
+          <p class="mb-1"><code>--space-8</code></p>
+          <div class="sg-space mb-2" style="width: var(--space-8)"></div>
+        </div>
+        <h3 class="h5">Radius</h3>
+        <div class="sg-grid mb-4">
+          <div class="sg-box" style="border-radius: var(--radius-sm)">--radius-sm</div>
+          <div class="sg-box" style="border-radius: var(--radius)">--radius</div>
+          <div class="sg-box" style="border-radius: var(--radius-lg)">--radius-lg</div>
+          <div class="sg-box" style="border-radius: var(--radius-pill)">
+            --radius-pill
+          </div>
+        </div>
+        <h3 class="h5">Shadow</h3>
+        <div class="sg-grid">
+          <div class="sg-box" style="box-shadow: var(--shadow-sm)">--shadow-sm</div>
+          <div class="sg-box" style="box-shadow: var(--shadow)">--shadow</div>
+          <div class="sg-box" style="box-shadow: var(--shadow-lg)">--shadow-lg</div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sponsor"></div>
+
+    <div id="footer"></div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module">
+      import {
+        fetchAndInsertComponent,
+        fetchAndInsertNavbar,
+      } from "./src/javascript/core/components.js";
+      import {
+        fillContrastTable,
+        fillSwatches,
+      } from "./src/javascript/styleguide.js";
+      // No link of the navbar is marked: this page is not in the menu
+      fetchAndInsertNavbar("");
+      fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
+      fetchAndInsertComponent("src/components/footer.html", "footer");
+      fillSwatches();
+      fillContrastTable();
+    </script>
+  </body>
+</html>

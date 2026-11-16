@@ -5,6 +5,7 @@ One developer maintains it. Keep every change small, plain and documented.
 
 Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
 [docs/HOSTING.md](docs/HOSTING.md) (server, cache, deploy),
+[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) (colours, fonts, components),
 [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) (how content is added, in Italian).
 
 ## Hard constraints
@@ -15,7 +16,9 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
    `.github/workflows/deploy-ftp.yml` becomes public.
 3. **Static hosting** (Aruba Hosting Windows Basic, IIS, no database). No server-side code.
 4. **Bootstrap 5.3.3 stays.** Modals, offcanvas, grid and form validation depend on it.
-5. **The brand is fixed**: colours and lettering follow the logo and the flyer.
+5. **The brand is fixed**: colours and lettering follow the logo and the flyer. Use the variables of
+   `public/style/tokens.css`, never a literal colour or font, and check the contrast table in
+   [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) before putting text on a colour.
 
 ## Conventions
 
@@ -49,8 +52,8 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
 
 - Preview: launch configuration `static` in `.claude/launch.json` (`python -m http.server 8919`), then
   `http://localhost:8919/`.
-- Check **all eight pages**, not only the one you changed: they share `src/javascript/utils.js` and the
-  components. Console clean, no failed request, 375 / 768 / 1280 px. The `site-qa` agent does this.
+- Check **all eight pages**, not only the one you changed: they share the stylesheets,
+  `src/javascript/utils.js` and the components. After a CSS change also open `styleguide.html`. Console clean, no failed request, 375 / 768 / 1280 px. The `site-qa` agent does this.
 - The preview is Python, production is IIS: MIME types and cache headers can only be checked on the live
   site after the deploy.
 

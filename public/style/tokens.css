@@ -1,0 +1,337 @@
+/*
+ * tokens.css — the design tokens of the site and the bridge to Bootstrap.
+ *
+ * Used by: every page, loaded after the Bootstrap CSS and before style.css.
+ * Reads:   the font files in public/fonts/.
+ * Rules and reasons: docs/DESIGN_SYSTEM.md. Preview of every token: styleguide.html.
+ *
+ * Contents
+ *   1. Fonts              @font-face for Bitter and Rubik
+ *   2. Colours            brand, scales, neutrals, flag strip, overlay
+ *   3. Typography         families and fluid sizes
+ *   4. Space and shape    spacing, radius, shadow, transition, layout
+ *   5. Bootstrap bridge   Bootstrap variables set to the brand
+ *   6. Reduced motion     global switch
+ *
+ * This file holds variables only (plus the bridge). Rules for elements and
+ * components belong to style.css.
+ */
+
+/* ---------- 1. Fonts ----------
+   Self-hosted, Latin subset. Licence: SIL OFL (public/fonts/OFL-*.txt).
+   public/fonts is cached for one year: a new font file needs a new name. */
+
+@font-face {
+  font-family: "Bitter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bitter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bitter";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bitter-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bitter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/bitter-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bitter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/bitter-800.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/rubik-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/rubik-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/rubik-700.woff2") format("woff2");
+}
+
+:root {
+  /* ---------- 2. Colours ----------
+     Sampled from the logo and the flyer. Allowed text pairs are in
+     docs/DESIGN_SYSTEM.md: check there before combining two colours. */
+
+  --cnb-red: #7f2b2b; /* logo swirl: navbar, footer, headings, links */
+  --cnb-red-flyer: #8f2937; /* flyer band: large maroon surfaces */
+  --cnb-orange: #ef8a16; /* logo runners: accent, button background */
+  --cnb-gold: #f7b942; /* flyer date pins: small text and icons on maroon */
+  --cnb-white: #ffffff;
+  --cnb-ink: #1b1210; /* body text; label of the orange button */
+  --cnb-surface: #fdfaf6; /* page background */
+  --cnb-line: #e7ded6; /* hairlines and card borders */
+  --cnb-muted: #6b5d58; /* secondary text on white or surface */
+
+  /* Maroon scale: 700 is the brand colour */
+  --cnb-red-100: #f2eaea;
+  --cnb-red-200: #dfcaca;
+  --cnb-red-300: #c5a0a0;
+  --cnb-red-400: #ac7575;
+  --cnb-red-500: #995555;
+  --cnb-red-600: #8c4040;
+  --cnb-red-700: #7f2b2b;
+  --cnb-red-800: #662222;
+  --cnb-red-900: #4c1a1a;
+
+  /* Orange scale: 500 is the brand colour */
+  --cnb-orange-100: #fdf1e3;
+  --cnb-orange-200: #fadcb9;
+  --cnb-orange-300: #f7c58b;
+  --cnb-orange-400: #f3a750;
+  --cnb-orange-500: #ef8a16;
+  --cnb-orange-600: #d27913;
+  --cnb-orange-700: #ac6310;
+  --cnb-orange-800: #834c0c;
+  --cnb-orange-900: #603709;
+
+  /* Peace-flag strip, numbered as sampled from the flyer */
+  --cnb-flag-1: #d90d28;
+  --cnb-flag-2: #ef8a16;
+  --cnb-flag-3: #f0e519;
+  --cnb-flag-4: #099c56;
+  --cnb-flag-5: #985791;
+  --cnb-flag-6: #09b8e7;
+  --cnb-flag-7: #2757a1;
+
+  /* Seven equal bands in rainbow order: red, orange, yellow, green, cyan, blue, purple */
+  --cnb-flag-gradient: linear-gradient(
+    90deg,
+    var(--cnb-flag-1) 0 14.2857%,
+    var(--cnb-flag-2) 0 28.5714%,
+    var(--cnb-flag-3) 0 42.8571%,
+    var(--cnb-flag-4) 0 57.1428%,
+    var(--cnb-flag-6) 0 71.4285%,
+    var(--cnb-flag-7) 0 85.7142%,
+    var(--cnb-flag-5) 0 100%
+  );
+  --cnb-flag-height: 4px;
+
+  /* Maroon to transparent, bottom to top: laid over a photo so white text stays readable */
+  --cnb-hero-overlay: linear-gradient(
+    to top,
+    rgba(127, 43, 43, 0.92) 0%,
+    rgba(143, 41, 55, 0.6) 45%,
+    rgba(143, 41, 55, 0) 100%
+  );
+
+  /* ---------- 3. Typography ---------- */
+
+  --font-display: "Bitter", Georgia, "Times New Roman", serif; /* headings, 700 / 800 */
+  --font-body: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-editorial: "Bitter", Georgia, "Times New Roman", serif; /* article bodies, 400 */
+
+  /* Fluid sizes: smallest at 375 px wide, largest from 1280 px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --text-3xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+
+  --leading-tight: 1.1;
+  --leading-body: 1.6;
+  --tracking-caps: 0.04em; /* letter spacing of uppercase text */
+
+  /* ---------- 4. Space and shape ---------- */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 0.375rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(27, 18, 16, 0.08);
+  --shadow: 0 4px 14px rgba(27, 18, 16, 0.1);
+  --shadow-lg: 0 14px 34px rgba(27, 18, 16, 0.16);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-fast: 150ms var(--ease);
+  --transition: 300ms var(--ease);
+
+  /* The navbar is fixed: the body is pushed down by --nav-height (bar + flag strip) */
+  --nav-bar-height: 4.5rem;
+  --nav-height: calc(var(--nav-bar-height) + var(--cnb-flag-height));
+  --container-max: 1320px;
+
+  /* ---------- 5. Bootstrap bridge ----------
+     Bootstrap reads these variables, so its components take the brand without
+     new classes. "Primary" is the maroon: it carries white text and is readable
+     as a link on white. The orange is used only where the label is ink
+     (.btn-primary below). */
+
+  --bs-primary: var(--cnb-red);
+  --bs-primary-rgb: 127, 43, 43;
+  --bs-primary-text-emphasis: var(--cnb-red-800);
+  --bs-primary-bg-subtle: var(--cnb-red-100);
+  --bs-primary-border-subtle: var(--cnb-red-200);
+
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: var(--leading-body);
+  --bs-body-color: var(--cnb-ink);
+  --bs-body-color-rgb: 27, 18, 16;
+  --bs-emphasis-color: var(--cnb-ink);
+  --bs-emphasis-color-rgb: 27, 18, 16;
+  --bs-secondary-color: var(--cnb-muted);
+  --bs-heading-color: var(--cnb-red);
+
+  --bs-link-color: var(--cnb-red);
+  --bs-link-color-rgb: 127, 43, 43;
+  --bs-link-hover-color: var(--cnb-red-900);
+  --bs-link-hover-color-rgb: 76, 26, 26;
+
+  --bs-border-color: var(--cnb-line);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-sm: 0.25rem;
+  --bs-border-radius-lg: var(--radius);
+  --bs-border-radius-xl: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
+
+  --bs-focus-ring-color: rgba(239, 138, 22, 0.45);
+  --bs-code-color: var(--cnb-red-800);
+}
+
+/* The mobile navbar (offcanvas, 1200 px or narrower) is lower.
+   The same 1200 px limit is in src/javascript/core/components.js. */
+@media (max-width: 1200px) {
+  :root {
+    --nav-bar-height: 3.5rem;
+  }
+}
+
+/* Buttons: Bootstrap writes their colours as literals, so each variant is set here */
+
+.btn {
+  --bs-btn-font-family: var(--font-body);
+  --bs-btn-font-weight: 500;
+  --bs-btn-focus-shadow-rgb: 239, 138, 22;
+}
+
+/* Main action: ink on orange (white on orange is not readable) */
+.btn-primary {
+  --bs-btn-color: var(--cnb-ink);
+  --bs-btn-bg: var(--cnb-orange);
+  --bs-btn-border-color: var(--cnb-orange);
+  --bs-btn-hover-color: var(--cnb-ink);
+  --bs-btn-hover-bg: var(--cnb-orange-400);
+  --bs-btn-hover-border-color: var(--cnb-orange-400);
+  --bs-btn-active-color: var(--cnb-ink);
+  --bs-btn-active-bg: var(--cnb-orange-600);
+  --bs-btn-active-border-color: var(--cnb-orange-600);
+  --bs-btn-disabled-color: var(--cnb-ink);
+  --bs-btn-disabled-bg: var(--cnb-orange-300);
+  --bs-btn-disabled-border-color: var(--cnb-orange-300);
+}
+
+/* Second action: white on maroon */
+.btn-secondary {
+  --bs-btn-color: var(--cnb-white);
+  --bs-btn-bg: var(--cnb-red);
+  --bs-btn-border-color: var(--cnb-red);
+  --bs-btn-hover-color: var(--cnb-white);
+  --bs-btn-hover-bg: var(--cnb-red-800);
+  --bs-btn-hover-border-color: var(--cnb-red-800);
+  --bs-btn-active-color: var(--cnb-white);
+  --bs-btn-active-bg: var(--cnb-red-900);
+  --bs-btn-active-border-color: var(--cnb-red-900);
+  --bs-btn-disabled-color: var(--cnb-white);
+  --bs-btn-disabled-bg: var(--cnb-red-400);
+  --bs-btn-disabled-border-color: var(--cnb-red-400);
+}
+
+/* Outline buttons: maroon outline, filled maroon on hover */
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--cnb-red);
+  --bs-btn-border-color: var(--cnb-red);
+  --bs-btn-hover-color: var(--cnb-white);
+  --bs-btn-hover-bg: var(--cnb-red);
+  --bs-btn-hover-border-color: var(--cnb-red);
+  --bs-btn-active-color: var(--cnb-white);
+  --bs-btn-active-bg: var(--cnb-red-800);
+  --bs-btn-active-border-color: var(--cnb-red-800);
+  --bs-btn-disabled-color: var(--cnb-red-400);
+  --bs-btn-disabled-border-color: var(--cnb-red-300);
+}
+
+/* Other components whose blue is a literal in Bootstrap */
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cnb-orange);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.nav-link:focus-visible,
+.btn-close:focus {
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.accordion {
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23662222' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--cnb-red);
+}
+
+.progress {
+  --bs-progress-bar-bg: var(--cnb-red);
+}
+
+/* ---------- 6. Reduced motion ----------
+   Visitors who ask the system for less motion get no animation and no smooth
+   scrolling, on every page. JavaScript that animates must check the same
+   media query. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,126 @@
+/*
+ * home.css — rules of the homepage only.
+ *
+ * Used by: index.html, loaded after style.css.
+ * Reads:   the variables of tokens.css.
+ *
+ * Everything here was written before the redesign and moved from style.css unchanged
+ * (only the two text colours on maroon follow docs/DESIGN_SYSTEM.md). The new homepage
+ * replaces these rules.
+ *
+ * Contents
+ *   1. Flyer tile      image with the "Scopri tutte le Tappe" button on hover
+ *   2. Countdown       src/components/countdown.html
+ *   3. Introduction    the text folded on narrow windows
+ *   4. News            src/components/news.html, accordion_news_item.html
+ */
+
+/* ---------- 1. Flyer tile ---------- */
+
+.container-tappe-tile {
+  position: relative;
+}
+
+.tappe-tile {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 3px;
+  opacity: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: 0.5s ease;
+  backface-visibility: hidden;
+}
+
+.middle-tappe-tile {
+  transition: 0.5s ease;
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.container-tappe-tile:hover .tappe-tile {
+  opacity: 0.3;
+}
+
+.container-tappe-tile:hover .middle-tappe-tile {
+  opacity: 1;
+}
+
+/* ---------- 2. Countdown ---------- */
+
+#countdown .card {
+  margin-bottom: 2px;
+}
+
+#countdown .card-header {
+  background-color: var(--cnb-red);
+}
+
+#countdown .card-subtitle {
+  color: var(--cnb-gold) !important;
+}
+
+/* ---------- 3. Introduction ---------- */
+
+#lead-text.card {
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+@media (max-width: 991px) {
+  /*Apply when columns are squeezed to be like on mobile*/
+  #lead-text .card-body {
+    position: relative;
+    max-height: 200px; /* Adjust height as needed to show 5 lines */
+    overflow: hidden;
+  }
+
+  #show-more-btn {
+    opacity: 0.8;
+    border: none;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), var(--cnb-red));
+    width: 100%;
+    font-size: 1.5em;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    position: absolute;
+    bottom: 0px;
+    color: var(--cnb-orange);
+  }
+}
+
+@media (min-width: 992px) {
+  #show-more-btn {
+    display: none;
+  }
+}
+
+/* ---------- 4. News ---------- */
+
+#news-accordion .accordion-button.main {
+  background-color: var(--cnb-red);
+  color: var(--cnb-white);
+  font-weight: 500;
+}
+
+#news-accordion-flush .accordion-button.collapsed {
+  font-weight: 500;
+}
+
+.accordion-news-image {
+  display: flex;
+  justify-content: center;
+}
+
+.accordion-news-image img {
+  max-width: 60%;
+}

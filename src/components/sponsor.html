@@ -1,32 +1,38 @@
-<div class="container" id="sponsor">
-  <div class="container col-xxl-10 px-3 pt-3 py-3">
-    <div class="row flex-lg-row align-items-center g-5 py-3">
-      <div class="partner col-lg-6">
-        <h3 style="text-align: center">Main Partner</h3>
+<!--
+  sponsor.html — sponsor band above the footer: main partner, partners, banner of the municipalities.
+  Used by: every page, inserted into #sponsor by fetchAndInsertComponent (src/javascript/core/components.js).
+  The banner file name contains the year: tools/new-year.py rewrites it, keep it as literal text.
+  Style: public/style/style.css, section "Sponsor".
+-->
+<section class="cnb-sponsor" aria-label="Partner del circuito">
+  <div class="cnb-sponsor__inner">
+    <div class="cnb-sponsor__row">
+      <div class="cnb-sponsor__card cnb-sponsor__card--main">
+        <h2 class="cnb-kicker">Main Partner</h2>
         <img
           loading="lazy"
           src="public/images/sponsor/eurozeta.webp"
           class="img-fluid"
-          alt="Main Partner Logo"
+          alt="Eurozeta, carpenteria metallica"
         />
       </div>
-      <div class="sponsor col-lg-6 align-items-center">
-        <h3 style="text-align: center">Partners</h3>
+      <div class="cnb-sponsor__card">
+        <h2 class="cnb-kicker">Partners</h2>
         <img
           loading="lazy"
           src="public/images/sponsor/sponsors_tile_long.webp"
           class="img-fluid"
-          alt="Sponsorship Image"
+          alt="Loghi dei partner del circuito"
         />
       </div>
     </div>
+    <div class="cnb-sponsor__card cnb-sponsor__card--wide">
+      <img
+        loading="lazy"
+        src="public/images/2026_banner_comuni.webp"
+        class="img-fluid"
+        alt="Stemmi dei comuni che ospitano le tappe"
+      />
+    </div>
   </div>
-  <div class="banner-comuni">
-    <img
-      loading="lazy"
-      src="public/images/2026_banner_comuni.webp"
-      class="img-fluid"
-      alt="Comuni Image"
-    />
-  </div>
-</div>
+</section>

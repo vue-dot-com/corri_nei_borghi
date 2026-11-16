@@ -1,111 +1,14 @@
 /**
- * Adjusts the width of the header logo dynamically based on the scroll position of the window.
- * The function only runs if the window width is greater than 1200 pixels.
+ * utils.js — the page functions that are not in a module yet: cards, dialogs, rankings,
+ * countdown, news, media, contact form.
  *
- * - When the scroll position is greater than 20 pixels, the logo width is set to 35%.
- * - When the scroll position is less than or equal to 20 pixels, the logo width is set to 60%.
+ * Used by: every page, as a classic script: each function is a global.
+ * Reads:   the data the pages pass in (from constants.js) and the fragments in src/components/.
  *
- * The function adds a scroll event listener to the window to handle the resizing logic.
+ * This file is being split: each redesign phase moves the functions it touches into a module
+ * under src/javascript/. The navbar and component functions are in core/components.js.
+ * Index of the functions: docs/ARCHITECTURE.md.
  */
-function resizeHeaderLogo() {
-  // Check window size
-  if (window.innerWidth <= 1200) {
-    // Avoid running the function if window size is 1200px or smaller
-    return;
-  }
-  // Get the image element
-  var logoImage = document.querySelector(".logo-small");
-  // Add scroll event listener
-  window.addEventListener("scroll", function () {
-    // Calculate the new width based on scroll position
-    if (window.scrollY > 20) {
-      var newWidth = 35; // Adjust the factor as needed
-    } else {
-      newWidth = 60;
-    }
-
-    // Set the new width for the image
-    logoImage.style.width = newWidth + "%";
-  });
-}
-
-/**
- * Sets the active page in the navigation bar by adding the 'active' class to the corresponding link.
- * Removes the 'active' class from all other links.
- * @param {string} page - The ID of the page to set as active.
- */
-function setActivePage(page) {
-  // Remove 'active' class from all anchor tags
-  const anchorTags = document.querySelectorAll("#navbar .nav-link");
-  anchorTags.forEach((tag) => {
-    tag.classList.remove("active");
-  });
-
-  // Add 'active' class to the anchor tag with the corresponding id
-  const activeTag = document.getElementById(page);
-  if (activeTag) {
-    activeTag.classList.add("active");
-  }
-}
-
-/**
- * Fetches and inserts the appropriate navbar HTML content based on the window width.
- * Dynamically adjusts the navbar on window resize and initializes other related functions.
- * @param {string} page - The current page to set as active in the navbar.
- */
-async function fetchAndInsertNavbar(page) {
-  try {
-    let response;
-    // Function to fetch and insert navbar HTML content
-    const insertNavbar = async () => {
-      response =
-        window.innerWidth > 1200
-          ? await fetch("src/components/header.html")
-          : await fetch("src/components/offcanvas_header.html");
-
-      const html = await response.text();
-      // Insert the HTML content into the navbar container
-      document.getElementById("navbar").innerHTML = html;
-    };
-
-    // Call the function initially to set up the correct navbar
-    await insertNavbar();
-
-    // Add event listener for window resize
-    window.addEventListener("resize", insertNavbar);
-
-    // Wait for a short delay before querying for .logo-small
-    // await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Call the function to resize logo dinamycally
-    resizeHeaderLogo();
-    // Call the function to set active nav link
-    setActivePage(`${page}-nav-link`);
-  } catch (error) {
-    console.error("Error fetching and inserting navbar:", error);
-  }
-}
-
-/**
- * Fetches and inserts a specific HTML component into the DOM.
- * @param {string} componentFilePath - The file path of the component to fetch.
- * @param {string} componentId - The ID of the DOM element to insert the component into.
- */
-async function fetchAndInsertComponent(componentFilePath, componentId) {
-  try {
-    // Fetch HTML content
-    const response = await fetch(componentFilePath);
-    const html = await response.text();
-
-    // Insert HTML content into the DOM
-    document.getElementById(componentId).innerHTML = html;
-
-    // Resolve promise (maybe unneeded)
-    // await new Promise((resolve) => setTimeout(resolve, 1000));
-  } catch (error) {
-    console.error("Error fetching and inserting component:", error);
-  }
-}
 
 /**
  * Generates the HTML content for the "classifiche" section based on the provided data.
