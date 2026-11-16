@@ -1,0 +1,3 @@
+# Needed only by tools/optimize-images.py (tools/new-year.py has no dependencies).
+# Install once with:  pip install -r tools/requirements.txt
+Pillow>=10.0

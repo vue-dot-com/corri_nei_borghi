@@ -174,6 +174,10 @@ def main():
   □ Create public/images/{new_year}_banner_comuni.webp
   □ Upload public/files/regulations/{new_year}_circuito.pdf
   □ Update race descriptions with new edition numbers in tappe/{new_year}.json
+  □ After adding the tile and, during the season, each cover in
+    public/media/{new_year}/, run: python tools/optimize-images.py
+  □ Review src/data/hero.json (homepage slides): swap in {new_year} covers
+    once they exist, pointing to their -1600.webp copies
   □ Review all changes with: git diff
 """)
 

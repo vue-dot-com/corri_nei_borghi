@@ -1,0 +1,161 @@
+# Guida ai contenuti
+
+Ricette passo-passo per aggiornare il sito. Non serve toccare il codice: i contenuti stanno nei file
+`.json` di `src/data/` e nelle cartelle di `public/`.
+
+**Prima di cominciare**
+
+- Prova sempre in locale prima di pubblicare (vedi [README](../README.md#anteprima-in-locale)).
+- Nei file `.json` una stringa vuota `""` significa "non ancora disponibile": il sito disattiva il
+  pulsante o usa un link alternativo. Non cancellare i campi, lasciali vuoti.
+- Dopo la pubblicazione le modifiche a testi e dati sono visibili a tutti entro circa 10 minuti.
+- **Immagini e PDF restano nella memoria del browser per un anno.** Se devi sostituirne uno con un
+  contenuto diverso, dagli un nome nuovo e aggiorna il riferimento nel `.json`.
+
+In questa guida `<anno>` è l'anno della stagione (`currentYear` in `src/data/config.json`) e `<borgo>` è
+il nome del paese in minuscolo (`vertova`, `clusone`, …).
+
+---
+
+## Modificare o aggiungere una gara
+
+File: `src/data/tappe/<anno>.json`, elenco `gare` (in ordine di data).
+
+| Campo | Cosa contiene |
+|---|---|
+| `name`, `location`, `description` | nome della gara, borgo, testo della scheda |
+| `date` | data come appare sul sito, es. `"11 Luglio"` |
+| `isoDate` | la stessa data in formato `AAAA-MM-GG`, es. `"2026-07-11"`. **Serve al conto alla rovescia: se manca o è sbagliata il conto alla rovescia non funziona** |
+| `logo` | logo della gara, in `public/images/logos/` |
+| `imgCopertina` | immagine della scheda nella pagina Tappe |
+| `programma` | orari di partenza, ritrovo, parcheggi, docce, ristoro, altro |
+| `percorso` | per `baby`, `nonCompetitiva`, `competitiva` (`m` e `f`): `km`, `dislivello`, `img` (mappa in `public/images/courses/`) |
+| `links.iscrizioni` | link Endu per iscriversi. Vuoto = pulsante "Iscriviti" disattivato |
+| `links.classifiche` | link Endu ai risultati |
+| `regolamento` | PDF del regolamento (vedi sotto) |
+| `foto` | copertina e album (vedi sotto) |
+
+Per aggiungere una gara copia un blocco `{ … }` esistente, incollalo nella posizione giusta e modifica i
+valori. Il `location` deve essere unico nell'anno.
+
+## Pubblicare una notizia
+
+1. Scrivi il testo in un file Markdown in `public/news/`, con nome `AAAAMMGG_titolo-breve.md`.
+2. Aggiungi una voce **in cima** a `src/data/news.json`:
+
+   ```json
+   {
+     "title": "🏃 Titolo della notizia",
+     "image": "public/media/<anno>/<borgo>/<anno>_<borgo>.webp",
+     "bodyFile": "public/news/AAAAMMGG_titolo-breve.md",
+     "published": true
+   }
+   ```
+
+   - `image` è facoltativa (`""` per non mostrarla).
+   - Con `"published": false` la notizia resta nascosta: utile per prepararla in anticipo.
+
+Per il resoconto di una tappa c'è l'agente `news-tappa` di Claude Code ("scrivi la news di Vertova"):
+recupera le classifiche da Endu, scrive l'articolo e lo registra con `published: false`. Rileggilo
+sempre prima di metterlo a `true`.
+
+## Aggiungere le foto di una tappa
+
+1. Salva la foto di copertina in formato WebP come `public/media/<anno>/<borgo>/<anno>_<borgo>.webp`.
+2. Esegui l'ottimizzazione (vedi "Ottimizzare le immagini").
+3. In `src/data/tappe/<anno>.json`, nella gara, compila `foto`:
+
+   ```json
+   "foto": {
+     "description": "Foto a cura di …",
+     "copertina": "public/media/<anno>/<borgo>/<anno>_<borgo>.webp",
+     "category": [
+       { "name": "Album 1", "link": "https://photos.app.goo.gl/…" },
+       { "name": "Baby Run", "link": "https://photos.app.goo.gl/…" }
+     ]
+   }
+   ```
+
+   Con un solo album appare un pulsante "Foto"; con più album un menu. La tappa compare nella pagina
+   Media solo quando il primo album ha un link.
+
+## Ottimizzare le immagini
+
+Da eseguire ogni volta che aggiungi una copertina, un'immagine `…_tappe_tile.webp` o una mappa di
+percorso. La prima volta installa la libreria necessaria:
+
+```bash
+pip install -r tools/requirements.txt
+```
+
+Poi, dalla cartella principale del progetto:
+
+```bash
+python tools/optimize-images.py
+```
+
+Lo strumento:
+
+- crea accanto a ogni immagine tre copie più leggere (`-480`, `-960`, `-1600`);
+- comprime gli originali troppo grandi (più larghi di 1920 px o più pesanti di 500 KB), una volta sola;
+- elimina dalle foto i dati nascosti (fotocamera, posizione GPS);
+- alla fine stampa quanto spazio ha risparmiato.
+
+Per vedere cosa farebbe senza modificare nulla: `python tools/optimize-images.py --dry-run`.
+
+Nei file `.json` continua a indicare sempre il file originale (`2026_clusone.webp`), mai le copie.
+
+Se sostituisci una foto con un'altra **mantenendo lo stesso nome**, le copie vecchie restano: rigenerale
+con `python tools/optimize-images.py --force public/media/<anno>/<borgo>` (ma, per via della memoria del
+browser, è meglio usare un nome nuovo).
+
+## Classifiche
+
+- **Risultati su Endu** (caso normale): metti il link in `links.classifiche` della gara. Vale per tutte
+  e quattro le classifiche.
+- **Link separati o PDF**: compila `nonCompetitiva.m`, `nonCompetitiva.f`, `competitiva.m`,
+  `competitiva.f` con il link diretto, oppure con il percorso di un PDF caricato in
+  `public/files/rankings/`. Se compilati hanno la precedenza su `links.classifiche`.
+- **Classifica del circuito**: in fondo al file, `trofeo.links.classifiche` (oppure `trofeo.individuale`
+  e `trofeo.squadre` per link separati).
+
+## Regolamenti
+
+- **Regolamento di una tappa**: carica il PDF come `public/files/regulations/<anno>_<borgo>.pdf` e
+  scrivi quel percorso nel campo `regolamento` della gara.
+- **Regolamento del circuito**: carica `public/files/regulations/<anno>_circuito.pdf`. Il pulsante
+  "scarica" di `regolamenti.html` punta a quel nome. Il testo della pagina Regolamenti si modifica
+  direttamente in `regolamenti.html`.
+
+## Modulo Baby Run
+
+Il link del modulo Google è in un solo punto: `babyRunFormUrl` in `src/data/config.json`. Lo usano la
+home, le schede delle tappe e la pagina Iscrizioni.
+
+## Immagini della home (hero)
+
+`src/data/hero.json` elenca le foto scelte per la testata della home (oggi il file non è ancora usato
+da nessuna pagina). Ogni voce ha:
+
+- `src`: la copia `-1600.webp` di una copertina;
+- `alt`: una breve descrizione in italiano;
+- `focal`: il punto della foto che deve restare visibile quando viene ritagliata (es. `"center 40%"`).
+
+## Passare alla nuova stagione
+
+```bash
+python tools/new-year.py 2027
+```
+
+Lo script aggiorna anno ed edizione in `config.json` e nelle pagine, sposta l'anno più vecchio
+nell'archivio, crea `src/data/tappe/2027.json` partendo dalle gare dell'anno prima (con date e link
+svuotati) e alla fine **stampa l'elenco delle cose da fare a mano**: date delle gare, testi con le date
+in `index.html` e `regolamenti.html`, nuove immagini (`2027_tappe_tile.webp`,
+`2027_banner_comuni.webp`), regolamento del circuito, ottimizzazione delle immagini, foto della home.
+
+Controlla tutto con `git diff` prima di pubblicare.
+
+## Pubblicare
+
+Il sito va online da solo quando le modifiche arrivano sul ramo `main` di GitHub (dettagli in
+[HOSTING.md](HOSTING.md)). Non c'è nulla da caricare a mano.

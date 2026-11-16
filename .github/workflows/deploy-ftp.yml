@@ -21,7 +21,13 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
           server-dir: ./corrineiborghi.it/
+          # Only the site itself goes to the web server. Everything listed
+          # here is development material (see docs/HOSTING.md).
           exclude: |
             .**/.git*
             **/.git*/**
+            .claude/**
+            tools/**
+            docs/**
             README.md
+            CLAUDE.md

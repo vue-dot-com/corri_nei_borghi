@@ -1,0 +1,40 @@
+{
+  "video": null,
+  "slides": [
+    {
+      "src": "public/media/2026/clusone/2026_clusone-1600.webp",
+      "alt": "La partenza della CorrinCentro di Clusone sotto l'arco, al tramonto",
+      "focal": "center 60%"
+    },
+    {
+      "src": "public/media/2026/albino/2026_albino-1600.webp",
+      "alt": "Atleti in gara sul ponte in pietra di Albino, visti dall'alto",
+      "focal": "30% 35%"
+    },
+    {
+      "src": "public/media/2026/gromo/2026_gromo-1600.webp",
+      "alt": "Il gruppo riempie una via del borgo medievale di Gromo, sotto le bandierine",
+      "focal": "center 55%"
+    },
+    {
+      "src": "public/media/2026/ardesio/2026_ardesio-1600.webp",
+      "alt": "Un atleta in piena corsa tra le case in pietra di Ardesio, di sera",
+      "focal": "40% 55%"
+    },
+    {
+      "src": "public/media/2026/cerete/2026_cerete-1600.webp",
+      "alt": "La partenza in notturna dell'ultima tappa a Cerete",
+      "focal": "center 55%"
+    },
+    {
+      "src": "public/media/2026/gandino/2026_gandino-1600.webp",
+      "alt": "Gli atleti corrono davanti alla basilica di Gandino",
+      "focal": "center 35%"
+    },
+    {
+      "src": "public/media/2026/vertova/2026_vertova-1600.webp",
+      "alt": "La partenza della gara femminile a Vertova, sull'asfalto bagnato",
+      "focal": "center 60%"
+    }
+  ]
+}

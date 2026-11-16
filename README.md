@@ -1,80 +1,85 @@
 # Corri nei Borghi
 
-Sito web del circuito podistico **Corri nei Borghi** - Val Seriana, Bergamo.
+Sito web del circuito podistico **Corri nei Borghi** — Val Seriana, Bergamo.
+Online su <https://corrineiborghi.it>.
 
-## Struttura del progetto
+È un sito statico: pagine HTML, un foglio di stile, JavaScript senza framework e dati in file JSON.
+**Non c'è nessuna fase di build**: i file di questo repository sono esattamente quelli che finiscono sul
+server.
+
+## Documentazione
+
+| Documento | Lingua | A cosa serve |
+|---|---|---|
+| [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) | IT | Come aggiornare i contenuti: gare, notizie, foto, classifiche, regolamenti, cambio stagione |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | EN | Come funziona il sito: caricamento delle pagine, mappa dei file, funzioni, dati |
+| [docs/HOSTING.md](docs/HOSTING.md) | EN | Server Aruba, `web.config`, cache, pubblicazione |
+| [CLAUDE.md](CLAUDE.md) | EN | Regole per lavorare al sito con Claude Code e agenti disponibili |
+
+## Anteprima in locale
+
+Serve solo Python 3. Dalla cartella principale del progetto:
+
+```bash
+python -m http.server 8919
+```
+
+poi apri <http://localhost:8919/>. Aprire i file `.html` con un doppio clic non funziona: le pagine
+caricano componenti e dati con `fetch`, che richiede un server.
+
+L'anteprima non legge `web.config`: tipi di file e cache si possono verificare solo sul sito online
+(vedi [docs/HOSTING.md](docs/HOSTING.md)).
+
+## Struttura
 
 ```
 corri_nei_borghi/
-├── index.html              # Homepage
-├── tappe.html              # Pagina tappe/gare
-├── classifiche.html        # Classifiche correnti
-├── archive.html            # Archivio classifiche storiche
-├── media.html              # Galleria foto
-├── regolamenti.html        # Regolamento circuito
-├── contatti.html            # Form contatti
-├── iscrizioni.html          # Iscrizioni (Google Form)
-├── robots.txt              # Indicizzazione motori di ricerca
-├── sitemap.xml             # Mappa del sito
-├── web.config              # Configurazione IIS (Aruba)
+├── index.html, tappe.html, classifiche.html, archive.html,
+│   media.html, regolamenti.html, contatti.html, iscrizioni.html
+├── web.config               configurazione del server (IIS)
+├── robots.txt, sitemap.xml
 ├── public/
-│   ├── style/style.css     # Foglio di stile
-│   ├── images/             # Immagini (loghi, percorsi, sponsor)
-│   ├── media/              # Foto eventi (per anno/localita)
-│   └── files/
-│       ├── rankings/       # PDF classifiche
-│       └── regulations/    # PDF regolamenti
-└── src/
-    ├── components/         # Template HTML riutilizzabili
-    │   ├── header.html
-    │   ├── offcanvas_header.html
-    │   ├── footer.html
-    │   ├── card.html
-    │   └── ...
-    └── javascript/
-        ├── constants.js    # Dati gare e notizie
-        └── utils.js        # Funzioni utilita
+│   ├── style/style.css      foglio di stile
+│   ├── images/              loghi, sponsor, mappe dei percorsi, volantini
+│   ├── media/               foto di copertina, per anno e borgo
+│   ├── news/                notizie in Markdown
+│   └── files/               PDF di regolamenti e classifiche
+├── src/
+│   ├── components/          pezzi di pagina riutilizzati (menu, footer, schede…)
+│   ├── data/                contenuti: config.json, tappe/<anno>.json, news.json…
+│   └── javascript/          constants.js (carica i dati), utils.js (funzioni)
+├── tools/                   script da eseguire a mano
+├── docs/                    documentazione
+└── .claude/agents/          agenti di Claude Code
 ```
 
-## Stack tecnologico
+## Strumenti
 
-- **HTML5 + CSS3 + Vanilla JavaScript** (ES6 modules)
-- **Bootstrap 5.3.3** (CDN)
-- **Google Fonts** (Source Serif 4)
-- Nessun framework, nessun build tool
+| Comando | Quando |
+|---|---|
+| `python tools/new-year.py <anno>` | Una volta l'anno, per aprire la nuova stagione |
+| `python tools/optimize-images.py` | Dopo aver aggiunto copertine, mappe di percorso o l'immagine delle tappe |
 
-## Come aggiungere dati
+`optimize-images.py` richiede la libreria Pillow, da installare una volta sola:
 
-### Nuova gara (tappa)
+```bash
+pip install -r tools/requirements.txt
+```
 
-1. Apri `src/javascript/constants.js`
-2. Trova l'array `tappe` e l'oggetto dell'anno corrente
-3. Aggiungi un nuovo oggetto `gara` nell'array `gare` con: `location`, `name`, `date`, `logo`, `programma`, `percorso`, ecc.
+Entrambi sono spiegati in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 
-### Nuova notizia
+## Tecnologie
 
-1. Apri `src/javascript/constants.js`
-2. Trova l'array `news`
-3. Aggiungi un oggetto con `title`, `image` (opzionale), e `body` (HTML)
+- HTML5, CSS3, JavaScript (moduli ES), nessun framework e nessun build tool
+- Bootstrap 5.3.3 (da CDN)
+- `marked` (da CDN) per mostrare le notizie scritte in Markdown
+- Google Fonts (Source Serif 4)
 
-### Nuove classifiche PDF
+## Pubblicazione
 
-1. Carica il file PDF in `public/files/rankings/`
-2. Aggiorna il link nella gara corrispondente in `constants.js`
+Ogni push sul ramo `main` pubblica il sito su Aruba via FTP con GitHub Actions
+(`.github/workflows/deploy-ftp.yml`). Le cartelle `.claude/`, `tools/`, `docs/` e i file `README.md` e
+`CLAUDE.md` non vengono caricati sul server.
 
-### Nuove foto
-
-1. Carica le immagini (formato WebP) in `public/media/ANNO/LOCALITA/`
-2. Aggiorna i link nella gara corrispondente in `constants.js` (`foto.category`)
-
-## Deployment
-
-Il deployment avviene automaticamente tramite **GitHub Actions** ad ogni push sul branch `main`.
-
-- Pipeline: `.github/workflows/deploy-ftp.yml`
-- Metodo: FTP verso hosting Aruba
-- Credenziali: GitHub Secrets (`FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD`)
-
-## Server
-
-- Configurazione: `web.config` (MIME type WebP, cache 365 giorni per `/public/`)
+Il lavoro si fa su un ramo a parte e arriva su `main` con una pull request: il modello in
+`.github/pull_request_template.md` elenca i controlli da fare prima.
