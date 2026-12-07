@@ -1,126 +1,298 @@
 /*
- * home.css — rules of the homepage only.
+ * home.css — rules of the homepage, part 1: sections, hero, countdown, stats band.
  *
- * Used by: index.html, loaded after style.css.
- * Reads:   the variables of tokens.css.
+ * Used by: index.html, loaded after chrome.css and before home-stages.css, home-news.css.
+ * Reads:   the variables of tokens.css. No colour, font or size is written as a literal when a
+ *          token exists; see docs/DESIGN_SYSTEM.md before putting text on a colour.
  *
- * Everything here was written before the redesign and moved from style.css unchanged
- * (only the two text colours on maroon follow docs/DESIGN_SYSTEM.md). The new homepage
- * replaces these rules.
+ * The homepage rules are split in three files of about 300 lines:
+ *   home.css         this file
+ *   home-stages.css  spotlight ("Prossima tappa") and stage strip
+ *   home-news.css    news cards, article dialog, letter of the board
  *
  * Contents
- *   1. Flyer tile      image with the "Scopri tutte le Tappe" button on hover
- *   2. Countdown       src/components/countdown.html
- *   3. Introduction    the text folded on narrow windows
- *   4. News            src/components/news.html, accordion_news_item.html
+ *   1. Sections       spacing, section title, gold kicker, ghost button
+ *   2. Hero           photo slideshow / video, shade, title, actions, scroll cue
+ *   3. Countdown      src/components/countdown.html, inside the hero
+ *   4. Stats band
  */
 
-/* ---------- 1. Flyer tile ---------- */
+/* ---------- 1. Sections ---------- */
 
-.container-tappe-tile {
-  position: relative;
+.cnb-section {
+  padding: var(--space-8) 0 0;
 }
 
-.tappe-tile {
-  max-width: 100%;
-  max-height: 100%;
-  border-radius: 3px;
+.cnb-section--last {
+  padding-bottom: var(--space-8);
+}
+
+.cnb-section__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-3xl);
+}
+
+/* Kicker on maroon: gold is readable there (5.2 : 1) */
+.cnb-kicker--gold {
+  color: var(--cnb-gold);
+}
+
+/* Button for dark backgrounds (hero): white outline, filled white on hover */
+.cnb-btn-ghost {
+  --bs-btn-color: var(--cnb-white);
+  --bs-btn-border-color: color-mix(in srgb, var(--cnb-white) 70%, transparent);
+  --bs-btn-hover-color: var(--cnb-red);
+  --bs-btn-hover-bg: var(--cnb-white);
+  --bs-btn-hover-border-color: var(--cnb-white);
+  --bs-btn-active-color: var(--cnb-red);
+  --bs-btn-active-bg: var(--cnb-red-100);
+  --bs-btn-active-border-color: var(--cnb-red-100);
+  background-color: color-mix(in srgb, var(--cnb-ink) 25%, transparent);
+}
+
+/* ---------- 2. Hero ---------- */
+
+.cnb-hero {
+  /* Crossfade between two slides; the same value is FADE_MS in src/javascript/home/hero.js */
+  --hero-fade: 1200ms;
+  /* One slide on screen (SLIDE_MS in hero.js) plus its fade: the zoom never stops mid-screen */
+  --hero-zoom: 8200ms;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  overflow: hidden;
+  color: var(--cnb-white);
+  background-color: var(--cnb-red-flyer); /* seen while the first photo loads */
+}
+
+.cnb-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.cnb-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--hero-fade) ease-in-out;
+}
+
+.cnb-hero__slide.is-active {
   opacity: 1;
+}
+
+.cnb-hero__slide img,
+.cnb-hero__video {
   display: block;
   width: 100%;
-  height: auto;
-  transition: 0.5s ease;
-  backface-visibility: hidden;
+  height: 100%;
+  object-fit: cover;
 }
 
-.middle-tappe-tile {
-  transition: 0.5s ease;
-  opacity: 0;
+.cnb-hero__slide.is-zooming img {
+  animation: cnb-kenburns var(--hero-zoom) linear forwards;
+}
+
+@keyframes cnb-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1%, -1%, 0);
+  }
+}
+
+/* Maroon from the bottom (the flyer band) and a dark veil on the text side */
+.cnb-hero__shade {
   position: absolute;
-  top: 50%;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--cnb-hero-overlay),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cnb-ink) 55%, transparent) 0%,
+      transparent 75%
+    );
+}
+
+.cnb-hero__content {
+  padding-top: var(--space-8);
+  padding-bottom: calc(var(--space-8) + var(--space-5)); /* room for the scroll cue */
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--cnb-ink) 45%, transparent);
+}
+
+.cnb-hero__kicker {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cnb-hero__title {
+  max-width: 14ch;
+  margin-bottom: var(--space-3);
+  color: var(--cnb-white);
+  font-size: clamp(2.75rem, 1.2rem + 6.5vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.cnb-hero__year {
+  color: var(--cnb-gold);
+}
+
+.cnb-hero__tagline {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-editorial);
+  font-size: var(--text-xl);
+  font-style: italic;
+}
+
+.cnb-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cnb-hero__actions .btn {
+  min-width: 11rem;
+  text-shadow: none;
+}
+
+.cnb-hero__scroll {
+  position: absolute;
+  bottom: var(--space-4);
   left: 50%;
-  transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
+  color: var(--cnb-white);
+  transform: translateX(-50%);
+  animation: cnb-nudge 2.4s ease-in-out infinite;
+}
+
+.cnb-hero__scroll:hover,
+.cnb-hero__scroll:focus-visible {
+  color: var(--cnb-gold);
+}
+
+@keyframes cnb-nudge {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 0.4rem);
+  }
+}
+
+/* ---------- 3. Countdown ---------- */
+
+.cnb-countdown {
+  margin-top: var(--space-6);
+}
+
+.cnb-countdown__label {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.cnb-countdown__borgo {
+  color: var(--cnb-gold);
+}
+
+.cnb-countdown__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 5.5rem));
+  gap: var(--space-2);
+}
+
+.cnb-countdown__tile {
+  background-color: color-mix(in srgb, var(--cnb-red-900) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cnb-white) 22%, transparent);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.cnb-countdown__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-1);
+}
+
+.cnb-countdown__value {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.cnb-countdown__unit {
+  margin-top: var(--space-1);
+  color: var(--cnb-gold);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Race-day and off-season sentence: plain text on the hero shade, no box (a box looks like a button) */
+.cnb-countdown__message {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+/* ---------- 4. Stats band ---------- */
+
+.cnb-stats {
+  padding: var(--space-7) 0;
+  background-color: var(--cnb-white);
+  border-bottom: 1px solid var(--cnb-line);
+}
+
+.cnb-stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin-bottom: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .cnb-stats__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cnb-stats__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-.container-tappe-tile:hover .tappe-tile {
-  opacity: 0.3;
+.cnb-stats__value {
+  color: var(--cnb-red);
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-.container-tappe-tile:hover .middle-tappe-tile {
-  opacity: 1;
-}
-
-/* ---------- 2. Countdown ---------- */
-
-#countdown .card {
-  margin-bottom: 2px;
-}
-
-#countdown .card-header {
-  background-color: var(--cnb-red);
-}
-
-#countdown .card-subtitle {
-  color: var(--cnb-gold) !important;
-}
-
-/* ---------- 3. Introduction ---------- */
-
-#lead-text.card {
-  border: none;
-  background: none;
-  box-shadow: none;
-}
-
-@media (max-width: 991px) {
-  /*Apply when columns are squeezed to be like on mobile*/
-  #lead-text .card-body {
-    position: relative;
-    max-height: 200px; /* Adjust height as needed to show 5 lines */
-    overflow: hidden;
-  }
-
-  #show-more-btn {
-    opacity: 0.8;
-    border: none;
-    border-radius: 3px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), var(--cnb-red));
-    width: 100%;
-    font-size: 1.5em;
-    left: 50%;
-    transform: translateX(-50%);
-    cursor: pointer;
-    position: absolute;
-    bottom: 0px;
-    color: var(--cnb-orange);
-  }
-}
-
-@media (min-width: 992px) {
-  #show-more-btn {
-    display: none;
-  }
-}
-
-/* ---------- 4. News ---------- */
-
-#news-accordion .accordion-button.main {
-  background-color: var(--cnb-red);
-  color: var(--cnb-white);
+.cnb-stats__label {
+  margin-top: var(--space-2);
+  color: var(--cnb-muted);
+  font-size: var(--text-sm);
   font-weight: 500;
-}
-
-#news-accordion-flush .accordion-button.collapsed {
-  font-weight: 500;
-}
-
-.accordion-news-image {
-  display: flex;
-  justify-content: center;
-}
-
-.accordion-news-image img {
-  max-width: 60%;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }

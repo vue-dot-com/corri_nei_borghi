@@ -1,31 +1,55 @@
-<div class="accordion" id="news-accordion">
-  <div class="accordion-item">
-    <h2 class="accordion-header">
+<!--
+  news.html — the news of the homepage: a grid of cards and one shared dialog that shows the
+  article picked.
+  Used by: index.html (#news). Filled by src/javascript/home/news.js from src/data/news.json and
+  the Markdown files in public/news/. The grid shows the first cards; "Mostra tutte le news"
+  shows the others.
+-->
+<div class="cnb-news__grid" id="news-grid"></div>
+<div class="cnb-news__more">
+  <button type="button" class="btn btn-outline-primary" id="news-more" hidden>
+    Mostra tutte le news
+  </button>
+</div>
+
+<template id="news-card">
+  <article class="cnb-news-card">
+    <div class="cnb-news-card__media" data-field="media"></div>
+    <div class="cnb-news-card__body">
+      <h3 class="cnb-news-card__title" data-field="title"></h3>
+      <p class="cnb-news-card__excerpt" data-field="excerpt"></p>
       <button
-        class="accordion-button main"
         type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#panelsStayOpen-collapseOne"
-        aria-expanded="true"
-        aria-controls="panelsStayOpen-collapseOne"
+        class="btn btn-secondary btn-sm cnb-news-card__read"
+        data-bs-toggle="modal"
+        data-bs-target="#news-modal"
+        data-field="read"
       >
-        News e comunicazioni
-        <span
-          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-          id="news-count"
-        >
-          99+
-          <span class="visually-hidden">unread messages</span>
-        </span>
+        Leggi
       </button>
-    </h2>
-    <div
-      id="panelsStayOpen-collapseOne"
-      class="accordion-collapse collapse show"
-    >
-      <div class="accordion-body">
-        <div class="accordion accordion-flush" id="news-accordion-flush"></div>
+    </div>
+  </article>
+</template>
+
+<div
+  class="modal fade"
+  id="news-modal"
+  tabindex="-1"
+  aria-labelledby="news-modal-title"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="news-modal-title"></h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Chiudi"
+        ></button>
       </div>
+      <div class="modal-body cnb-article" id="news-modal-body"></div>
     </div>
   </div>
 </div>

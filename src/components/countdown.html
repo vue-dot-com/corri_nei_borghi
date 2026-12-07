@@ -1,10 +1,35 @@
-<div class="card" id="countdown">
-  <div class="card-header">
-    <h6 class="card-subtitle text-body-secondary text-center">
-      Prossima tappa in
-    </h6>
+<!--
+  countdown.html — countdown to the next stage, in the homepage hero.
+  Used by: index.html (#countdown). Filled by src/javascript/home/countdown.js:
+  the borgo goes in .cnb-countdown__borgo, the numbers in [data-unit]. On race day and in the
+  off-season the tiles are hidden and .cnb-countdown__message shows one of the two sentences
+  below ({borgo} is replaced by the name of the stage).
+-->
+<div
+  class="cnb-countdown"
+  data-message-today="Ci vediamo questa sera a {borgo}!"
+  data-message-offseason="🏃‍♀️🏃‍♂️ Stiamo lavorando per la prossima edizione… stay tuned!"
+>
+  <p class="cnb-countdown__label">
+    Prossima tappa: <strong class="cnb-countdown__borgo"></strong>
+  </p>
+  <div class="cnb-countdown__tiles" role="timer" aria-live="off">
+    <div class="cnb-countdown__tile">
+      <span class="cnb-countdown__value" data-unit="days">–</span>
+      <span class="cnb-countdown__unit">Giorni</span>
+    </div>
+    <div class="cnb-countdown__tile">
+      <span class="cnb-countdown__value" data-unit="hours">–</span>
+      <span class="cnb-countdown__unit">Ore</span>
+    </div>
+    <div class="cnb-countdown__tile">
+      <span class="cnb-countdown__value" data-unit="minutes">–</span>
+      <span class="cnb-countdown__unit">Minuti</span>
+    </div>
+    <div class="cnb-countdown__tile">
+      <span class="cnb-countdown__value" data-unit="seconds">–</span>
+      <span class="cnb-countdown__unit">Secondi</span>
+    </div>
   </div>
-  <div class="card-body text-center">
-    <h5 class="countdown-content mb-0"></h5>
-  </div>
+  <p class="cnb-countdown__message" hidden></p>
 </div>

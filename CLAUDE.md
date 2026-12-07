@@ -23,7 +23,7 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
 ## Conventions
 
 - **Relative paths only** for pages, components, data and assets (`src/...`, `public/...`, never `/src/...`).
-  The site must work from any folder and from `python -m http.server`.
+  The site must work from any folder and from any static server.
 - **No year or edition in JavaScript or CSS.** They come from `src/data/config.json` (`currentYear`,
   `edition`). The literal year / edition appear only in the HTML files that `tools/new-year.py` rewrites
   (list in that script). A new HTML file containing the year must be added to that list.
@@ -50,8 +50,9 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
 
 ## How to check a change
 
-- Preview: launch configuration `static` in `.claude/launch.json` (`python -m http.server 8919`), then
-  `http://localhost:8919/`.
+- Preview: launch configuration `static` in `.claude/launch.json` (`python tools/serve.py 8919`), then
+  `http://localhost:8919/`. Not `python -m http.server`: it sends no cache header and the browser mixes
+  new pages with old cached stylesheets and components.
 - Check **all eight pages**, not only the one you changed: they share the stylesheets,
   `src/javascript/utils.js` and the components. After a CSS change also open `styleguide.html`. Console clean, no failed request, 375 / 768 / 1280 px. The `site-qa` agent does this.
 - The preview is Python, production is IIS: MIME types and cache headers can only be checked on the live
@@ -68,4 +69,4 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
 ## Workflow
 
 - A change is not finished until the documents it touches are updated.
-- **Do not commit, push or deploy.** The developer reviews every change and commits it. Agents never do.
+- **Do not commit, push or deploy.** The developer reviews every change and commits it. Agents never do, they only suggest a meaningful commit to use.

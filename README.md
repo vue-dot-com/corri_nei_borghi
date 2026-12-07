@@ -22,11 +22,16 @@ server.
 Serve solo Python 3. Dalla cartella principale del progetto:
 
 ```bash
-python -m http.server 8919
+python tools/serve.py
 ```
 
 poi apri <http://localhost:8919/>. Aprire i file `.html` con un doppio clic non funziona: le pagine
 caricano componenti e dati con `fetch`, che richiede un server.
+
+Usa `tools/serve.py` e non `python -m http.server`: il server semplice di Python non dice al browser
+per quanto tenere i file, e il browser dopo una modifica può mescolare la pagina nuova con fogli di
+stile e componenti vecchi (impaginazione rotta, riquadri vuoti). Se succede lo stesso, ricarica con
+**Ctrl+Maiusc+R**.
 
 L'anteprima non legge `web.config`: tipi di file e cache si possono verificare solo sul sito online
 (vedi [docs/HOSTING.md](docs/HOSTING.md)).
@@ -41,7 +46,7 @@ corri_nei_borghi/
 ├── web.config               configurazione del server (IIS)
 ├── robots.txt, sitemap.xml
 ├── public/
-│   ├── style/               fogli di stile: tokens.css, style.css, chrome.css, home.css, pages.css
+│   ├── style/               fogli di stile: tokens.css, style.css, chrome.css, home*.css, pages.css
 │   ├── fonts/               caratteri Bitter e Rubik, con le licenze
 │   ├── images/              loghi, sponsor, mappe dei percorsi, volantini
 │   ├── media/               foto di copertina, per anno e borgo
@@ -50,8 +55,8 @@ corri_nei_borghi/
 ├── src/
 │   ├── components/          pezzi di pagina riutilizzati (menu, footer, schede…)
 │   ├── data/                contenuti: config.json, tappe/<anno>.json, news.json…
-│   └── javascript/          constants.js (carica i dati), core/components.js (menu e componenti),
-│                            utils.js (le altre funzioni)
+│   └── javascript/          constants.js (carica i dati), core/ (menu, componenti, date,
+│                            immagini), home/ (le parti della home), utils.js (le altre funzioni)
 ├── tools/                   script da eseguire a mano
 ├── docs/                    documentazione
 └── .claude/agents/          agenti di Claude Code
@@ -76,7 +81,7 @@ Entrambi sono spiegati in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 
 - HTML5, CSS3, JavaScript (moduli ES), nessun framework e nessun build tool
 - Bootstrap 5.3.3 (da CDN)
-- `marked` (da CDN) per mostrare le notizie scritte in Markdown
+- `marked` 15.0.12 (da CDN, versione fissata) per mostrare le notizie scritte in Markdown
 - Caratteri Bitter e Rubik, ospitati sul sito (`public/fonts/`), licenza SIL OFL
 
 ## Pubblicazione

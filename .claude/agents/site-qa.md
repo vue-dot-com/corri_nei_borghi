@@ -17,7 +17,7 @@ You are the quality checker for the **Corri nei Borghi** website (static HTML / 
 
 1. Read `CLAUDE.md` and `docs/ARCHITECTURE.md` for the current page list, file map and conventions. They win over this file if they disagree (and report the disagreement).
 2. Read `src/data/config.json` → `currentYear`. Use it wherever a check needs the season year.
-3. Start the preview: `preview_start` with the launch configuration named `static` (it runs `python -m http.server 8919`). The site is at `http://localhost:8919/`.
+3. Start the preview: `preview_start` with the launch configuration named `static` (it runs `python tools/serve.py 8919`, a static server that sends `Cache-Control: no-cache`). The site is at `http://localhost:8919/`.
 
 # Pages
 
@@ -44,7 +44,7 @@ Use `resize_window`, reload, then:
 
 ## 3. Functions
 
-- **index.html** — the countdown shows a text (a countdown, "Ci vediamo questa sera a …", or the off-season message); the news list has one entry per item with `"published": true` in `src/data/news.json`; opening one shows rendered markdown (headings and tables, not raw `#` or `|`); the three buttons `#button-color`, `#button-classifiche`, `#button-babyrun` exist.
+- **index.html** — the hero shows a photo (or the video of `src/data/hero.json`); the countdown shows four tiles with a borgo name, or "Ci vediamo questa sera a …", or the off-season message; the "Prossima tappa" card (or "Ci vediamo nel …" in the off-season) and the stage strip (one pin per race of the year, prev / next buttons scroll it; clicking a photo opens `tappe.html#tappa-<borgo>` scrolled to that card, below the navbar) are filled; the stats band shows numbers; there is one news card per item with `"published": true` in `src/data/news.json` (6 visible, the rest after "Mostra tutte le news"); "Leggi" opens the dialog with rendered markdown (headings and tables, not raw `#` or `|`); the letter of the board opens and closes; `#button-color` (ISCRIVITI) leads to `tappe.html`. With reduced motion emulated, the hero shows one photo without zoom.
 - **tappe.html** — one card per race in `src/data/tappe/<currentYear>.json`; for at least two different races, each of the four dialogs (Programma, Percorso, Regolamento, Classifiche) opens and shows that race's own content.
 - **classifiche.html** and **media.html** — one tab per year in `config.dataYears`; switching tab changes the content.
 - **contatti.html** — sending the empty form shows the validation messages and opens nothing.

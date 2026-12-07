@@ -43,6 +43,12 @@
   color: var(--cnb-red);
 }
 
+/* Target of links like tappe.html#tappa-clusone, at the top of each card (added by utils.js):
+   stop below the fixed navbar */
+.card-tappe-anchor {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
 #card-tappe .card-buttons {
   display: flex;
   flex-direction: column;

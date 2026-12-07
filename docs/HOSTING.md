@@ -45,11 +45,23 @@ To serve a new file type, add a `<remove>` + `<mimeMap>` pair in the same block.
 | `public/style`, `public/news`, anything else new under `public` | 10 minutes | edit the file in place |
 | `src` (JavaScript, JSON data, HTML components) | 10 minutes | edit the file in place |
 | `public/media`, `public/images`, `public/fonts`, `public/files` | 365 days | **new content = new file name** |
-| the HTML pages in the root | not set (the browser revalidates them) | edit the file in place |
+| the HTML pages in the root, `robots.txt`, `sitemap.xml` | `no-cache`: revalidated on every visit | edit the file in place |
 
 After the 10 minutes the browser asks the server whether the file changed (`ETag` / `Last-Modified`) and
 downloads it again only if it did. So an edit is live for every visitor within about 10 minutes, with no
 renaming and no version numbers.
+
+**Pages and their parts can be out of step for up to 10 minutes.** A page is always fresh, but the
+stylesheets and components it loads may still be the copies of the visit before. When a change alters
+the structure of a component together with its page (e.g. the homepage of redesign Phase 2), a returning
+visitor who reloads within 10 minutes of the deploy can see a broken layout once; the next visit is
+right. Accepted, because renaming files would cost more than it saves.
+
+Until December 2026 the root pages had no cache header, so browsers kept them for a time they
+guessed themselves (often days) and could pair an old page with new scripts. The `no-cache` default at the
+top of `web.config` ended this. **Deploy it before a change that removes functions an old page calls**
+(Phase 2 removed `startTimer` and the news functions from `utils.js`), and wait a few days, so that the
+old pages have left the browsers.
 
 ### Why the stylesheet link is `style.css?v=2`
 

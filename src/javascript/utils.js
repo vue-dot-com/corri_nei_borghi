@@ -1,6 +1,6 @@
 /**
  * utils.js — the page functions that are not in a module yet: cards, dialogs, rankings,
- * countdown, news, media, contact form.
+ * media, contact form.
  *
  * Used by: every page, as a classic script: each function is a global.
  * Reads:   the data the pages pass in (from constants.js) and the fragments in src/components/.
@@ -250,7 +250,15 @@ async function generateTappeCards(tappe, year, componentId, babyRunFormUrl) {
       (modal) => (modal.id = `${modal.id}-${gara.location.toLowerCase()}`),
     );
 
-    return tempElement.querySelector("#card-tappe");
+    // Links like tappe.html#tappa-clusone (homepage stage strip) need one target per card.
+    // The card keeps id="card-tappe", which pages.css styles: the target is an empty element at
+    // the top of the card, so a stylesheet still in a browser's cache keeps matching the card.
+    const card = tempElement.querySelector("#card-tappe");
+    const anchor = document.createElement("span");
+    anchor.id = `tappa-${gara.location.toLowerCase()}`;
+    anchor.className = "card-tappe-anchor";
+    card.prepend(anchor);
+    return card;
   });
 
   // Wait for all fetch and population operations to complete
@@ -278,6 +286,17 @@ async function generateTappeCards(tappe, year, componentId, babyRunFormUrl) {
 
   // Add event listener for window resize
   window.addEventListener("resize", resizeButtonGroup);
+
+  // The cards did not exist when the browser read the #tappa-<borgo> part of the address:
+  // scroll to the card now, after the button groups above have their final size. Web fonts
+  // can still change the height of the cards above, so scroll again when they are ready.
+  const target = window.location.hash
+    ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+    : null;
+  if (target) {
+    target.scrollIntoView();
+    document.fonts.ready.then(() => target.scrollIntoView());
+  }
 }
 
 /**
@@ -485,146 +504,6 @@ function enablePopovers() {
   );
 }
 
-function convertDates(tappe, year) {
-  const tappeFilteredOnYear = tappe.filter((elem) => elem.year == year)[0];
-  return tappeFilteredOnYear.gare.map((gara) => {
-    const [y, m, d] = gara.isoDate.split("-").map(Number);
-    return new Date(Date.UTC(y, m - 1, d, 0, 0, 0)).getTime();
-  });
-}
-
-/**
- * Starts a countdown timer for the next race and updates the UI component with the remaining time.
- * @param {Array} tappe - Array of race data.
- * @param {number} year - The year to filter the races.
- * @param {string} componentName - The ID of the UI component to update.
- */
-function startTimer(tappe, year, componentName) {
-  const tappeFilteredOnYear = tappe.filter((elem) => elem.year == year)[0];
-  // Set start date
-  const start = new Date();
-  start.setUTCHours(0, 0, 0, 0);
-  const convertedDates = convertDates(tappe, year);
-  let nextDates = convertedDates.filter((date) => date >= start.getTime());
-
-  if (nextDates.length > 0) {
-    const tappaName =
-      tappeFilteredOnYear.gare[
-        tappeFilteredOnYear.gare.length - nextDates.length
-      ].location;
-    const nextDate = nextDates[0];
-    const intervalId = setInterval(() => {
-      const now = new Date();
-      let difference = nextDate - now.getTime();
-
-      const targetDate = new Date(nextDate);
-      const endOfDay = new Date(
-        targetDate.getUTCFullYear(),
-        targetDate.getUTCMonth(),
-        targetDate.getUTCDate(),
-        23,
-        59,
-        59,
-      );
-
-      if (start >= targetDate && now <= endOfDay) {
-        document
-          .getElementById(componentName)
-          .getElementsByClassName("countdown-content")[0].innerText =
-          `Ci vediamo questa sera a ${tappaName}!`;
-        clearInterval(intervalId); // Clear the interval once the target date is reached
-        return;
-      }
-
-      if (difference <= 0) {
-        difference = 0; // Ensure difference doesn't go negative
-      }
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      difference -= days * 1000 * 60 * 60 * 24;
-
-      const hours = Math.floor(difference / (1000 * 60 * 60));
-      difference -= hours * 1000 * 60 * 60;
-
-      const minutes = Math.floor(difference / (1000 * 60));
-      difference -= minutes * 1000 * 60;
-
-      const seconds = Math.floor(difference / 1000);
-
-      const countdownString = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-      // Update the UI component with the countdown string
-      document
-        .getElementById(componentName)
-        .getElementsByClassName("countdown-content")[0].innerText =
-        countdownString;
-    }, 1000);
-  } else {
-    // Optionally handle the case when there are no upcoming dates
-    document
-      .getElementById(componentName)
-      .getElementsByClassName("countdown-content")[0].innerText =
-      "🏃‍♀️🏃‍♂️Stiamo lavorando per la prossima edizione...stay tuned!";
-  }
-}
-
-/**
- * Toggles the visibility of text on the first page for mobile devices.
- */
-function showMoreText() {
-  const textElement = document.querySelectorAll("#lead-text .card-body")[0];
-  const button = document.getElementById("show-more-btn");
-  if (window.innerWidth < 1200) {
-    if (textElement.style["max-height"]) {
-      textElement.style.maxHeight = null;
-      button.innerHTML = `
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25"
-              height="25"
-              fill="currentColor"
-              class="bi bi-chevron-down"
-              viewBox="0 0 16 16"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
-              />
-            </svg>
-      `;
-    } else {
-      textElement.style.maxHeight = textElement.scrollHeight + "px";
-      button.innerHTML = `
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25"
-              height="25"
-              fill="currentColor"
-              class="bi bi-chevron-up"
-              viewBox="0 0 16 16"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"
-              />
-            </svg>
-      `;
-    }
-  }
-}
-
-/**
- * Counts the number of news items in the news accordion and updates the badge with the count.
- */
-async function countNews() {
-  const news = document.getElementById("news");
-  const newsAccordion = news.querySelector("#news-accordion-flush");
-  const newsArray = newsAccordion.getElementsByClassName("accordion-item");
-  const nNews = newsArray.length;
-  const badge = news.querySelector("#news-count");
-  badge.textContent = nNews;
-}
-
 /**
  * Generates cards for the media page based on the provided data.
  * Dynamically populates and appends the cards to the specified container.
@@ -743,84 +622,6 @@ async function generateMediaCards(tappe, year, componentId) {
     cards.forEach((card) => {
       if (card) {
         cardContainer.appendChild(card);
-      }
-    });
-  }
-}
-
-/**
- * Generates accordion items for the news section based on the provided data.
- * Dynamically populates and appends the items to the specified container.
- * @param {Array} news - Array of news data.
- * @param {string} componentId - The ID of the container element for the accordion items.
- */
-async function generateNewsAccordionItems(news, componentId) {
-  // Get the container element for the cards
-  const newsAccordion = document.getElementById(componentId);
-  const newsAccordionFlush = newsAccordion.querySelector(
-    "#news-accordion-flush",
-  );
-
-  // Loop through each news and create an accordion item, then populate and append it
-  // Array to store promises for fetching HTML content, in this way news items are ordered by appearance.
-  const fetchPromises = news.map(async (item, index) => {
-    if (!item.published) return;
-    // Fetch card.html content
-    const response = await fetch("src/components/accordion_news_item.html");
-    const html = await response.text();
-
-    // Create a temporary element to parse the HTML string
-    let tempElement = document.createElement("div");
-    tempElement.innerHTML = html.trim();
-
-    // Populate card with data
-
-    // Add title and data-bs-target / aria-controls attributes
-    let button = tempElement.querySelector("button.accordion-button");
-    button.innerHTML = `${item.title}`;
-    button.setAttribute("data-bs-target", `#flush-collapse-${index}`);
-    button.setAttribute("aria-controls", `flush-collapse-${index}`);
-
-    // Set container div id attribute
-    let collapse = tempElement.querySelector("div.accordion-collapse.collapse");
-    collapse.setAttribute("id", `flush-collapse-${index}`);
-    // Add body
-    const body = document.createElement("div");
-    if (item.bodyFile) {
-      const mdResponse = await fetch(item.bodyFile);
-      const mdText = await mdResponse.text();
-      body.innerHTML =
-        typeof marked !== "undefined" ? marked.parse(mdText) : mdText;
-    } else if (item.body) {
-      body.innerHTML =
-        typeof marked !== "undefined" ? marked.parse(item.body) : item.body;
-    }
-    tempElement.querySelector(".accordion-body").appendChild(body);
-
-    // Add image
-    if (item.image) {
-      tempElement.querySelector(".accordion-news-image").innerHTML =
-        `<img loading="lazy" src=${item.image} class="img-thumbnail" />`;
-    } else {
-      tempElement.querySelector(".accordion-news-image").remove();
-    }
-
-    return tempElement.querySelector(".accordion-item");
-  });
-
-  // Wait for all fetch and population operations to complete
-  const accordionItems = await Promise.all(fetchPromises);
-
-  if (
-    accordionItems.length === 0 ||
-    accordionItems.every((card) => card === null)
-  ) {
-    newsAccordionFlush.innerHTML = "";
-  } else {
-    // Append all accordion items to the news accordion in the correct order
-    accordionItems.forEach((item) => {
-      if (item) {
-        newsAccordionFlush.appendChild(item);
       }
     });
   }

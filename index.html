@@ -38,171 +38,236 @@
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
     <link rel="stylesheet" href="public/style/home.css" />
+    <link rel="stylesheet" href="public/style/home-stages.css" />
+    <link rel="stylesheet" href="public/style/home-news.css" />
   </head>
   <body>
-    <!------>
     <div id="navbar"></div>
 
-    <!------>
-
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10">
-        <div class="row flex-lg-row align-items-center g-5 py-3">
-          <div class="col-lg-6">
-            <div>
-              <h1
-                class="display-5 fw-bold text-body-emphasis lh-1 mb-3"
-                style="color: var(--cnb-red) !important"
-              >
-                <b> Corri nei Borghi 2026</b>
-              </h1>
-              <h2
-                class="display-10 text-body-emphasis lh-3 mb-3"
-                style="color: var(--cnb-orange) !important"
-              >
-                XIX^ Edizione <i>- una tappa tira l'altra...</i>
-              </h2>
-            </div>
-            <div class="card" id="lead-text">
-              <div class="card-body">
-                <p class="lead" id="text">
-                  La
-                  <strong class="text-cnb-orange" style="font-weight: bold"
-                    >XIX edizione</strong
-                  >
-                  del
-                  <strong class="text-cnb-red" style="font-weight: bold"
-                    >Circuito Corri nei Borghi 2026</strong
-                  >
-                  ha definito il proprio calendario. Ben
-                  <strong>otto eventi</strong> scandiranno il periodo dall'
-                  <strong
-                    style="
-                      background-color: rgba(255, 255, 0, 0.5);
-                      font-weight: bold;
-                    "
-                    >11 luglio al 29 agosto</strong
-                  >, abbracciando il suggestivo scenario della
-                  <strong
-                    style="
-                      background-color: rgba(0, 128, 0, 0.5);
-                      font-weight: bold;
-                    "
-                    >medio-alta Val Seriana</strong
-                  >
-                  durante la stagione turistica più vivace. La continuità del
-                  progetto, la collaborazione e il sostegno della nostra
-                  comunità mantengono vivo l'entusiasmo, spingendo sempre più
-                  borghi ad unirsi al
-                  <strong class="text-cnb-red" style="font-weight: bold"
-                    >Circuito Corri nei Borghi</strong
-                  >. Ancora una volta, a Cerete spetta il merito di ospitare il
-                  <strong
-                    style="
-                      background-color: rgba(255, 255, 0, 0.5);
-                      font-weight: bold;
-                    "
-                    >Trofeo Danilo Fiorina</strong
-                  >, consegnandolo alle squadre meritevoli durante il gran
-                  finale del <strong>29 agosto 2026</strong>.
-                  <br />
-                  <i>Il direttivo</i>
-                </p>
-
-                <button id="show-more-btn">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="25"
-                    height="25"
-                    fill="currentColor"
-                    class="bi bi-chevron-down"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div
-              class="d-flex flex-column flex-lg-row gap-2 mb-3 justify-content-center justify-content-lg-center"
-            >
-              <!-- <span
-                class="d-flex justify-content-center"
+    <main id="main">
+      <!-- Hero: photo slideshow (src/data/hero.json), title, main actions, countdown.
+           "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
+      <section class="cnb-hero" aria-labelledby="hero-title">
+        <div class="cnb-hero__media" id="hero-media"></div>
+        <div class="cnb-hero__shade"></div>
+        <div class="container cnb-hero__content">
+          <p class="cnb-hero__kicker">XIX^ Edizione · Val Seriana</p>
+          <h1 class="cnb-hero__title" id="hero-title">
+            Corri nei Borghi <span class="cnb-hero__year">2026</span>
+          </h1>
+          <p class="cnb-hero__tagline">una tappa tira l'altra…</p>
+          <div class="cnb-hero__actions">
+            <!-- When registrations are closed, wrap the ISCRIVITI link in this popover:
+              <span
+                class="d-inline-block"
                 tabindex="0"
                 data-bs-toggle="popover"
                 data-bs-trigger="hover focus"
                 data-bs-title="Iscrizioni chiuse"
                 data-bs-content="Al momento le iscrizioni sono chiuse. Quando le apriremo, sarai reindirizzato al sito Endu per completare la tua iscrizione alla tappa selezionata. Grazie!"
-              > -->
-              <button
-                type="button"
-                class="btn btn-primary btn-lg bouncing-text flex-lg-grow-1"
-                id="button-color"
-                style="flex-basis: 48%"
-              >
-                <b>ISCRIVITI</b>
-              </button>
-              <!-- </span> -->
-              <!-- <span
-                class="d-inline-block"
-                tabindex="0"
-                data-bs-toggle="popover"
-                data-bs-trigger="hover focus"
-                data-bs-title="Classifiche non disponibili"
-                data-bs-content="Al momento le classifiche non sono disponibili. Non appena saranno pubblicate potrai consultarle. Grazie!"
-              > -->
-              <button
-                type="button"
-                class="btn btn-outline-secondary btn-lg flex-lg-grow-1"
-                id="button-classifiche"
-                style="flex-basis: 48%"
-              >
-                Classifiche circuito
-              </button>
-              <!-- </span> -->
-            </div>
-            <div
-              class="d-flex justify-content-center mb-5 flex-column flex-lg-row"
+              > … </span>
+            -->
+            <a
+              href="tappe.html"
+              class="btn btn-primary btn-lg bouncing-text"
+              id="button-color"
             >
+              <b>ISCRIVITI</b>
+            </a>
+            <a href="#tappe-strip" class="btn btn-lg cnb-btn-ghost">
+              Scopri le tappe
+            </a>
+          </div>
+          <div class="cnb-hero__countdown" id="countdown"></div>
+        </div>
+        <a class="cnb-hero__scroll" href="#prossima-tappa" aria-label="Vai ai contenuti">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+            />
+          </svg>
+        </a>
+      </section>
+
+      <!-- Next stage, or the end-of-season card (home/spotlight.js) -->
+      <section class="cnb-section" id="prossima-tappa" aria-label="Prossima tappa">
+        <div class="container" id="spotlight"></div>
+      </section>
+
+      <!-- Stage strip: the flyer, made interactive (home/stages.js) -->
+      <section class="cnb-stages" id="tappe-strip" aria-labelledby="stages-title">
+        <div class="container">
+          <div class="cnb-stages__head">
+            <div>
+              <p class="cnb-kicker cnb-kicker--gold">Il calendario 2026</p>
+              <h2 class="cnb-stages__title" id="stages-title">Le tappe</h2>
+            </div>
+            <div class="cnb-stages__buttons">
               <button
                 type="button"
-                class="btn btn-secondary flex-lg-grow-1"
-                style="flex-basis: 48%"
-                id="button-babyrun"
+                class="cnb-stages__button"
+                id="stages-prev"
+                aria-label="Tappe precedenti"
+                aria-controls="stages-rail"
               >
-                Iscrizioni Baby Run
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                </svg>
               </button>
-            </div>
-
-            <div id="countdown"></div>
-
-            <div class="container-tappe-tile">
-              <img
-                loading="lazy"
-                class="tappe-tile"
-                src="public/images/2026_tappe_tile.webp"
-                alt="Tappe 2026"
-              />
-              <div class="middle-tappe-tile">
-                <button
-                  onclick="location.href = 'tappe.html'"
-                  type="button"
-                  class="btn btn-primary"
-                >
-                  <strong>Scopri tutte le Tappe</strong>
-                </button>
-              </div>
+              <button
+                type="button"
+                class="cnb-stages__button"
+                id="stages-next"
+                aria-label="Tappe successive"
+                aria-controls="stages-rail"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+                </svg>
+              </button>
             </div>
           </div>
+          <ol class="cnb-stages__rail" id="stages-rail"></ol>
+          <div class="cnb-stages__footer">
+            <a href="tappe.html" class="btn btn-primary">Programmi e percorsi di tutte le tappe</a>
+          </div>
         </div>
-        <div id="news"></div>
-      </div>
+      </section>
+
+      <!-- Stats band: numbers from config.json and the races (home/stats.js) -->
+      <section class="cnb-stats" id="stats" aria-label="Il circuito in numeri">
+        <ul class="container cnb-stats__list">
+          <li class="cnb-stats__item">
+            <span class="cnb-stats__value" data-stat="edition"></span>
+            <span class="cnb-stats__label">edizioni</span>
+          </li>
+          <li class="cnb-stats__item">
+            <span class="cnb-stats__value" data-stat="borghi"></span>
+            <span class="cnb-stats__label">borghi</span>
+          </li>
+          <li class="cnb-stats__item">
+            <span class="cnb-stats__value" data-stat="km"></span>
+            <span class="cnb-stats__label">km di gara competitiva</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- News cards and the shared article dialog (home/news.js) -->
+      <section class="cnb-section" aria-labelledby="news-title">
+        <div class="container">
+          <p class="cnb-kicker">Dal circuito</p>
+          <h2 class="cnb-section__title" id="news-title">News e comunicazioni</h2>
+          <div id="news"></div>
+        </div>
+      </section>
+
+      <!-- Letter of the board: folded by default, opened by the visitor (no JavaScript) -->
+      <section class="cnb-section cnb-section--last" aria-label="Lettera del direttivo">
+        <div class="container">
+          <details class="cnb-letter">
+            <summary class="cnb-letter__summary">
+              <span>
+                <span class="cnb-kicker">Lettera del direttivo</span>
+                <span class="cnb-letter__title">Una tappa tira l'altra</span>
+              </span>
+              <svg class="cnb-letter__icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+              </svg>
+            </summary>
+            <div class="cnb-letter__body">
+              <p>
+                La <strong>XIX edizione</strong> del
+                <strong>Circuito Corri nei Borghi 2026</strong> ha definito il
+                proprio calendario. Ben <strong>otto eventi</strong> scandiranno
+                il periodo dall'<strong class="hl-yellow">11 luglio al 29 agosto</strong>,
+                abbracciando il suggestivo scenario della
+                <strong class="hl-green">medio-alta Val Seriana</strong> durante
+                la stagione turistica più vivace. La continuità del progetto, la
+                collaborazione e il sostegno della nostra comunità mantengono vivo
+                l'entusiasmo, spingendo sempre più borghi ad unirsi al
+                <strong>Circuito Corri nei Borghi</strong>. Ancora una volta, a
+                Cerete spetta il merito di ospitare il
+                <strong class="hl-yellow">Trofeo Danilo Fiorina</strong>,
+                consegnandolo alle squadre meritevoli durante il gran finale del
+                <strong>29 agosto 2026</strong>.
+              </p>
+              <p class="cnb-letter__sign">Il direttivo</p>
+            </div>
+          </details>
+        </div>
+      </section>
     </main>
+
+    <!-- Templates filled by the homepage scripts: the words stay here, the data comes from JSON -->
+    <template id="spotlight-next">
+      <article class="cnb-spotlight">
+        <div class="cnb-spotlight__media" data-field="cover"></div>
+        <div class="cnb-spotlight__body">
+          <div class="cnb-spotlight__head">
+            <span data-field="pin"></span>
+            <div class="cnb-spotlight__heading">
+              <p class="cnb-kicker">Prossima tappa</p>
+              <h2 class="cnb-spotlight__title" data-field="location"></h2>
+              <p class="cnb-spotlight__name" data-field="name"></p>
+            </div>
+            <img class="cnb-spotlight__logo" data-field="logo" alt="" width="72" height="72" />
+          </div>
+          <p class="cnb-spotlight__text" data-field="description"></p>
+          <ul class="cnb-spotlight__badges">
+            <li class="cnb-badge" data-badge="km">Competitiva <strong data-value></strong></li>
+            <li class="cnb-badge" data-badge="dislivello">Dislivello <strong data-value></strong></li>
+            <li class="cnb-badge" data-badge="partenza">Prima partenza <strong data-value></strong></li>
+          </ul>
+          <div class="cnb-spotlight__actions">
+            <a class="btn btn-primary" data-field="iscrizioni" target="_blank" rel="noopener">Iscriviti su Endu</a>
+            <a class="btn btn-outline-primary" data-field="dettagli" href="tappe.html">Dettagli della tappa</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="spotlight-offseason">
+      <article class="cnb-spotlight cnb-spotlight--offseason">
+        <div class="cnb-spotlight__media" data-field="cover"></div>
+        <div class="cnb-spotlight__body">
+          <p class="cnb-kicker">Stagione conclusa</p>
+          <h2 class="cnb-spotlight__title">Ci vediamo nel <span data-field="nextYear"></span>!</h2>
+          <p class="cnb-spotlight__text">
+            Grazie ad atleti, famiglie, volontari e borghi per un'altra estate di corsa.
+            Le classifiche finali del circuito sono online e le foto di ogni tappa ti aspettano.
+          </p>
+          <div class="cnb-spotlight__actions">
+            <a class="btn btn-primary" data-field="classifica" target="_blank" rel="noopener">Classifica finale del circuito</a>
+            <a class="btn btn-outline-primary" href="media.html">Rivivi le tappe in foto</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="stage-item">
+      <li class="cnb-stage">
+        <span data-field="pin"></span>
+        <h3 class="cnb-stage__name" data-field="location"></h3>
+        <span class="cnb-stage__status" data-status="done">✓ Conclusa</span>
+        <span class="cnb-stage__status" data-status="next">Prossima tappa</span>
+        <span class="cnb-stage__status" data-status="upcoming">In arrivo</span>
+        <a class="cnb-stage__thumb" data-field="thumb" aria-label="Vai alla tappa"></a>
+        <div class="cnb-stage__links">
+          <a data-field="classifica" target="_blank" rel="noopener">Classifica</a>
+          <a data-field="foto" href="media.html">Foto</a>
+          <a data-field="dettagli" href="tappe.html">Dettagli</a>
+        </div>
+      </li>
+    </template>
+
     <!---Sponsors-->
     <div id="sponsor"></div>
 
@@ -212,59 +277,53 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+      integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+"
+      crossorigin="anonymous"
+    ></script>
 
     <script src="src/javascript/utils.js"></script>
+    <!-- The hero does not wait for the race data: its photos start loading at once -->
+    <script type="module">
+      import { initHero } from "./src/javascript/home/hero.js";
+      initHero("hero-media");
+    </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { startCountdown } from "./src/javascript/home/countdown.js";
+      import { renderSpotlight } from "./src/javascript/home/spotlight.js";
+      import { renderStages } from "./src/javascript/home/stages.js";
+      import { renderStats } from "./src/javascript/home/stats.js";
+      import { renderNews } from "./src/javascript/home/news.js";
+
       const currentYear = constants.config.currentYear;
-      // Call the fetch navbar
+      const yearData = getYearData(constants.tappe, currentYear);
+
       fetchAndInsertNavbar("home");
-      // Call other functions to insert components
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
-      fetchAndInsertComponent(
-        "src/components/countdown.html",
-        "countdown",
-      ).then(() => {
-        // Start the timer
-        startTimer(constants.tappe, currentYear, "countdown");
-      });
-      fetchAndInsertComponent("src/components/news.html", "news").then(
-        async () => {
-          // Add news
-          await generateNewsAccordionItems(constants.news, "news");
-          // Count news to show correct number inside accordion
-          await countNews();
-        },
+
+      if (yearData) {
+        fetchAndInsertComponent("src/components/countdown.html", "countdown").then(
+          () => startCountdown(yearData.gare, "countdown"),
+        );
+        renderSpotlight(yearData, "spotlight");
+        renderStages(yearData, "stages-rail", "stages-prev", "stages-next");
+        renderStats(constants.config, yearData, "stats");
+      }
+
+      fetchAndInsertComponent("src/components/news.html", "news").then(() =>
+        renderNews(constants.news, "news"),
       );
 
-      // Call to enable popovers on the page
+      // Popovers of the commented "Iscrizioni chiuse" wrapper, when it is in use
       enablePopovers();
-      // Redirect to tappe page on button Iscriviti click
-      document.getElementById("button-color").onclick = function () {
-        location.href = "tappe.html";
-      };
-      // Redirect to Endu classifiche
-      document.getElementById("button-classifiche").onclick = function () {
-        location.href = "classifiche.html";
-        const currentTappa = constants.tappe.find(
-          (t) => t.year === currentYear,
-        );
-        if (currentTappa) {
-          window.open(currentTappa.trofeo.links.classifiche, "_blank");
-        }
-      };
-      // Redirect to Google form
-      document.getElementById("button-babyrun").onclick = function () {
-        window.open(constants.config.babyRunFormUrl, "_blank");
-      };
-      // Show/hide text in mobile website
-      document.getElementById("show-more-btn").onclick = showMoreText;
     </script>
   </body>
 </html>

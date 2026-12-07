@@ -1,0 +1,224 @@
+/*
+ * home-news.css — rules of the homepage, part 3: news and the letter of the board.
+ *
+ * Used by: index.html, loaded after home-stages.css.
+ * Reads:   the variables of tokens.css.
+ *
+ * Contents
+ *   1. News           cards (src/components/news.html) and the article dialog (home/news.js)
+ *   2. Letter         letter of the board, folded; highlights .hl-yellow, .hl-green
+ */
+
+/* ---------- 1. News ---------- */
+
+.cnb-news__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+}
+
+.cnb-news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.cnb-news-card:hover,
+.cnb-news-card:focus-within {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+/* A news without a picture: the flag strip on top instead */
+.cnb-news-card--text {
+  background: var(--cnb-flag-gradient) top / 100% var(--cnb-flag-height) no-repeat
+    var(--cnb-white);
+}
+
+.cnb-news-card__media {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background-color: var(--cnb-red-100);
+}
+
+.cnb-news-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cnb-news-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.cnb-news-card__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.cnb-news-card__excerpt {
+  flex: 1;
+  margin: 0;
+  color: var(--cnb-muted);
+  font-size: var(--text-sm);
+}
+
+.cnb-news-card__read {
+  align-self: flex-start;
+  min-width: 6rem;
+}
+
+.cnb-news__more {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+/* The article inside the dialog: Markdown turned into HTML */
+.cnb-article {
+  font-family: var(--font-editorial);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.cnb-article h1,
+.cnb-article h2,
+.cnb-article h3,
+.cnb-article h4 {
+  margin-top: var(--space-5);
+  font-size: var(--text-xl);
+  text-transform: none;
+}
+
+.cnb-article img,
+.cnb-article iframe {
+  max-width: 100%;
+}
+
+.cnb-article img {
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.cnb-article__image {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+/* Podium tables: scroll sideways inside the dialog when they are wider */
+.cnb-article table {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-5);
+  overflow-x: auto;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  border-collapse: collapse;
+}
+
+.cnb-article th,
+.cnb-article td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--cnb-line);
+}
+
+.cnb-article th {
+  color: var(--cnb-red-800);
+  background-color: var(--cnb-red-100);
+}
+
+/* ---------- 2. Letter ---------- */
+
+.cnb-letter {
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.cnb-letter__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cnb-letter__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cnb-letter__summary:focus-visible {
+  outline: 3px solid var(--cnb-orange);
+  outline-offset: 2px;
+}
+
+.cnb-letter__title {
+  display: block;
+  color: var(--cnb-red);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.cnb-letter__icon {
+  flex: none;
+  color: var(--cnb-red);
+  transition: transform var(--transition);
+}
+
+.cnb-letter[open] .cnb-letter__icon {
+  transform: rotate(180deg);
+}
+
+.cnb-letter__body {
+  padding: 0 var(--space-6) var(--space-6);
+  font-family: var(--font-editorial);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.cnb-letter__body strong {
+  color: var(--cnb-red);
+}
+
+.cnb-letter__sign {
+  margin: 0;
+  font-style: italic;
+  text-align: right;
+}
+
+/* Highlighted words: brand gold and flag green, ink text stays readable on both */
+.hl-yellow,
+.hl-green {
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+.cnb-letter__body .hl-yellow,
+.cnb-letter__body .hl-green {
+  color: var(--cnb-ink);
+}
+
+.hl-yellow {
+  background-color: color-mix(in srgb, var(--cnb-gold) 45%, transparent);
+}
+
+.hl-green {
+  background-color: color-mix(in srgb, var(--cnb-flag-4) 28%, transparent);
+}

@@ -52,8 +52,13 @@ valori. Il `location` deve essere unico nell'anno.
    }
    ```
 
-   - `image` è facoltativa (`""` per non mostrarla).
+   - `image` è facoltativa (`""` per non mostrarla): senza immagine la scheda mostra la striscia
+     della bandiera.
    - Con `"published": false` la notizia resta nascosta: utile per prepararla in anticipo.
+
+   In home ogni notizia è una scheda: titolo, immagine e le prime righe del **primo paragrafo** del
+   testo (titoli, tabelle e immagini vengono saltati). Scrivi quindi un primo paragrafo che si legga
+   bene anche da solo. Le prime 6 notizie sono visibili, le altre compaiono con "Mostra tutte le news".
 
 Per il resoconto di una tappa c'è l'agente `news-tappa` di Claude Code ("scrivi la news di Vertova"):
 recupera le classifiche da Endu, scrive l'articolo e lo registra con `published: false`. Rileggilo
@@ -129,17 +134,40 @@ browser, è meglio usare un nome nuovo).
 
 ## Modulo Baby Run
 
-Il link del modulo Google è in un solo punto: `babyRunFormUrl` in `src/data/config.json`. Lo usano la
-home, le schede delle tappe e la pagina Iscrizioni.
+Il link del modulo Google è in un solo punto: `babyRunFormUrl` in `src/data/config.json`. Lo usano le
+schede delle tappe e la pagina Iscrizioni.
 
 ## Immagini della home (hero)
 
-`src/data/hero.json` elenca le foto scelte per la testata della home (oggi il file non è ancora usato
-da nessuna pagina). Ogni voce ha:
+`src/data/hero.json` elenca le foto della testata della home: si alternano ogni 7 secondi con un lento
+zoom (chi ha chiesto al sistema "meno animazioni" vede solo la prima). L'ordine del file è l'ordine di
+apparizione; la prima foto è quella che si carica subito, quindi scegli la più bella. Ogni voce ha:
 
 - `src`: la copia `-1600.webp` di una copertina;
 - `alt`: una breve descrizione in italiano;
 - `focal`: il punto della foto che deve restare visibile quando viene ritagliata (es. `"center 40%"`).
+
+Per usare un video al posto delle foto, imposta `"video": { "src": "public/media/….mp4", "poster":
+"public/media/….webp" }` (video muto, in loop, leggero: pochi MB). Con `"video": null` tornano le foto.
+
+## Il resto della home
+
+Quasi tutta la home si aggiorna da sola dai dati della stagione (`src/data/tappe/<anno>.json`):
+
+- **conto alla rovescia** e scheda **"Prossima tappa"**: la prima gara con `isoDate` uguale o
+  successivo a oggi. Nel giorno della gara compare "Ci vediamo questa sera a …". Finite le gare, la
+  scheda diventa "Ci vediamo nel <anno+1>!" con il link alla classifica finale (`trofeo.individuale`,
+  altrimenti `trofeo.links.classifiche`);
+- **striscia delle tappe**: una puntina per gara, con la copertina (`foto.copertina`, altrimenti
+  `imgCopertina`); cliccando la foto si apre la scheda della gara nella pagina Tappe. Dopo la gara
+  compaiono i link "Classifica" (`links.classifiche`) e "Foto" (se c'è almeno un album);
+- **numeri**: edizione (da `edition` in `config.json`), numero di borghi, km della gara competitiva
+  maschile (`percorso.competitiva.m.km`) sommati;
+- la scheda "Prossima tappa" mostra km, dislivello e prima partenza se i campi contengono un numero
+  (es. `"6,4 km"`, `"130m"`, `"18:45"`); se no il valore viene nascosto.
+
+I testi fissi (titolo, lettera del direttivo, etichette) sono in `index.html`; la lettera ha date
+scritte a mano da aggiornare a ogni stagione.
 
 ## Passare alla nuova stagione
 

@@ -1,0 +1,337 @@
+/*
+ * home-stages.css — rules of the homepage, part 2: the races of the year.
+ *
+ * Used by: index.html, loaded after home.css.
+ * Reads:   the variables of tokens.css; the date pin (.cnb-pin) is in style.css.
+ *
+ * Contents
+ *   1. Spotlight      "Prossima tappa" card or end-of-season card (home/spotlight.js)
+ *   2. Stage strip    date pins on a dashed route, sideways rail (home/stages.js)
+ */
+
+/* ---------- 1. Spotlight ---------- */
+
+.cnb-spotlight {
+  display: grid;
+  overflow: hidden;
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 992px) {
+  .cnb-spotlight {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.cnb-spotlight__media {
+  position: relative;
+  min-height: 15rem;
+  aspect-ratio: 16 / 10;
+  background-color: var(--cnb-red-flyer);
+}
+
+@media (min-width: 992px) {
+  .cnb-spotlight__media {
+    aspect-ratio: auto;
+  }
+}
+
+.cnb-spotlight__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cnb-spotlight__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+}
+
+@media (min-width: 576px) {
+  .cnb-spotlight__body {
+    padding: var(--space-7) var(--space-6);
+  }
+}
+
+.cnb-spotlight__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.cnb-spotlight__head .cnb-pin {
+  flex: none;
+}
+
+.cnb-spotlight__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.cnb-spotlight__title {
+  margin: 0;
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+}
+
+.cnb-spotlight__name {
+  margin: var(--space-1) 0 0;
+  color: var(--cnb-muted);
+}
+
+.cnb-spotlight__logo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+}
+
+.cnb-spotlight__text {
+  margin: 0;
+}
+
+.cnb-spotlight__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cnb-spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* ---------- 2. Stage strip ---------- */
+
+.cnb-stages {
+  margin-top: var(--space-8);
+  padding: var(--space-8) 0;
+  color: var(--cnb-white);
+  background:
+    var(--cnb-flag-gradient) top / 100% var(--cnb-flag-height) no-repeat,
+    var(--cnb-red-flyer);
+}
+
+.cnb-stages__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.cnb-stages__title {
+  margin: 0;
+  color: var(--cnb-white);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cnb-stages__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.cnb-stages__button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--cnb-white);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--cnb-white) 60%, transparent);
+  border-radius: 50%;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.cnb-stages__button:hover:not(:disabled),
+.cnb-stages__button:focus-visible {
+  color: var(--cnb-red);
+  background-color: var(--cnb-white);
+}
+
+.cnb-stages__button:focus-visible {
+  outline: 3px solid var(--cnb-orange);
+  outline-offset: 2px;
+}
+
+.cnb-stages__button:disabled {
+  opacity: 0.35;
+}
+
+/* Eight columns fit in the 1140 px container (from 1200 px); narrower windows scroll sideways */
+.cnb-stages__rail {
+  display: grid;
+  grid-auto-columns: minmax(8.75rem, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-4);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--cnb-gold) transparent;
+  scrollbar-width: thin;
+  /* Fade at the edges that still have stages behind them */
+  --fade-start: 2.5rem;
+  --fade-end: 2.5rem;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--cnb-ink) var(--fade-start),
+    var(--cnb-ink) calc(100% - var(--fade-end)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--cnb-ink) var(--fade-start),
+    var(--cnb-ink) calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+.cnb-stages__rail.is-start {
+  --fade-start: 0px;
+}
+
+.cnb-stages__rail.is-end {
+  --fade-end: 0px;
+}
+
+.cnb-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+/* The dashed route: from the centre of one pin to the next (half a line at both ends) */
+.cnb-stage::before {
+  content: "";
+  position: absolute;
+  top: 2.75rem; /* half the height of .cnb-pin */
+  right: 0;
+  left: 0;
+  border-top: 3px dashed var(--cnb-gold);
+}
+
+.cnb-stage:first-child::before {
+  left: 50%;
+}
+
+.cnb-stage:last-child::before {
+  right: 50%;
+}
+
+.cnb-stage .cnb-pin {
+  z-index: 1;
+}
+
+/* The next stage: an orange ring around the pin */
+.cnb-stage--next .cnb-pin {
+  box-shadow:
+    0 0 0 4px var(--cnb-red-flyer),
+    0 0 0 8px var(--cnb-orange);
+}
+
+.cnb-stage__name {
+  margin: 0;
+  color: var(--cnb-white);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.cnb-stage__status {
+  color: var(--cnb-gold);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Small text on orange must be ink */
+.cnb-stage--next .cnb-stage__status {
+  padding: 0.1rem 0.6rem;
+  color: var(--cnb-ink);
+  background-color: var(--cnb-orange);
+  border-radius: var(--radius-pill);
+}
+
+/* The photo is a link to the race's card on tappe.html */
+.cnb-stage__thumb {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--cnb-red-800);
+  border-radius: var(--radius);
+}
+
+.cnb-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.cnb-stage__thumb:focus-visible {
+  outline: 3px solid var(--cnb-orange);
+  outline-offset: 2px;
+}
+
+.cnb-stage:hover .cnb-stage__img,
+.cnb-stage:focus-within .cnb-stage__img {
+  transform: scale(1.06);
+}
+
+.cnb-stage__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.cnb-stage__links a {
+  color: var(--cnb-white);
+  text-decoration-color: var(--cnb-gold);
+  text-underline-offset: 0.2em;
+}
+
+.cnb-stage__links a:hover,
+.cnb-stage__links a:focus-visible {
+  color: var(--cnb-gold);
+}
+
+.cnb-stages__footer {
+  margin-top: var(--space-5);
+  text-align: center;
+}

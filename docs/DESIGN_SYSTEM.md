@@ -14,17 +14,20 @@ To see everything described here, open `styleguide.html` in the local preview
 | `public/style/tokens.css` | Fonts, CSS variables (the tokens), Bootstrap variables set to the brand, reduced-motion switch | every page |
 | `public/style/style.css` | Base rules (body, headings) and shared components | every page |
 | `public/style/chrome.css` | Navbar, footer, sponsor band | every page |
-| `public/style/home.css` | Rules of the homepage | `index.html` |
+| `public/style/home.css` | Homepage, part 1: sections, hero, countdown, stats band | `index.html` |
+| `public/style/home-stages.css` | Homepage, part 2: "Prossima tappa" card, stage strip | `index.html` |
+| `public/style/home-news.css` | Homepage, part 3: news cards, article dialog, letter of the board | `index.html` |
 | `public/style/pages.css` | Rules of the inner pages | `tappe.html`, `classifiche.html`, `media.html` |
 | `public/fonts/` | Font files and their licences | `tokens.css` |
 | `styleguide.html`, `src/javascript/styleguide.js` | The living reference | — |
 
-**Load order in every page:** Bootstrap CSS (CDN) → `tokens.css` → `style.css?v=2` → `chrome.css` → page file.
+**Load order in every page:** Bootstrap CSS (CDN) → `tokens.css` → `style.css?v=2` → `chrome.css` → page file(s)
+(`index.html`: `home.css` → `home-stages.css` → `home-news.css`).
 Our files come after Bootstrap, so a rule with the same selector as Bootstrap's wins without `!important`
 and without an id in front. Keep this order in a new page.
 
-`home.css` and `pages.css` hold today only rules written before the redesign, moved there unchanged.
-Each page replaces its own when it is restyled.
+The homepage files are new (Phase 2). `pages.css` holds today only rules written before the redesign,
+moved there unchanged; each inner page replaces its own when it is restyled.
 
 ## Colours
 
@@ -65,8 +68,12 @@ Ratios are WCAG 2, computed from the values above (the style guide shows them li
 Consequences already applied: navbar links are white (gold on hover) and the current page has an orange
 line, not orange text; the main button is ink on orange.
 
-Still to fix when the pages are restyled: the subtitle "XIX^ Edizione…" of the pages is orange on a light
-background (inline style in the HTML), and `#show-more-btn` on the homepage has an orange icon.
+Still to fix when the pages are restyled: the subtitle "XIX^ Edizione…" of the inner pages is orange on a
+light background (inline style in the HTML).
+
+On the homepage hero the text is white on a photo. It stays readable because of two layers under it:
+`--cnb-hero-overlay` (maroon from the bottom) and a dark veil on the left (`.cnb-hero__shade`). The year is
+gold, not orange. Choose hero photos whose lower left is not white (snow, sky): the veil helps, but less.
 
 ## Lettering
 
@@ -109,7 +116,12 @@ Self-hosted in `public/fonts/` (no request to Google): `bitter-400.woff2`, `bitt
 | `--container-max` | 1320 px, width of the navbar, footer and sponsor content |
 
 **Reduced motion:** `tokens.css` stops every CSS animation and transition for visitors who ask their
-system for less motion. JavaScript that animates must check `prefers-reduced-motion` itself.
+system for less motion. JavaScript that animates must check `prefers-reduced-motion` itself
+(example: `home/hero.js` shows only the first photo, without zoom, and the poster instead of a video).
+
+**Homepage hero motion:** slow zoom of each photo ("Ken Burns", `cnb-kenburns`) and a crossfade between
+two stacked slides. Timings are written twice and must change together: `--hero-fade` / `--hero-zoom` in
+`home.css` and `FADE_MS` / `SLIDE_MS` in `src/javascript/home/hero.js`.
 
 ## Bootstrap bridge
 
@@ -143,6 +155,14 @@ dropdown). Those are set per component at the end of `tokens.css`; add a new one
 | `.cnb-social` | `chrome.css` | Round icon links; only on maroon |
 | `.cnb-footer…` | `chrome.css` | Footer: brand, page links, contacts |
 | `.cnb-sponsor…` | `chrome.css` | Sponsor band: white cards (the logos have a white background) |
+| `.cnb-btn-ghost` | `home.css` | Button for dark backgrounds: white outline and text, filled white on hover |
+| `.cnb-hero…` | `home.css` | Homepage hero: media layer, shade, title, actions, scroll cue |
+| `.cnb-countdown…` | `home.css` | Four countdown tiles on the hero, or one message |
+| `.cnb-stats…` | `home.css` | Band of big numbers |
+| `.cnb-spotlight…` | `home-stages.css` | "Prossima tappa" card (cover, pin, logo, badges, actions) |
+| `.cnb-stages…`, `.cnb-stage…` | `home-stages.css` | Stage strip: pins on a dashed gold route; states `--done`, `--next` (orange ring), `--upcoming` |
+| `.cnb-news-card…`, `.cnb-article` | `home-news.css` | News card; Markdown article inside the dialog |
+| `.cnb-letter…`, `.hl-yellow`, `.hl-green` | `home-news.css` | Folded letter (`<details>`); highlighted words (gold, flag green; ink text) |
 
 New classes start with `cnb-` and are named `block__part--variant`.
 

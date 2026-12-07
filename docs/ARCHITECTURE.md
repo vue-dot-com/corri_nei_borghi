@@ -11,7 +11,8 @@ step — the files in the repository are the files on the server.
 index.html (or any other root page)
  │
  ├─ <head>   Bootstrap 5.3.3 CSS (CDN)  →  public/style/tokens.css  →  style.css?v=2  →  chrome.css
- │           →  home.css (index.html) or pages.css (tappe, classifiche, media)
+ │           →  home.css + home-stages.css + home-news.css (index.html)
+              or pages.css (tappe, classifiche, media)
  │           tokens.css loads the fonts from public/fonts/
  │
  └─ end of <body>
@@ -49,7 +50,9 @@ public/
   style/tokens.css         fonts, CSS variables, Bootstrap set to the brand   → docs/DESIGN_SYSTEM.md
   style/style.css          base rules and shared components
   style/chrome.css         navbar, footer, sponsor band
-  style/home.css           rules of index.html
+  style/home.css           rules of index.html: sections, hero, countdown, stats
+  style/home-stages.css    rules of index.html: "Prossima tappa" card, stage strip
+  style/home-news.css      rules of index.html: news cards, article dialog, letter
   style/pages.css          rules of tappe.html, classifiche.html, media.html
   fonts/                   Bitter and Rubik (.woff2) and their licences
   images/                  logos/, sponsor/, courses/ (course maps), flyers, <year>_tappe_tile.webp
@@ -62,11 +65,16 @@ src/
   data/                    JSON content (section "Data")
   javascript/constants.js  data loader
   javascript/core/components.js   navbar and component insertion
+  javascript/core/dates.js        race dates, next race, date-pin parts
+  javascript/core/images.js       names of the -480/-960/-1600 copies, srcset, <img> builder
+  javascript/core/race.js         numbers out of prose fields, cover of a race, date pin
+  javascript/home/*.js            the parts of index.html (table below)
   javascript/styleguide.js        live parts of styleguide.html
   javascript/utils.js      every other function (index below)
 tools/
   new-year.py              season rollover
   optimize-images.py       image copies and compression
+  serve.py                 local preview server (sends Cache-Control: no-cache)
   requirements.txt         Pillow, for optimize-images.py
 docs/                      this documentation
 .claude/agents/            news-tappa, site-qa, docs-sync
@@ -82,8 +90,8 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 
 | Page | Also loads | What its script does |
 |---|---|---|
-| `index.html` | `home.css`, `constants.js`, `marked` (CDN), `countdown.html`, `news.html`, `accordion_news_item.html` | `startTimer`, `generateNewsAccordionItems`, `countNews`, `enablePopovers`, `showMoreText`; buttons `#button-color` (→ tappe), `#button-classifiche`, `#button-babyrun` |
-| `tappe.html` | `pages.css`, `constants.js`, `card.html`, `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `generateTappePageContent` (one card and four dialogs per race) |
+| `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
+| `tappe.html` | `pages.css`, `constants.js`, `card.html`, `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `generateTappePageContent` (one card and four dialogs per race). Each card (`#card-tappe`, the id `pages.css` styles) starts with an empty `span.card-tappe-anchor` whose id is `tappa-<borgo>`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist |
 | `classifiche.html` | `pages.css`, `constants.js`, `year_tab_button.html` | `generateClassificheHTML`, `generateYearsNavTabs` |
 | `media.html` | `pages.css`, `constants.js`, `card_media.html`, `year_tab_button.html` | `generateMediaCards`, `generateYearsNavTabs` |
 | `archive.html` | `constants.js` | nothing else: the rankings of the old editions are static HTML |
@@ -99,8 +107,8 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 | `header.html` | all pages, wider than 1200 px | nav links have ids `home-`, `tappe-`, `regolamenti-`, `classifiche-`, `media-`, `contatti-nav-link`; `setActivePage` depends on them |
 | `offcanvas_header.html` | all pages, 1200 px or narrower | same ids; the side panel is a Bootstrap offcanvas |
 | `footer.html`, `sponsor.html` | all pages | `sponsor.html` contains the year (`<year>_banner_comuni.webp`), rewritten by `new-year.py` |
-| `countdown.html` | `index.html` | `startTimer` writes into `.countdown-content` |
-| `news.html`, `accordion_news_item.html` | `index.html` | accordion shell and one item per news |
+| `countdown.html` | `index.html` | four tiles (`[data-unit]`) and a message; the race-day and off-season sentences are its `data-message-*` attributes. Filled by `home/countdown.js` |
+| `news.html` | `index.html` | news grid, `<template id="news-card">`, shared dialog `#news-modal`. Filled by `home/news.js` |
 | `card.html` | `tappe.html` | stage card with the four dialog buttons and four placeholder dialogs |
 | `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `tappe.html` | dialog templates; ids become `modal-<name>-<borgo>` |
 | `card_media.html` | `media.html` | photo card |
@@ -120,6 +128,30 @@ the JSDoc type definitions of the data (`Gara`, `Programma`, `Percorso`, `Foto`,
 | `fetchAndInsertNavbar(page)` | Inserts the desktop or the offcanvas header and marks the current page. When the window crosses 1200 px it inserts the other one (closing the mobile menu first). Adds the class `scrolled` to `#navbar` after 20 px of scroll |
 | `setActivePage(id)` | Gives the nav link with that id the class `active` and `aria-current`, and removes them from the others |
 
+`src/javascript/core/dates.js` — `getYearData(tappe, year)`, `parseIsoDate(iso)` (local midnight),
+`startOfDay(now)`, `getNextGara(gare, now)` (first race whose day is today or later, with `index`, `date`,
+`isToday`; `null` in the off-season), `pinParts(iso)` (Italian weekday / day / month). Countdown,
+spotlight and stage strip all use `getNextGara`, so they always agree.
+
+`src/javascript/core/images.js` — `hasVariants(path)` (true for the folders handled by
+`optimize-images.py`, false for remote URLs), `originalPath`, `variantPath(path, width)`, `srcsetFor(path)`,
+`createResponsiveImage(path, alt, sizes, { lazy, className })`.
+
+`src/javascript/core/race.js` — `parseKm`, `parseMeters` (first number in a prose field, or `null`),
+`formatNumber` (Italian), `coverOf(gara)` (`foto.copertina`, else `imgCopertina`), `tappaUrl(gara)`
+(`tappe.html#tappa-<borgo>`), `createPin(iso)`.
+
+Homepage modules (`src/javascript/home/`), each imported by `index.html`:
+
+| Module | Export | What it does |
+|---|---|---|
+| `hero.js` | `initHero(id)` | Reads `hero.json`; video, or two stacked slides with zoom and crossfade every 7 s; paused while the tab is hidden; first slide only under reduced motion |
+| `countdown.js` | `startCountdown(gare, id)` | Ticks the four tiles to local midnight of race day; race-day and off-season sentences |
+| `spotlight.js` | `renderSpotlight(yearData, id)` | Next-race card (cover, pin, logo, km / dislivello / first start badges, Endu link) or end-of-season card |
+| `stages.js` | `renderStages(yearData, railId, prevId, nextId)` | One pin per race with state done / next / upcoming; scrolls the next one into view; prev / next buttons |
+| `stats.js` | `renderStats(config, yearData, id)` | Edition (Roman → number), borghi, km; also sets `data-count-to` for the Phase 3 counters |
+| `news.js` | `renderNews(news, id)` | Published news as cards (excerpt = first paragraph), first 6 visible, shared dialog filled on open |
+
 `src/javascript/styleguide.js` — ES module, `styleguide.html` only: `fillSwatches()` and
 `fillContrastTable()` read the CSS variables and write colours, hex values and contrast ratios.
 
@@ -130,11 +162,6 @@ moves to a module under `src/javascript/` when its page is restyled.
 |---|---|
 | `enablePopovers()` | Activates Bootstrap popovers |
 | `setElementAttibutes(el, attrs)` | Sets several attributes on an element |
-| `convertDates(tappe, year)` | `isoDate` of each race of the year → timestamps |
-| `startTimer(tappe, year, id)` | Countdown to the next race; "Ci vediamo questa sera a …" on race day; off-season message when no race is left |
-| `showMoreText()` | Expands / collapses the introduction text on the homepage (below 1200 px) |
-| `generateNewsAccordionItems(news, id)` | One accordion item per published news; Markdown rendered with `marked` |
-| `countNews()` | Writes the number of news into the badge |
 | `generateTappePageContent(tappe, year, ids, babyRunFormUrl)` | Entry point of `tappe.html`: cards first, then dialogs |
 | `generateTappeCards(tappe, year, id, babyRunFormUrl)` | One `card.html` per race, with buttons wired to that race's dialogs |
 | `generateModalsForCards(tappe, year, name)` | Fills the dialogs of one kind for every race |
@@ -154,7 +181,7 @@ The race is identified everywhere by `gara.location.toLowerCase()` (element ids,
 | `tappe/<year>.json` | `{ year, gare[], trofeo }`. Each `gara`: `name`, `location`, `date` (text shown), `isoDate` (`YYYY-MM-DD`, used by the countdown), `logo`, `description`, `imgCopertina` (remote cover used by the tappe card), `programma`, `percorso` (`baby`, `nonCompetitiva`, `competitiva.m/f`; `km`, `dislivello`, `img`, `gpx`), `nonCompetitiva` / `competitiva` (`m`, `f`: direct ranking links, optional), `links` (`iscrizioni`, `classifiche`), `regolamento` (PDF path), `foto` (`description`, `copertina`, `category[] { name, link }`). `trofeo`: `individuale`, `squadre`, `links.classifiche` |
 | `news.json` | Array, newest first: `title`, `image` (optional), `bodyFile` (Markdown file in `public/news/`) or `body`, `published` (only `true` is shown) |
 | `archive-years.json` | Years shown only in `archive.html` |
-| `hero.json` | Slides for a future homepage hero; **not read by any page yet**. `video`: `null`, or `{ src, poster }`. `slides[]`: `src` (a `-1600.webp` copy), `alt` (Italian), `focal` (CSS `object-position`) |
+| `hero.json` | Media of the homepage hero, read by `home/hero.js`. `video`: `null`, or `{ src, poster }` (a muted looping video replaces the slides). `slides[]`, in order: `src` (a `-1600.webp` copy), `alt` (Italian), `focal` (CSS `object-position`, also the origin of the zoom) |
 
 Empty strings mean "not available yet": the code disables the button or falls back to another link.
 
@@ -169,8 +196,9 @@ Empty strings mean "not available yet": the code disables the button or falls ba
 
 - The three copies **always exist** (an image is never enlarged: a 900 px original gives 900 px copies),
   so code can build the names without checking.
-- Data files keep pointing to the original name. No page uses the copies yet; they are there for the
-  `srcset` work of the next phases.
+- Data files keep pointing to the original name. `core/images.js` builds the copy names
+  (`srcsetFor`, `createResponsiveImage`); today the homepage uses them (hero, spotlight, stage strip,
+  news). Other pages follow in the next phases.
 - Originals wider than 1920 px or heavier than 500 KB are compressed in place, once (the tool signs the
   files it writes and never compresses a signed original again).
 
@@ -179,7 +207,7 @@ Empty strings mean "not available yet": the code disables the button or falls ba
 | What | Where | Version |
 |---|---|---|
 | Bootstrap CSS + JS bundle | jsDelivr, all pages | 5.3.3, with integrity hash |
-| `marked` (Markdown) | jsDelivr, `index.html` only | not pinned |
+| `marked` (Markdown) | jsDelivr, `index.html` only | 15.0.12, with integrity hash. Newer majors no longer ship `marked.min.js`: check the file name before upgrading |
 | Bitter, Rubik (fonts) | vendored in `public/fonts/`, all pages | `@fontsource` 5.3.0, Latin subset, SIL OFL |
 
 ## Season rollover
