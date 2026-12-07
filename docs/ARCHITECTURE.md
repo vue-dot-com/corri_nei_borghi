@@ -69,6 +69,7 @@ src/
   javascript/core/images.js       names of the -480/-960/-1600 copies, srcset, <img> builder
   javascript/core/race.js         numbers out of prose fields, cover of a race, date pin
   javascript/home/*.js            the parts of index.html (table below)
+  javascript/motion.js            reveals on scroll, count-up numbers
   javascript/styleguide.js        live parts of styleguide.html
   javascript/utils.js      every other function (index below)
 tools/
@@ -90,7 +91,7 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 
 | Page | Also loads | What its script does |
 |---|---|---|
-| `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
+| `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) and the motion layer (`initMotion`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
 | `tappe.html` | `pages.css`, `constants.js`, `card.html`, `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `generateTappePageContent` (one card and four dialogs per race). Each card (`#card-tappe`, the id `pages.css` styles) starts with an empty `span.card-tappe-anchor` whose id is `tappa-<borgo>`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist |
 | `classifiche.html` | `pages.css`, `constants.js`, `year_tab_button.html` | `generateClassificheHTML`, `generateYearsNavTabs` |
 | `media.html` | `pages.css`, `constants.js`, `card_media.html`, `year_tab_button.html` | `generateMediaCards`, `generateYearsNavTabs` |
@@ -98,7 +99,7 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 | `regolamenti.html` | — | download button → `public/files/regulations/<year>_circuito.pdf` |
 | `contatti.html` | — | `validateFormAndSend` (opens the visitor's mail program, nothing is sent by the site) |
 | `iscrizioni.html` | `constants.js` | sets the Baby Run Google Form as `src` of the `iframe` |
-| `styleguide.html` | `styleguide.js` (no `utils.js`) | `fillSwatches`, `fillContrastTable`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
+| `styleguide.html` | `styleguide.js`, `motion.js` (no `utils.js`) | `fillSwatches`, `fillContrastTable`, `initMotion`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
 
 ## Components (`src/components/`)
 
@@ -127,6 +128,14 @@ the JSDoc type definitions of the data (`Gara`, `Programma`, `Percorso`, `Foto`,
 | `fetchAndInsertComponent(path, id)` | Fetches an HTML fragment and writes it into `#id` |
 | `fetchAndInsertNavbar(page)` | Inserts the desktop or the offcanvas header and marks the current page. When the window crosses 1200 px it inserts the other one (closing the mobile menu first). Adds the class `scrolled` to `#navbar` after 20 px of scroll |
 | `setActivePage(id)` | Gives the nav link with that id the class `active` and `aria-current`, and removes them from the others |
+
+`src/javascript/motion.js` — `initMotion()`, imported by `index.html` and `styleguide.html`; a page that
+uses the attributes below imports it too (the inner pages will in Phases 4–5). It hides and then fades in
+every `[data-reveal]` element (`"fade-up"` or `"fade-in"`, optional `--reveal-delay`; elements that appear
+together are staggered) the first time it is on screen, and counts `[data-count-to]` numbers up from 0.
+A MutationObserver picks up elements added later (components, cards built from data). After its fade the
+element loses `data-reveal`, so its own transitions (hover) apply again. With `prefers-reduced-motion` or
+without IntersectionObserver it does nothing and every element stays visible. CSS: `style.css` §4.
 
 `src/javascript/core/dates.js` — `getYearData(tappe, year)`, `parseIsoDate(iso)` (local midnight),
 `startOfDay(now)`, `getNextGara(gare, now)` (first race whose day is today or later, with `index`, `date`,

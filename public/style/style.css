@@ -12,7 +12,9 @@
  *   1. Base          body, headings, helpers
  *   2. Flag strip
  *   3. Components    kicker, display title, card, date pin, badge, dialog header
- *   4. Older rules   shared by more than one page, kept until those pages are restyled
+ *   4. Motion        reveals (src/javascript/motion.js), hover and focus feedback, link
+ *                    underline, pulse of the ISCRIVITI buttons
+ *   5. Older rules   shared by more than one page, kept until those pages are restyled
  */
 
 /* ---------- 1. Base ---------- */
@@ -177,23 +179,98 @@ h1 {
   color: var(--cnb-red);
 }
 
-/* ---------- 4. Older rules ----------
-   Written before the redesign and used by more than one page. Do not add new rules here. */
+/* ---------- 4. Motion ----------
+   Everything here is stopped by the reduced-motion switch at the end of tokens.css.
+   Reveals use the "translate" property, not "transform", so they never fight a hover
+   transform on the same element. */
 
-/* index.html, src/components/card.html: the ISCRIVITI buttons */
-@keyframes bounce {
-  0%,
-  100% {
-    transform: scale(1);
+/* Reveals: hidden only when motion.js runs (class js-motion on <html>); otherwise always visible */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 700ms var(--ease) var(--reveal-delay, 0ms),
+    translate 700ms var(--ease) var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal="fade-up"] {
+  translate: 0 1.5rem;
+}
+
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  translate: none;
+}
+
+/* Buttons rise a little under the pointer (not inside button groups, where they touch) */
+.btn {
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not(.disabled) {
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
   }
-  50% {
-    transform: scale(1.1);
+
+  .btn-group > .btn:hover,
+  .btn-group-vertical > .btn:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* Cards: a deeper shadow, no movement (some cards are as tall as the screen) */
+  .card {
+    transition: box-shadow var(--transition);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Keyboard focus on links: the orange ring of the buttons and fields */
+a:focus-visible {
+  outline: 3px solid var(--cnb-orange);
+  outline-offset: 2px;
+  border-radius: 0.15rem;
+}
+
+/* Link whose underline grows from the left under the pointer */
+.cnb-link {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+  transition: background-size var(--transition);
+}
+
+.cnb-link:hover,
+.cnb-link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* The ISCRIVITI buttons (index.html, src/components/card.html): an orange ring that grows and
+   fades, three times, two seconds after the page opens. The class name is older than the
+   effect: it stays, because cached pages still use it. */
+@keyframes cnb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cnb-orange) 70%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.9rem color-mix(in srgb, var(--cnb-orange) 0%, transparent);
   }
 }
 
 .bouncing-text {
-  animation: bounce 0.8s ease-in-out 3s 3;
+  animation: cnb-pulse 1.4s var(--ease) 2s 3;
 }
+
+/* ---------- 5. Older rules ----------
+   Written before the redesign and used by more than one page. Do not add new rules here. */
 
 /* index.html (news), classifiche.html (rankings): a wide table scrolls inside the accordion */
 .accordion-body {

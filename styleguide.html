@@ -417,6 +417,32 @@
           <div class="sg-box" style="box-shadow: var(--shadow-lg)">--shadow-lg</div>
         </div>
       </section>
+
+      <section class="sg-section">
+        <h2>Motion</h2>
+        <p>
+          <code>src/javascript/motion.js</code> + <code>style.css</code> §4. With reduced motion
+          everything below is shown at once and nothing moves.
+        </p>
+        <h3 class="h5">Reveal: <code>data-reveal="fade-up"</code> / <code>"fade-in"</code></h3>
+        <div class="sg-grid mb-4">
+          <div class="sg-box" data-reveal="fade-up">fade-up</div>
+          <div class="sg-box" data-reveal="fade-up">fade-up</div>
+          <div class="sg-box" data-reveal="fade-up">fade-up</div>
+          <div class="sg-box" data-reveal="fade-in">fade-in</div>
+        </div>
+        <h3 class="h5">Counter: <code>data-count-to="19"</code></h3>
+        <p class="cnb-display text-cnb-red mb-4" data-count-to="19">19</p>
+        <h3 class="h5">Hover and focus</h3>
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+          <button type="button" class="btn btn-primary bouncing-text">ISCRIVITI (pulse)</button>
+          <button type="button" class="btn btn-secondary">Rises under the pointer</button>
+          <a class="cnb-link" href="#">.cnb-link — underline grows</a>
+        </div>
+        <div class="card" style="max-width: 20rem">
+          <div class="card-body">.card — deeper shadow on hover</div>
+        </div>
+      </section>
     </main>
 
     <div id="sponsor"></div>
@@ -436,12 +462,14 @@
         fillContrastTable,
         fillSwatches,
       } from "./src/javascript/styleguide.js";
+      import { initMotion } from "./src/javascript/motion.js";
       // No link of the navbar is marked: this page is not in the menu
       fetchAndInsertNavbar("");
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
       fillSwatches();
       fillContrastTable();
+      initMotion();
     </script>
   </body>
 </html>

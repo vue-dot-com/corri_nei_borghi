@@ -105,7 +105,7 @@
       <!-- Stage strip: the flyer, made interactive (home/stages.js) -->
       <section class="cnb-stages" id="tappe-strip" aria-labelledby="stages-title">
         <div class="container">
-          <div class="cnb-stages__head">
+          <div class="cnb-stages__head" data-reveal="fade-up">
             <div>
               <p class="cnb-kicker cnb-kicker--gold">Il calendario 2026</p>
               <h2 class="cnb-stages__title" id="stages-title">Le tappe</h2>
@@ -136,7 +136,7 @@
             </div>
           </div>
           <ol class="cnb-stages__rail" id="stages-rail"></ol>
-          <div class="cnb-stages__footer">
+          <div class="cnb-stages__footer" data-reveal="fade-in">
             <a href="tappe.html" class="btn btn-primary">Programmi e percorsi di tutte le tappe</a>
           </div>
         </div>
@@ -145,15 +145,15 @@
       <!-- Stats band: numbers from config.json and the races (home/stats.js) -->
       <section class="cnb-stats" id="stats" aria-label="Il circuito in numeri">
         <ul class="container cnb-stats__list">
-          <li class="cnb-stats__item">
+          <li class="cnb-stats__item" data-reveal="fade-up">
             <span class="cnb-stats__value" data-stat="edition"></span>
             <span class="cnb-stats__label">edizioni</span>
           </li>
-          <li class="cnb-stats__item">
+          <li class="cnb-stats__item" data-reveal="fade-up">
             <span class="cnb-stats__value" data-stat="borghi"></span>
             <span class="cnb-stats__label">borghi</span>
           </li>
-          <li class="cnb-stats__item">
+          <li class="cnb-stats__item" data-reveal="fade-up">
             <span class="cnb-stats__value" data-stat="km"></span>
             <span class="cnb-stats__label">km di gara competitiva</span>
           </li>
@@ -163,8 +163,10 @@
       <!-- News cards and the shared article dialog (home/news.js) -->
       <section class="cnb-section" aria-labelledby="news-title">
         <div class="container">
-          <p class="cnb-kicker">Dal circuito</p>
-          <h2 class="cnb-section__title" id="news-title">News e comunicazioni</h2>
+          <div data-reveal="fade-up">
+            <p class="cnb-kicker">Dal circuito</p>
+            <h2 class="cnb-section__title" id="news-title">News e comunicazioni</h2>
+          </div>
           <div id="news"></div>
         </div>
       </section>
@@ -172,7 +174,7 @@
       <!-- Letter of the board: folded by default, opened by the visitor (no JavaScript) -->
       <section class="cnb-section cnb-section--last" aria-label="Lettera del direttivo">
         <div class="container">
-          <details class="cnb-letter">
+          <details class="cnb-letter" data-reveal="fade-up">
             <summary class="cnb-letter__summary">
               <span>
                 <span class="cnb-kicker">Lettera del direttivo</span>
@@ -208,7 +210,7 @@
 
     <!-- Templates filled by the homepage scripts: the words stay here, the data comes from JSON -->
     <template id="spotlight-next">
-      <article class="cnb-spotlight">
+      <article class="cnb-spotlight" data-reveal="fade-up">
         <div class="cnb-spotlight__media" data-field="cover"></div>
         <div class="cnb-spotlight__body">
           <div class="cnb-spotlight__head">
@@ -235,7 +237,7 @@
     </template>
 
     <template id="spotlight-offseason">
-      <article class="cnb-spotlight cnb-spotlight--offseason">
+      <article class="cnb-spotlight cnb-spotlight--offseason" data-reveal="fade-up">
         <div class="cnb-spotlight__media" data-field="cover"></div>
         <div class="cnb-spotlight__body">
           <p class="cnb-kicker">Stagione conclusa</p>
@@ -253,7 +255,7 @@
     </template>
 
     <template id="stage-item">
-      <li class="cnb-stage">
+      <li class="cnb-stage" data-reveal="fade-up">
         <span data-field="pin"></span>
         <h3 class="cnb-stage__name" data-field="location"></h3>
         <span class="cnb-stage__status" data-status="done">✓ Conclusa</span>
@@ -284,10 +286,12 @@
     ></script>
 
     <script src="src/javascript/utils.js"></script>
-    <!-- The hero does not wait for the race data: its photos start loading at once -->
+    <!-- The hero and the motion layer do not wait for the race data: they start at once -->
     <script type="module">
       import { initHero } from "./src/javascript/home/hero.js";
+      import { initMotion } from "./src/javascript/motion.js";
       initHero("hero-media");
+      initMotion();
     </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";

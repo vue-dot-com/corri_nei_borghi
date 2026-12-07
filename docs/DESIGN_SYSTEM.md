@@ -12,7 +12,7 @@ To see everything described here, open `styleguide.html` in the local preview
 | File | Content | Loaded by |
 |---|---|---|
 | `public/style/tokens.css` | Fonts, CSS variables (the tokens), Bootstrap variables set to the brand, reduced-motion switch | every page |
-| `public/style/style.css` | Base rules (body, headings) and shared components | every page |
+| `public/style/style.css` | Base rules (body, headings), shared components, motion (reveals, hover, focus, pulse) | every page |
 | `public/style/chrome.css` | Navbar, footer, sponsor band | every page |
 | `public/style/home.css` | Homepage, part 1: sections, hero, countdown, stats band | `index.html` |
 | `public/style/home-stages.css` | Homepage, part 2: "Prossima tappa" card, stage strip | `index.html` |
@@ -119,6 +119,21 @@ Self-hosted in `public/fonts/` (no request to Google): `bitter-400.woff2`, `bitt
 system for less motion. JavaScript that animates must check `prefers-reduced-motion` itself
 (example: `home/hero.js` shows only the first photo, without zoom, and the poster instead of a video).
 
+**Motion layer** (`style.css` §4, `src/javascript/motion.js`):
+
+| What | How to use it |
+|---|---|
+| Reveal on scroll | `data-reveal="fade-up"` (fades in, slides up 1.5 rem) or `"fade-in"`; optional `style="--reveal-delay: 120ms"`. The page must import `motion.js` and call `initMotion()`; without it the attribute does nothing and the element is simply visible. Do not put it on the hero or anything in the first screen of a page: it would appear late |
+| Count-up | `data-count-to="19"` on an element whose text is the number |
+| Button feedback | every `.btn` rises 1 px with a shadow under the pointer (not inside `.btn-group`) |
+| Card feedback | every `.card` gets a deeper shadow under the pointer, without moving |
+| Focus | links show the orange focus ring with the keyboard, like buttons and fields |
+| `.cnb-link` | link without underline whose underline grows from the left under the pointer |
+| `.bouncing-text` | ISCRIVITI buttons: an orange ring pulses three times, two seconds after the page opens (it was a bounce; the class name stays because cached pages use it) |
+
+Reveals use the CSS `translate` property and hover effects use `transform`, so the two never cancel each
+other. Only devices with a real pointer get hover effects (`@media (hover: hover)`).
+
 **Homepage hero motion:** slow zoom of each photo ("Ken Burns", `cnb-kenburns`) and a crossfade between
 two stacked slides. Timings are written twice and must change together: `--hero-fade` / `--hero-zoom` in
 `home.css` and `FADE_MS` / `SLIDE_MS` in `src/javascript/home/hero.js`.
@@ -145,6 +160,7 @@ dropdown). Those are set per component at the end of `tokens.css`; add a new one
 | Class | File | What it is |
 |---|---|---|
 | `.cnb-flag-strip` | `style.css` | The peace-flag line: under the navbar, above the footer |
+| `.cnb-link` | `style.css` | Link with an underline that grows under the pointer (see "Motion layer") |
 | `.cnb-kicker` | `style.css` | Small uppercase label above a title |
 | `.cnb-display` | `style.css` | Large uppercase title in Bitter 800 |
 | `.card` | `style.css` | Bootstrap card with the brand border, radius and shadow |
