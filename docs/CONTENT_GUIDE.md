@@ -81,8 +81,11 @@ sempre prima di metterlo a `true`.
    }
    ```
 
-   Con un solo album appare un pulsante "Foto"; con più album un menu. La tappa compare nella pagina
-   Media solo quando il primo album ha un link.
+   Con un solo album appare un pulsante "Foto"; con più album il pulsante "Foto" apre un menu con il
+   nome di ogni album.
+   La tappa compare nella pagina Media quando almeno un album ha il link, con la copertina e il testo
+   di `description`. Se nessuna gara dell'anno ha album, la pagina mostra un messaggio al posto delle
+   schede.
 
 ## Ottimizzare le immagini
 
@@ -124,18 +127,33 @@ browser, è meglio usare un nome nuovo).
 - **Classifica del circuito**: in fondo al file, `trofeo.links.classifiche` (oppure `trofeo.individuale`
   e `trofeo.squadre` per link separati).
 
+Nella pagina Classifiche ogni gara ha un pulsante "Apri le classifiche" che porta alla pagina Endu
+della gara (`links.classifiche`), dal giorno della gara; prima, o se non c'è nessun link, la scheda
+mostra "Classifiche dopo la gara". Se compili anche i link separati (`nonCompetitiva`, `competitiva`),
+il pulsante apre un menu con quei file e con "Tutti i risultati su Endu". Se la classifica individuale e quella a squadre del circuito portano
+alla stessa pagina, compare una sola scheda per entrambe. Le edizioni dal 2011 al 2023 sono in `archive.html`, scritte a mano.
+
 ## Regolamenti
 
 - **Regolamento di una tappa**: carica il PDF come `public/files/regulations/<anno>_<borgo>.pdf` e
-  scrivi quel percorso nel campo `regolamento` della gara.
-- **Regolamento del circuito**: carica `public/files/regulations/<anno>_circuito.pdf`. Il pulsante
-  "scarica" di `regolamenti.html` punta a quel nome. Il testo della pagina Regolamenti si modifica
-  direttamente in `regolamenti.html`.
+  scrivi quel percorso nel campo `regolamento` della gara. Nella pagina Regolamenti ogni gara ha la sua
+  scheda; se il campo è vuoto la scheda resta, con la scritta "In arrivo".
+- **Regolamento del circuito**: carica `public/files/regulations/<anno>_circuito.pdf`. La grande scheda
+  rossa in cima a `regolamenti.html` punta a quel nome. Il testo del regolamento si modifica
+  direttamente in `regolamenti.html` (una sezione `cnb-rules__section` per argomento).
 
 ## Modulo Baby Run
 
 Il link del modulo Google è in un solo punto: `babyRunFormUrl` in `src/data/config.json`. Lo usano le
-schede delle tappe e la pagina Iscrizioni.
+schede delle tappe e la pagina Iscrizioni (`iscrizioni.html`), che è la pagina delle preiscrizioni
+alla Baby Run: non è nel menu, ci si arriva dalla notizia delle preiscrizioni. Le gare si prenotano su
+Endu dalla scheda di ogni tappa.
+
+## Contatti
+
+Il modulo di `contatti.html` non invia nulla: apre il programma di posta di chi scrive, con il messaggio
+già compilato, verso l'indirizzo del circuito. Indirizzo della sede e codice fiscale della scheda a destra
+sono scritti in `contatti.html` (come nel footer).
 
 ## Immagini della home (hero)
 

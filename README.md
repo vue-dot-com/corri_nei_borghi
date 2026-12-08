@@ -46,8 +46,9 @@ corri_nei_borghi/
 ├── web.config               configurazione del server (IIS)
 ├── robots.txt, sitemap.xml
 ├── public/
-│   ├── style/               fogli di stile: tokens.css, style.css, chrome.css, home*.css, pages.css,
-│   │                        band.css, tappe.css
+│   ├── style/               fogli di stile: tokens.css, style.css, chrome.css, home*.css, band.css,
+│   │                        years.css e uno per pagina (tappe.css, classifiche.css, media.css,
+│   │                        regolamenti.css, contatti.css, iscrizioni.css, archive.css), pages.css
 │   ├── fonts/               caratteri Bitter e Rubik, con le licenze
 │   ├── images/              loghi, sponsor, mappe dei percorsi, volantini
 │   ├── media/               foto di copertina, per anno e borgo
@@ -57,8 +58,9 @@ corri_nei_borghi/
 │   ├── components/          pezzi di pagina riutilizzati (menu, footer, schede…)
 │   ├── data/                contenuti: config.json, tappe/<anno>.json, news.json…
 │   └── javascript/          constants.js (carica i dati), core/ (menu, componenti, date,
-│                            immagini), home/ e tappe/ (le parti della home e della pagina
-│                            Tappe), utils.js (le altre funzioni)
+│                            immagini, anni), home/ e tappe/ (le parti della home e della pagina
+│                            Tappe), un file per ciascuna delle altre pagine (classifiche.js,
+│                            media.js, regolamenti.js, contatti.js), utils.js (popover della home)
 ├── tools/                   script da eseguire a mano
 ├── docs/                    documentazione
 └── .claude/agents/          agenti di Claude Code

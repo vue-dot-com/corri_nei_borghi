@@ -1,65 +1,18 @@
 /*
- * pages.css — rules of the inner pages.
+ * pages.css — rules written before the redesign that no restyled page has replaced yet.
  *
- * Used by: tappe.html, classifiche.html, media.html, loaded after style.css.
- *          A page that needs a rule of its own gets this file too.
- * Reads:   the variables of tokens.css.
+ * Used by: tappe.html, loaded after style.css.
+ * Reads:   nothing.
  *
- * Everything here was written before the redesign and moved from style.css unchanged; each page
- * replaces its rules when it is restyled. A restyled page gets its own file (tappe.html: tappe.css)
- * and the title band of the inner pages is in band.css.
+ * Each inner page got its own file when it was restyled (tappe.css, classifiche.css, media.css,
+ * …); the title band is in band.css, the year picker in years.css. What is left here is unused
+ * and goes in redesign Phase 6, together with this file.
  *
  * Contents
- *   1. Cards          media.html
- *   2. Rankings       classifiche.html
- *   3. Carousel       src/components/carousel.html (not used by any page)
+ *   1. Carousel       src/components/carousel.html (not used by any page)
  */
 
-/* ---------- 1. Cards ---------- */
-
-.card-img-top {
-  object-fit: cover;
-  height: 400px;
-}
-
-.card-container-media {
-  display: inline-flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.card-container-media .card {
-  margin-right: 3rem;
-}
-
-/* ---------- 2. Rankings ---------- */
-
-.classifiche-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.location-header,
-.non-competitiva-header,
-.competitiva-header {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: center;
-  background-color: #f2f2f2;
-}
-
-.location-cell,
-.non-competitiva-f-cell,
-.non-competitiva-m-cell,
-.competitiva-f-cell,
-.competitiva-m-cell {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: center;
-}
-
-/* ---------- 3. Carousel ---------- */
+/* ---------- 1. Carousel ---------- */
 
 .carousel-background {
   width: 100%;

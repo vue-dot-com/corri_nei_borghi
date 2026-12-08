@@ -272,7 +272,8 @@ a:focus-visible {
 /* ---------- 5. Older rules ----------
    Written before the redesign and used by more than one page. Do not add new rules here. */
 
-/* index.html (news), classifiche.html (rankings): a wide table scrolls inside the accordion */
+/* A wide table scrolls inside an accordion. Written for the old news accordion and the old rankings
+   table, both gone (redesign Phases 2 and 5): delete in Phase 6 once no accordion holds a table. */
 .accordion-body {
   overflow: auto;
 }

@@ -12,12 +12,13 @@ index.html (or any other root page)
  │
  ├─ <head>   Bootstrap 5.3.3 CSS (CDN)  →  public/style/tokens.css  →  style.css?v=2  →  chrome.css
  │           →  home.css + home-stages.css + home-news.css (index.html)
- │           or pages.css (classifiche, media), pages.css + band.css + tappe.css (tappe)
+ │           or band.css + the page's own file: tappe.css (+ pages.css), classifiche.css and
+ │           media.css (+ years.css), regolamenti.css, contatti.css, iscrizioni.css, archive.css
  │           tokens.css loads the fonts from public/fonts/
  │
  └─ end of <body>
      1. Bootstrap JS bundle (CDN)
-     2. src/javascript/utils.js          classic script: its functions are globals
+     2. src/javascript/utils.js          classic script, index.html only: its function is a global
      3. inline <script type="module">
           import constants from "./src/javascript/constants.js"
             └─ fetches src/data/config.json, archive-years.json, news.json and one
@@ -36,8 +37,8 @@ index.html (or any other root page)
 - Each page has empty containers (`<div id="navbar">`, `#sponsor`, `#footer`, …). JavaScript fetches an
   HTML fragment from `src/components/` and writes it into the container.
 - `constants.js` uses top-level `await`, so the inline script runs only when all the data is loaded.
-- `contatti.html` and `regolamenti.html` need no data: their inline module imports only
-  `core/components.js`.
+- `contatti.html` needs no data: its inline module imports `core/components.js`, `motion.js` and
+  `contatti.js`.
 - All URLs are relative, so the site works from any folder.
 
 ## File map
@@ -53,9 +54,16 @@ public/
   style/home.css           rules of index.html: sections, hero, countdown, stats
   style/home-stages.css    rules of index.html: "Prossima tappa" card, stage strip
   style/home-news.css      rules of index.html: news cards, article dialog, letter
-  style/pages.css          old rules of classifiche.html, media.html
+  style/pages.css          leftover pre-redesign rules (unused carousel), loaded by tappe.html; goes in Phase 6
   style/band.css           title band of the inner pages (.cnb-band)
+  style/years.css          year picker of classifiche.html and media.html (.cnb-years)
   style/tappe.css          rules of tappe.html: stage cards, info dialog
+  style/classifiche.css    rules of classifiche.html: trophy cards, one result card per race
+  style/media.css          rules of media.html: photo tiles in a grid
+  style/regolamenti.css    rules of regolamenti.html: PDF document cards, regulation text
+  style/contatti.css       rules of contatti.html: form card and information card
+  style/iscrizioni.css     rules of iscrizioni.html: Baby Run form card
+  style/archive.css        rules of archive.html: reskin of the static PDF list
   fonts/                   Bitter and Rubik (.woff2) and their licences
   images/                  logos/, sponsor/, courses/ (course maps), flyers, <year>_tappe_tile.webp
   media/<year>/<borgo>/    one cover photo per stage: <year>_<borgo>.webp
@@ -70,11 +78,16 @@ src/
   javascript/core/dates.js        race dates, next race, date-pin parts
   javascript/core/images.js       names of the -480/-960/-1600 copies, srcset, <img> builder
   javascript/core/race.js         numbers out of prose fields, cover of a race, date pin
+  javascript/core/years.js        year picker of the inner pages
   javascript/home/*.js            the parts of index.html (table below)
   javascript/motion.js            reveals on scroll, count-up numbers
   javascript/tappe/*.js           the parts of tappe.html (cards.js, dialog.js)
+  javascript/classifiche.js       rankings of classifiche.html
+  javascript/media.js             photo tiles of media.html
+  javascript/regolamenti.js       regulation cards of regolamenti.html
+  javascript/contatti.js          contact form of contatti.html
   javascript/styleguide.js        live parts of styleguide.html
-  javascript/utils.js      every other function (index below)
+  javascript/utils.js      enablePopovers, the last global function (index.html)
 tools/
   new-year.py              season rollover
   optimize-images.py       image copies and compression
@@ -89,19 +102,20 @@ docs/                      this documentation
 
 ## Pages
 
-Every page loads Bootstrap, `tokens.css`, `style.css`, `chrome.css`, `utils.js` and `core/components.js`,
-and inserts the navbar, `sponsor.html` and `footer.html`.
+Every page loads Bootstrap, `tokens.css`, `style.css`, `chrome.css` and `core/components.js`, and
+inserts the navbar, `sponsor.html` and `footer.html`. Only `index.html` still loads `utils.js`. Every inner
+page has the maroon title band (`band.css`, `<header class="cnb-band">`) and imports `motion.js`.
 
 | Page | Also loads | What its script does |
 |---|---|---|
 | `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) and the motion layer (`initMotion`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
 | `tappe.html` | `pages.css`, `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` (no `utils.js` function) | `setBandImage` (cover of the next race behind the title band), `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
-| `classifiche.html` | `pages.css`, `constants.js`, `year_tab_button.html` | `generateClassificheHTML`, `generateYearsNavTabs` |
-| `media.html` | `pages.css`, `constants.js`, `card_media.html`, `year_tab_button.html` | `generateMediaCards`, `generateYearsNavTabs` |
-| `archive.html` | `constants.js` | nothing else: the rankings of the old editions are static HTML |
-| `regolamenti.html` | — | download button → `public/files/regulations/<year>_circuito.pdf` |
-| `contatti.html` | — | `validateFormAndSend` (opens the visitor's mail program, nothing is sent by the site) |
-| `iscrizioni.html` | `constants.js` | sets the Baby Run Google Form as `src` of the `iframe` |
+| `classifiche.html` | `band.css`, `years.css`, `classifiche.css`, `constants.js`, `core/dates.js`, `core/years.js`, `classifiche.js`, `motion.js` | `renderYearPicker` (one button per loaded year) and `renderClassifiche` for the chosen year: two trophy cards (`trofeo.individuale`, `trofeo.squadre`), or one combined card when both point to the same page, and one result card per race from `<template id="result-row">` |
+| `media.html` | `band.css`, `years.css`, `media.css`, `constants.js`, `core/*.js`, `media.js`, `motion.js` | `renderYearPicker` and `renderMedia`: one photo tile per race with an album (`<template id="media-tile">`), else the `#media-empty` message |
+| `archive.html` | `band.css`, `archive.css`, `constants.js` | nothing else: the rankings of the old editions are static HTML, restyled by `archive.css` only (not restructured) |
+| `regolamenti.html` | `band.css`, `regolamenti.css`, `constants.js`, `core/dates.js`, `regolamenti.js`, `motion.js` | The circuit regulation card (`public/files/regulations/<year>_circuito.pdf`) and the regulation text are static HTML; `renderRegolamenti` adds one PDF card per race from `<template id="regolamento-card">` ("In arrivo" when `regolamento` is empty) |
+| `contatti.html` | `band.css`, `contatti.css`, `contatti.js`, `motion.js` | `wireContactForm` (Bootstrap validation, then opens the visitor's mail program; nothing is sent by the site) |
+| `iscrizioni.html` | `band.css`, `iscrizioni.css`, `constants.js`, `motion.js` | Baby Run pre-registration page (not in the menu; the Baby Run news links to it): sets the Google Form as `src` of the `iframe`. Races are booked on Endu from the tappe cards |
 | `styleguide.html` | `styleguide.js`, `motion.js` (no `utils.js`) | `fillSwatches`, `fillContrastTable`, `initMotion`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
 
 ## Components (`src/components/`)
@@ -113,8 +127,6 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 | `footer.html`, `sponsor.html` | all pages | `sponsor.html` contains the year (`<year>_banner_comuni.webp`), rewritten by `new-year.py` |
 | `countdown.html` | `index.html` | four tiles (`[data-unit]`) and a message; the race-day and off-season sentences are its `data-message-*` attributes. Filled by `home/countdown.js` |
 | `news.html` | `index.html` | news grid, `<template id="news-card">`, shared dialog `#news-modal`. Filled by `home/news.js` |
-| `card_media.html` | `media.html` | photo card |
-| `year_tab_button.html` | `classifiche.html`, `media.html` | one tab per year |
 | `carousel.html` | nothing | unused |
 
 ## JavaScript
@@ -131,7 +143,7 @@ the JSDoc type definitions of the data (`Gara`, `Programma`, `Percorso`, `Foto`,
 | `setActivePage(id)` | Gives the nav link with that id the class `active` and `aria-current`, and removes them from the others |
 
 `src/javascript/motion.js` — `initMotion()`, imported by `index.html` and `styleguide.html`; a page that
-uses the attributes below imports it too (`tappe.html`; the other inner pages will in Phase 5). It hides and then fades in
+uses the attributes below imports it too (every inner page except `archive.html`). It hides and then fades in
 every `[data-reveal]` element (`"fade-up"` or `"fade-in"`, optional `--reveal-delay`; elements that appear
 together are staggered) the first time it is on screen, and counts `[data-count-to]` numbers up from 0.
 A MutationObserver picks up elements added later (components, cards built from data). After its fade the
@@ -175,16 +187,21 @@ Modules of `tappe.html` (`src/javascript/tappe/`):
 `src/javascript/styleguide.js` — ES module, `styleguide.html` only: `fillSwatches()` and
 `fillContrastTable()` read the CSS variables and write colours, hex values and contrast ratios.
 
-`src/javascript/utils.js` — classic script, every function is a global. It is being split: a function
-moves to a module under `src/javascript/` when its page is restyled.
+Modules of the other inner pages:
+
+| Module | Export | What it does |
+|---|---|---|
+| `core/years.js` | `renderYearPicker(tappe, currentYear, containerId, onChange)` | One button per loaded year, newest first, `aria-pressed` on the chosen one; calls `onChange(year)` on click. Used by `classifiche.html` and `media.html` |
+| `classifiche.js` | `renderClassifiche(yearData, ids)` | Year in the heading; the two trophy cards point to `trofeo.individuale` / `trofeo.squadre`, else `trofeo.links.classifiche`; when both URLs are the same the combined card `[data-trofeo="both"]` is shown instead (cards are `hidden`, not removed, since the year can change; no URL: card disabled). One result card per race: date pin, borgo, name, and from race day on one "Apri le classifiche" link to `links.classifiche` (Endu, every category on one page). When the race also has its own files (`nonCompetitiva` / `competitiva` `f` / `m`, e.g. 2024 Rovetta) the button opens a dropdown with those files (one item when F and M are the same file) and "Tutti i risultati su Endu". A race not run yet, or without any link, shows "Classifiche dopo la gara". The Endu page is not embedded: in an iframe it shows its own ad-consent banner and site menu |
+| `media.js` | `renderMedia(yearData, ids)` | One tile per race with at least one `foto.category[].link`: cover (`coverOf`, srcset), date pin, borgo, credit, a "Foto" link (one album) or a "Foto" Bootstrap dropdown with one item per album (several); albums open in a new tab; `#media-empty` when no race has an album |
+| `regolamenti.js` | `renderRegolamenti(yearData, listId)` | One PDF card per race (`regolamento`); without a PDF the card stays, marked "In arrivo", not a link |
+| `contatti.js` | `wireContactForm(formSelector)` | On submit: no page reload; invalid → Bootstrap messages; valid → `mailto:` link (address stored base64-encoded) with name, email and message in the body |
+
+`src/javascript/utils.js` — classic script, `index.html` only. What is left of the pre-redesign file:
 
 | Function | What it does |
 |---|---|
 | `enablePopovers()` | Activates Bootstrap popovers |
-| `generateClassificheHTML(tappe, year, ids)` | Rankings table and trophy links of a year |
-| `generateYearsNavTabs(tappe, curYear, id)` | Year tabs |
-| `generateMediaCards(tappe, year, id)` | Photo cards of a year, or a "coming soon" bar when there is none |
-| `validateFormAndSend(formClass)`, `sendEmail()` | Contact form validation, then a `mailto:` link |
 
 The race is identified by `gara.location.toLowerCase()` in element ids (`tappa-<borgo>`) and by its
 position in `gare[]` inside a page (`data-gara`).

@@ -37,12 +37,25 @@
     <link rel="stylesheet" href="public/style/tokens.css" />
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
+    <link rel="stylesheet" href="public/style/band.css" />
+    <link rel="stylesheet" href="public/style/archive.css" />
   </head>
   <body>
     <div id="navbar"></div>
 
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10 px-3">
+    <main id="main">
+      <!-- Title band. The list below is the pre-redesign markup, restyled by archive.css only. -->
+      <header class="cnb-band">
+        <div class="container cnb-band__content">
+          <p class="cnb-band__kicker">Archivio · una tappa tira l'altra…</p>
+          <h1 class="cnb-band__title">Edizioni dal 2011 al 2023</h1>
+          <p class="cnb-band__text">
+            Le classifiche in PDF delle edizioni passate, anno per anno.
+          </p>
+        </div>
+      </header>
+
+      <div class="container cnb-archive">
         <!-- -->
         <h3>2023</h3>
 
@@ -2090,7 +2103,6 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="src/javascript/utils.js"></script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {

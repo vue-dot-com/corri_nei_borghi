@@ -17,19 +17,28 @@ To see everything described here, open `styleguide.html` in the local preview
 | `public/style/home.css` | Homepage, part 1: sections, hero, countdown, stats band | `index.html` |
 | `public/style/home-stages.css` | Homepage, part 2: "Prossima tappa" card, stage strip | `index.html` |
 | `public/style/home-news.css` | Homepage, part 3: news cards, article dialog, letter of the board | `index.html` |
-| `public/style/pages.css` | Old rules of the inner pages not restyled yet | `tappe.html`, `classifiche.html`, `media.html` |
-| `public/style/band.css` | Title band of the inner pages (`.cnb-band`) | `tappe.html` (Phase 5: the other inner pages) |
+| `public/style/pages.css` | Pre-redesign leftovers (unused carousel); goes in Phase 6 | `tappe.html` |
+| `public/style/band.css` | Title band of the inner pages (`.cnb-band`) | every inner page |
+| `public/style/years.css` | Year picker (`.cnb-years`) | `classifiche.html`, `media.html` |
 | `public/style/tappe.css` | Stage cards, shared info dialog | `tappe.html` |
+| `public/style/classifiche.css` | Trophy cards, result card per race | `classifiche.html` |
+| `public/style/media.css` | Album tiles, "photos coming" message | `media.html` |
+| `public/style/regolamenti.css` | PDF document cards, regulation text cards | `regolamenti.html` |
+| `public/style/contatti.css` | Form card and information card side by side | `contatti.html` |
+| `public/style/iscrizioni.css` | Baby Run form card | `iscrizioni.html` |
+| `public/style/archive.css` | Reskin of the static PDF list (year headings, pill links) | `archive.html` |
 | `public/fonts/` | Font files and their licences | `tokens.css` |
 | `styleguide.html`, `src/javascript/styleguide.js` | The living reference | — |
 
 **Load order in every page:** Bootstrap CSS (CDN) → `tokens.css` → `style.css?v=2` → `chrome.css` → page file(s)
-(`index.html`: `home.css` → `home-stages.css` → `home-news.css`; `tappe.html`: `pages.css` → `band.css` → `tappe.css`).
+(`index.html`: `home.css` → `home-stages.css` → `home-news.css`; `tappe.html`: `pages.css` → `band.css` → `tappe.css`;
+the other inner pages: `band.css` → [`years.css` →] their own file).
 Our files come after Bootstrap, so a rule with the same selector as Bootstrap's wins without `!important`
 and without an id in front. Keep this order in a new page.
 
-The homepage files are new (Phase 2), `band.css` and `tappe.css` too (Phase 4). `pages.css` holds rules written before the redesign, moved there unchanged; each inner page replaces its
-own when it is restyled, and a restyled page gets its own file.
+The homepage files are new (Phase 2), `band.css` and `tappe.css` too (Phase 4), the other page files and
+`years.css` in Phase 5. Every page now has its own file; `pages.css` keeps only unused pre-redesign rules
+and is removed in Phase 6.
 
 ## Colours
 
@@ -70,8 +79,8 @@ Ratios are WCAG 2, computed from the values above (the style guide shows them li
 Consequences already applied: navbar links are white (gold on hover) and the current page has an orange
 line, not orange text; the main button is ink on orange.
 
-Still to fix when the pages are restyled: the subtitle "XIX^ Edizione…" of the inner pages is orange on a
-light background (inline style in the HTML). Fixed on `tappe.html`: it is gold on the maroon title band.
+The subtitle "XIX^ Edizione…" of the inner pages was orange on a light background (inline style). Since
+Phases 4 and 5 it is the gold kicker of the maroon title band on every inner page.
 
 On the homepage hero the text is white on a photo. It stays readable because of two layers under it:
 `--cnb-hero-overlay` (maroon from the bottom) and a dark veil on the left (`.cnb-hero__shade`). The year is
@@ -183,6 +192,13 @@ dropdown). Those are set per component at the end of `tokens.css`; add a new one
 | `.cnb-letter…`, `.hl-yellow`, `.hl-green` | `home-news.css` | Folded letter (`<details>`); highlighted words (gold, flag green; ink text) |
 | `.cnb-band…` | `band.css` | Title band of an inner page, right under the navbar: kicker (gold), title, text (white) on maroon, or on a photo (`.cnb-band__photo`) under a maroon veil (66 % even on phones; from 768 px 76 % on the left to 10 % on the right). No flag strip of its own: the navbar's closes it |
 | `.cnb-tappa…` | `tappe.css` | Stage card: photo left from 992 px (on top below), pin, status label (maroon on `red-100`; ink on orange for the next race), badges, info buttons, registration buttons; states `--done`, `--next` (orange outline), `--upcoming` |
+| `.cnb-years`, `.cnb-years__btn` | `years.css` | Year picker: pill buttons; the chosen one (`aria-pressed="true"`) white on maroon |
+| `.cnb-trofeo…`, `.cnb-result…` | `classifiche.css` | Trophy card (maroon, flag strip, `--both` across the row, `.disabled` without URL); result card per race (pin, borgo, "Apri le classifiche" link or dropdown, or "dopo la gara"); from 768 px the cards join into one table that does not clip (first and last row round their own corners), so the dropdown shows |
+| `.cnb-album…`, `.cnb-media-empty` | `media.css` | Album tile: cover with the borgo on a maroon gradient, credit, "Foto" link or dropdown (the tile does not clip, so the menu shows); empty-year message |
+| `.cnb-doc…`, `.cnb-rules…` | `regolamenti.css` | PDF document card (maroon "PDF" tag, title, meta, action; `--circuit` large maroon card with gold tag, `--missing` "In arrivo"); regulation section card (orange left rule) |
+| `.cnb-contact…` | `contatti.css` | Contact page: form card, information card (photo, `<dl>`, social buttons); side by side from 992 px, same height |
+| `.cnb-signup…` | `iscrizioni.css` | Baby Run pre-registration page: form card around the Google Form |
+| `.cnb-archive` | `archive.css` | Old-editions page: year headings across the row, each PDF a pill link with a "PDF" tag |
 | `.cnb-dl`, `.cnb-dialog…` | `tappe.css` | Label / value rows in a dialog (side by side from 576 px), dialog sections, Percorso accordion (length on the right of the header), course maps in one 4:3 frame (`object-fit: contain`) |
 
 New classes start with `cnb-` and are named `block__part--variant`.
@@ -208,7 +224,7 @@ they are always in colour.
 
 1. A new colour, size or shadow is a token in `tokens.css` first; then use the variable.
 2. A component used by more than one page goes in `style.css` and gets a sample in `styleguide.html`.
-   A rule for one page goes in that page's file (`home*.css`, `tappe.css`), or in `pages.css` while the
-   page is not restyled.
+   A rule for one page goes in that page's file (`home*.css`, `tappe.css`, `classifiche.css`, …).
+   Never in `pages.css`.
 3. Check the text pair in the contrast table before combining two colours.
 4. Keep each CSS file's table of contents (the comment at the top) true.
