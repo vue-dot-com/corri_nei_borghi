@@ -37,113 +37,108 @@
     <link rel="stylesheet" href="public/style/tokens.css" />
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
-    <link rel="stylesheet" href="public/style/pages.css" />
+    <link rel="stylesheet" href="public/style/band.css" />
+    <link rel="stylesheet" href="public/style/years.css" />
+    <link rel="stylesheet" href="public/style/classifiche.css" />
   </head>
   <body>
-    <!------>
-
     <div id="navbar"></div>
 
-    <!------>
-
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10">
-        <nav>
-          <div class="nav nav-tabs" id="nav-tab" role="tablist">
-            <button
-              class="nav-link"
-              id="nav-profile-tab"
-              data-bs-toggle="tab"
-              data-bs-target="#nav-profile"
-              type="button"
-              role="tab"
-              aria-controls="nav-profile"
-              aria-selected="false"
-            >
-              Edizioni Precedenti
-            </button>
-          </div>
-        </nav>
-        <div class="tab-content" id="nav-tabContent">
-          <div
-            class="tab-pane fade show active"
-            id="nav-home"
-            role="tabpanel"
-            aria-labelledby="nav-home-tab"
-            tabindex="0"
-          >
-            <div id="classifiche-year"></div>
-            <div class="accordion" id="accordionExample">
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button
-                    class="accordion-button"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseOne"
-                    aria-expanded="true"
-                    aria-controls="collapseOne"
-                  >
-                    Gare circuito
-                  </button>
-                </h2>
-                <div
-                  id="collapseOne"
-                  class="accordion-collapse collapse show"
-                  data-bs-parent="#accordionExample"
-                >
-                  <div class="accordion-body">
-                    <div id="classifiche-table"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button
-                    class="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseTwo"
-                    aria-expanded="false"
-                    aria-controls="collapseTwo"
-                  >
-                    Corri nei Borghi
-                  </button>
-                </h2>
-                <div
-                  id="collapseTwo"
-                  class="accordion-collapse collapse"
-                  data-bs-parent="#accordionExample"
-                >
-                  <div class="accordion-body">
-                    <div id="classifiche-trophy"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="tab-pane fade"
-            id="nav-profile"
-            role="tabpanel"
-            aria-labelledby="nav-profile-tab"
-            tabindex="0"
-          >
-            <div class="card mt-5">
-              <div class="card-header">Archivio</div>
-              <div class="card-body">
-                <h5 class="card-title">Classifiche edizioni precedenti</h5>
-                <p class="card-text">
-                  Per le classifiche dal 2011 al 2023 ti reindirizziamo al
-                  nostro archivio.
-                </p>
-                <a href="archive.html" class="btn btn-primary">Clicca qui</a>
-              </div>
-            </div>
-          </div>
+    <main id="main">
+      <!-- Title band. No year here: the year shown is the one picked below (classifiche.js). -->
+      <header class="cnb-band">
+        <div class="container cnb-band__content">
+          <p class="cnb-band__kicker">Risultati · una tappa tira l'altra…</p>
+          <h1 class="cnb-band__title">Classifiche</h1>
+          <p class="cnb-band__text">
+            Le classifiche del circuito e i risultati di ogni tappa: femminili e maschili,
+            competitiva e non competitiva.
+          </p>
         </div>
+      </header>
+
+      <div class="container cnb-results-page">
+        <div class="cnb-results-toolbar">
+          <div class="cnb-years" id="classifiche-years" role="group" aria-label="Scegli l'anno"></div>
+          <a class="btn btn-outline-primary btn-sm" href="archive.html">Edizioni dal 2011 al 2023</a>
+        </div>
+
+        <section aria-labelledby="circuito-title">
+          <h2 class="cnb-results__heading" id="circuito-title">
+            Classifiche del circuito <span id="classifiche-year"></span>
+          </h2>
+          <p class="cnb-results__intro">
+            Aggiornate dopo ogni tappa; la classifica finale si chiude con l'ultima gara.
+          </p>
+          <div class="cnb-trofei" id="classifiche-trofei">
+            <a class="cnb-trofeo" data-trofeo="individuale" target="_blank" rel="noopener">
+              <span class="cnb-trofeo__kicker">Classifica individuale</span>
+              <span class="cnb-trofeo__title">Circuito Corri nei Borghi</span>
+              <span class="cnb-trofeo__text">Competitiva e non competitiva, femminile e maschile</span>
+              <span class="cnb-trofeo__cta">Apri la classifica</span>
+            </a>
+            <a class="cnb-trofeo" data-trofeo="squadre" target="_blank" rel="noopener">
+              <span class="cnb-trofeo__kicker">Classifica a squadre</span>
+              <span class="cnb-trofeo__title">Trofeo Danilo Fiorina</span>
+              <span class="cnb-trofeo__text">Le società sportive con più punti nelle gare FIDAL</span>
+              <span class="cnb-trofeo__cta">Apri la classifica</span>
+            </a>
+            <!-- Shown instead of the two cards above when both point to the same page (classifiche.js) -->
+            <a class="cnb-trofeo cnb-trofeo--both" data-trofeo="both" target="_blank" rel="noopener" hidden>
+              <span class="cnb-trofeo__kicker">Classifiche del circuito</span>
+              <span class="cnb-trofeo__title">Circuito Corri nei Borghi e Trofeo Danilo Fiorina</span>
+              <span class="cnb-trofeo__text">
+                Individuale (competitiva e non competitiva, femminile e maschile) e a squadre, nella
+                stessa pagina
+              </span>
+              <span class="cnb-trofeo__cta">Apri le classifiche</span>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="tappe-title">
+          <h2 class="cnb-results__heading" id="tappe-title">Le tappe</h2>
+          <ol class="cnb-results" id="classifiche-list"></ol>
+        </section>
       </div>
     </main>
+
+    <!-- One row per race (classifiche.js). "Apri le classifiche" opens the race's results on Endu.
+         When the race has its own ranking files (nonCompetitiva / competitiva), the button opens a
+         menu instead: the items without a URL are removed. A race not run yet keeps only the
+         "dopo la gara" line. -->
+    <template id="result-row">
+      <li class="cnb-result" data-reveal="fade-up">
+        <span data-field="pin"></span>
+        <div class="cnb-result__heading">
+          <h3 class="cnb-result__title" data-field="location"></h3>
+          <p class="cnb-result__name" data-field="name"></p>
+        </div>
+        <div class="cnb-result__links" data-field="links">
+          <a class="btn btn-outline-primary btn-sm" data-field="open" target="_blank" rel="noopener">Apri le classifiche</a>
+          <div class="dropdown" data-field="menu">
+            <button
+              class="btn btn-outline-primary btn-sm dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Apri le classifiche
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" data-link="nc" target="_blank" rel="noopener">Non competitiva</a></li>
+              <li><a class="dropdown-item" data-link="ncF" target="_blank" rel="noopener">Non competitiva femminile</a></li>
+              <li><a class="dropdown-item" data-link="ncM" target="_blank" rel="noopener">Non competitiva maschile</a></li>
+              <li><a class="dropdown-item" data-link="c" target="_blank" rel="noopener">Competitiva</a></li>
+              <li><a class="dropdown-item" data-link="cF" target="_blank" rel="noopener">Competitiva femminile</a></li>
+              <li><a class="dropdown-item" data-link="cM" target="_blank" rel="noopener">Competitiva maschile</a></li>
+              <li><a class="dropdown-item" data-link="endu" target="_blank" rel="noopener">Tutti i risultati su Endu</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="cnb-result__later" data-field="later">Classifiche dopo la gara</p>
+      </li>
+    </template>
 
     <!---Sponsors-->
     <div id="sponsor"></div>
@@ -154,44 +149,41 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="src/javascript/utils.js"></script>
+
+    <script type="module">
+      import { initMotion } from "./src/javascript/motion.js";
+      initMotion();
+    </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
-      const currentYear = constants.config.currentYear;
-      // Call the fetch navbar
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { renderYearPicker } from "./src/javascript/core/years.js";
+      import { renderClassifiche } from "./src/javascript/classifiche.js";
+
+      const ids = {
+        yearId: "classifiche-year",
+        trophyId: "classifiche-trofei",
+        listId: "classifiche-list",
+      };
+
+      /** Shows the rankings of one year. */
+      const show = (year) => {
+        const yearData = getYearData(constants.tappe, year);
+        if (yearData) {
+          renderClassifiche(yearData, ids);
+        }
+      };
+
       fetchAndInsertNavbar("classifiche");
-      // Call other functions to insert components
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
-      // Call function to generate classifiche table
-      generateClassificheHTML(constants.tappe, currentYear, {
-        yearId: "classifiche-year",
-        tableId: "classifiche-table",
-        trophyId: "classifiche-trophy",
-      });
-      // Call function to generate year tabs
-      generateYearsNavTabs(constants.tappe, currentYear, "nav-tab").then(() => {
-        // Onclick event to generate classifiche table when changing tab
-        const tabYearsArray = document.querySelectorAll("button.nav-link");
-        tabYearsArray.forEach((tab) => {
-          if (tab.id.includes("nav-home-tab-")) {
-            tab.addEventListener("click", (e) => {
-              generate(e.target.innerText);
-            });
-          }
-        });
-        function generate(year) {
-          generateClassificheHTML(constants.tappe, year, {
-            yearId: "classifiche-year",
-            tableId: "classifiche-table",
-            trophyId: "classifiche-trophy",
-          });
-        }
-      });
+
+      renderYearPicker(constants.tappe, constants.config.currentYear, "classifiche-years", show);
+      show(constants.config.currentYear);
     </script>
   </body>
 </html>

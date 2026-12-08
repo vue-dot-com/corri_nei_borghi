@@ -1,0 +1,48 @@
+/*
+ * years.css — the year picker of the inner pages: one pill button per loaded year.
+ *
+ * Used by: classifiche.html, media.html.
+ * Reads:   the variables of tokens.css. Markup: <div class="cnb-years"> in the page, filled with
+ *          <button class="cnb-years__btn" aria-pressed> by src/javascript/core/years.js.
+ *
+ * The chosen year is white on maroon (9.2 : 1), the others maroon on white.
+ */
+
+.cnb-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cnb-years__btn {
+  padding: 0.5rem 1.1rem;
+  color: var(--cnb-red);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-red-200);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.cnb-years__btn:hover {
+  background-color: var(--cnb-red-100);
+  border-color: var(--cnb-red);
+}
+
+.cnb-years__btn:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.cnb-years__btn[aria-pressed="true"] {
+  color: var(--cnb-white);
+  background-color: var(--cnb-red);
+  border-color: var(--cnb-red);
+}

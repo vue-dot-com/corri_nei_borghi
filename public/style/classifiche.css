@@ -1,0 +1,244 @@
+/*
+ * classifiche.css — rules of classifiche.html: the two circuit-ranking cards and the race rows.
+ *
+ * Used by: classifiche.html, loaded after band.css (title band) and years.css (year picker).
+ * Reads:   the variables of tokens.css; the date pin (.cnb-pin) is in style.css.
+ *          Markup: classifiche.html (<template id="result-row">), filled by
+ *          src/javascript/classifiche.js.
+ *
+ * Contents
+ *   1. Page          spacing, toolbar, headings
+ *   2. Trophy cards  .cnb-trofeo, maroon with a flag strip; --both spans the row
+ *   3. Race rows     .cnb-results: cards on phones, one striped table from 768 px; one
+ *                    "Apri le classifiche" link or menu per race
+ */
+
+/* ---------- 1. Page ---------- */
+
+.cnb-results-page {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.cnb-results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.cnb-results__heading {
+  margin: var(--space-7) 0 var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+.cnb-results-toolbar + section .cnb-results__heading {
+  margin-top: 0;
+}
+
+.cnb-results__intro {
+  margin-bottom: var(--space-5);
+  color: var(--cnb-muted);
+}
+
+/* ---------- 2. Trophy cards ----------
+   The whole card is the link. White and gold text on maroon: see the contrast table in
+   docs/DESIGN_SYSTEM.md. */
+
+.cnb-trofei {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .cnb-trofei {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cnb-trofeo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-5) var(--space-5);
+  color: var(--cnb-white);
+  text-decoration: none;
+  background: var(--cnb-flag-gradient) top / 100% var(--cnb-flag-height) no-repeat
+    var(--cnb-red-flyer);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.cnb-trofeo:hover,
+.cnb-trofeo:focus-visible {
+  color: var(--cnb-white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cnb-trofeo:focus-visible {
+  outline: 3px solid var(--cnb-orange);
+  outline-offset: 3px;
+}
+
+/* Both rankings on one page: one card across the row */
+.cnb-trofeo--both {
+  grid-column: 1 / -1;
+}
+
+/* No ranking link for this year yet */
+.cnb-trofeo.disabled {
+  pointer-events: none;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.cnb-trofeo__kicker {
+  color: var(--cnb-gold);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cnb-trofeo__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+}
+
+.cnb-trofeo__text {
+  opacity: 0.9;
+}
+
+.cnb-trofeo__cta {
+  margin-top: var(--space-3);
+  color: var(--cnb-gold);
+  font-weight: 500;
+}
+
+.cnb-trofeo__cta::after {
+  content: " →";
+}
+
+/* ---------- 3. Race rows ----------
+   Phones: one card per race, pin and name on top, links below.
+   From 768 px: the cards join into one striped table, links on the right. */
+
+.cnb-results {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cnb-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius);
+}
+
+/* Smaller pin than on the tappe page */
+.cnb-result .cnb-pin {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.6rem;
+}
+
+.cnb-result .cnb-pin::after {
+  bottom: -0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cnb-result .cnb-pin__day {
+  font-size: 1.5rem;
+}
+
+.cnb-result .cnb-pin__weekday,
+.cnb-result .cnb-pin__month {
+  font-size: 0.6875rem;
+}
+
+.cnb-result__title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cnb-result__name {
+  margin: 0;
+  color: var(--cnb-muted);
+  font-size: var(--text-sm);
+}
+
+.cnb-result__links,
+.cnb-result__later {
+  grid-column: 1 / -1;
+}
+
+.cnb-result__links {
+  display: flex;
+}
+
+.cnb-result__later {
+  margin: 0;
+  color: var(--cnb-muted);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  /* No overflow: hidden here (it would cut the ranking menu): the first and last rows round
+     their own corners */
+  .cnb-results {
+    gap: 0;
+    border: 1px solid var(--cnb-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cnb-result {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cnb-result:first-child {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .cnb-result:last-child {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .cnb-result + .cnb-result {
+    border-top: 1px solid var(--cnb-line);
+  }
+
+  .cnb-result:nth-child(even) {
+    background-color: var(--cnb-surface);
+  }
+
+  .cnb-result__links,
+  .cnb-result__later {
+    grid-column: auto;
+    justify-content: flex-end;
+    max-width: 30rem;
+  }
+}
