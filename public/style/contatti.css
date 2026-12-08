@@ -1,0 +1,119 @@
+/*
+ * contatti.css — rules of contatti.html: the form card and the information card side by side.
+ *
+ * Used by: contatti.html, loaded after band.css (title band).
+ * Reads:   the variables of tokens.css. Markup: contatti.html; the form is wired by
+ *          src/javascript/contatti.js.
+ *
+ * Contents
+ *   1. Layout   one column on phones, form 7/12 + information 5/12 from 992 px, same height
+ *   2. Cards    form card, information card with photo and definition list
+ */
+
+/* ---------- 1. Layout ---------- */
+
+.cnb-contact-page {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.cnb-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch; /* side by side, both cards as tall as the taller one */
+}
+
+@media (min-width: 992px) {
+  .cnb-contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ---------- 2. Cards ---------- */
+
+.cnb-contact__card {
+  padding: var(--space-5);
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 576px) {
+  .cnb-contact__card {
+    padding: var(--space-6);
+  }
+}
+
+.cnb-contact__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+.cnb-contact__intro {
+  margin-bottom: var(--space-5);
+  color: var(--cnb-muted);
+}
+
+.cnb-contact .form-label {
+  color: var(--cnb-red);
+  font-weight: 500;
+}
+
+/* Information card: the photo fills the top, edge to edge */
+.cnb-contact__info {
+  overflow: hidden;
+  padding: 0;
+}
+
+.cnb-contact__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cnb-contact__info-body {
+  padding: var(--space-5);
+}
+
+@media (min-width: 576px) {
+  .cnb-contact__info-body {
+    padding: var(--space-6);
+  }
+}
+
+.cnb-contact__dl {
+  margin: var(--space-4) 0;
+}
+
+.cnb-contact__dl > div {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--cnb-line);
+}
+
+.cnb-contact__dl dt {
+  color: var(--cnb-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.cnb-contact__dl dd {
+  margin: 0;
+}
+
+.cnb-contact__follow {
+  margin-bottom: var(--space-2);
+  color: var(--cnb-red);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cnb-contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
