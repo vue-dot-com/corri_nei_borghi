@@ -34,55 +34,72 @@
     <link rel="stylesheet" href="public/style/tokens.css" />
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
-    <link rel="stylesheet" href="public/style/pages.css" />
+    <link rel="stylesheet" href="public/style/band.css" />
+    <link rel="stylesheet" href="public/style/years.css" />
+    <link rel="stylesheet" href="public/style/media.css" />
   </head>
   <body>
-    <!------>
-
     <div id="navbar"></div>
 
-    <!------>
-
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10 px-3">
-        <nav>
-          <div class="nav nav-tabs" id="nav-tab" role="tablist"></div>
-        </nav>
-
-        <div class="tab-content" id="nav-tabContent">
-          <div
-            class="tab-pane fade show active"
-            id="nav-home"
-            role="tabpanel"
-            aria-labelledby="nav-home-tab"
-            tabindex="0"
-          >
-            <div
-              id="cardContainer"
-              class="card-container-media"
-              style="display: flex"
-            ></div>
-          </div>
+    <main id="main">
+      <!-- Title band. No year here: the year shown is the one picked below (media.js). -->
+      <header class="cnb-band">
+        <div class="container cnb-band__content">
+          <p class="cnb-band__kicker">Foto · una tappa tira l'altra…</p>
+          <h1 class="cnb-band__title">Media</h1>
+          <p class="cnb-band__text">
+            Le foto di ogni tappa, scattate dai fotografi del circuito.
+            Gli album sono su Google Foto.
+          </p>
         </div>
-        <!-- <div
-          class="progress mt-5"
-          role="progressbar"
-          aria-label="Animated striped example"
-          aria-valuenow="75"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <div
-            class="progress-bar progress-bar-striped progress-bar-animated"
-            style="width: 75%"
-          >
-            <span style="color: white"
-              >Siamo quasi pronti...le foto le caricheremo qui!</span
-            >
-          </div>
-        </div> -->
+      </header>
+
+      <div class="container cnb-media-page">
+        <div class="cnb-years" id="media-years" role="group" aria-label="Scegli l'anno"></div>
+
+        <ul class="cnb-albums" id="media-list"></ul>
+
+        <div class="cnb-media-empty" id="media-empty" hidden>
+          <p class="cnb-media-empty__title">Le foto <span data-field="year"></span> arrivano dopo le gare</p>
+          <p>Gli album di ogni tappa saranno pubblicati qui nei giorni successivi alla corsa.</p>
+        </div>
       </div>
     </main>
+
+    <!-- One tile per race with at least one album (media.js). One album: the "Foto" link. Several:
+         the "Foto" button opens a Bootstrap dropdown with one item per album (its name). -->
+    <template id="media-tile">
+      <li class="cnb-album" data-reveal="fade-up">
+        <div class="cnb-album__media" data-field="cover">
+          <div class="cnb-album__caption">
+            <span data-field="pin"></span>
+            <div>
+              <h2 class="cnb-album__title" data-field="location"></h2>
+              <p class="cnb-album__name" data-field="name"></p>
+            </div>
+          </div>
+        </div>
+        <div class="cnb-album__body">
+          <p class="cnb-album__credit" data-field="credit"></p>
+          <div class="cnb-album__links">
+            <a class="btn btn-primary btn-sm" data-field="album" target="_blank" rel="noopener">Foto</a>
+            <div class="dropdown" data-field="albums">
+              <button
+                class="btn btn-primary btn-sm dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Foto
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" data-field="album-item" target="_blank" rel="noopener"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+    </template>
 
     <!---Sponsors-->
     <div id="sponsor"></div>
@@ -93,36 +110,37 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="src/javascript/utils.js"></script>
+
+    <script type="module">
+      import { initMotion } from "./src/javascript/motion.js";
+      initMotion();
+    </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
-      const currentYear = constants.config.currentYear;
-      // Call the fetch navbar
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { renderYearPicker } from "./src/javascript/core/years.js";
+      import { renderMedia } from "./src/javascript/media.js";
+
+      const ids = { listId: "media-list", emptyId: "media-empty" };
+
+      /** Shows the albums of one year. */
+      const show = (year) => {
+        const yearData = getYearData(constants.tappe, year);
+        if (yearData) {
+          renderMedia(yearData, ids);
+        }
+      };
+
       fetchAndInsertNavbar("media");
-      // Call other functions to insert components
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
-      // Call function to generate year tabs
-      generateYearsNavTabs(constants.tappe, currentYear, "nav-tab").then(() => {
-        // Onclick event to generate media cards when changing tab
-        const tabYearsArray = document.querySelectorAll("button.nav-link");
-        tabYearsArray.forEach((tab) => {
-          if (tab.id.includes("nav-home-tab-")) {
-            tab.addEventListener("click", (e) => {
-              generate(e.target.innerText);
-            });
-          }
-        });
-        function generate(year) {
-          generateMediaCards(constants.tappe, year, "cardContainer");
-        }
-      });
-      // Call function to generate media cards for current year
-      generateMediaCards(constants.tappe, currentYear, "cardContainer");
+
+      renderYearPicker(constants.tappe, constants.config.currentYear, "media-years", show);
+      show(constants.config.currentYear);
     </script>
   </body>
 </html>

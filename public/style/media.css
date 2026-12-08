@@ -1,0 +1,174 @@
+/*
+ * media.css — rules of media.html: the album tiles and the "photos coming" message.
+ *
+ * Used by: media.html, loaded after band.css (title band) and years.css (year picker).
+ * Reads:   the variables of tokens.css; the date pin (.cnb-pin) is in style.css.
+ *          Markup: media.html (<template id="media-tile">), filled by src/javascript/media.js.
+ *
+ * Contents
+ *   1. Page and grid   one, two or three tiles per row
+ *   2. Tile            photo with the borgo on a maroon gradient, credit, "Foto" link or dropdown
+ *   3. Empty message
+ */
+
+/* ---------- 1. Page and grid ---------- */
+
+.cnb-media-page {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.cnb-albums {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 576px) {
+  .cnb-albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .cnb-albums {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 2. Tile ---------- */
+
+.cnb-album {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition);
+}
+
+.cnb-album:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* The tile itself does not clip (overflow would cut the album dropdown): the photo rounds its own
+   top corners */
+.cnb-album__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--cnb-red-flyer); /* seen while the photo loads, or without photo */
+}
+
+.cnb-album__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+/* Slow zoom of the photo; switched off by the reduced-motion rule of tokens.css */
+.cnb-album:hover .cnb-album__media img {
+  transform: scale(1.06);
+}
+
+/* The borgo on a maroon gradient at the bottom of the photo: white on at least 60 % maroon */
+.cnb-album__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-4) var(--space-3);
+  color: var(--cnb-white);
+  background-image: var(--cnb-hero-overlay);
+}
+
+/* Smaller pin than on the tappe page */
+.cnb-album .cnb-pin {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.cnb-album .cnb-pin::after {
+  bottom: -0.35rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.cnb-album .cnb-pin__day {
+  font-size: 1.25rem;
+}
+
+.cnb-album .cnb-pin__weekday,
+.cnb-album .cnb-pin__month {
+  font-size: 0.625rem;
+}
+
+.cnb-album__title {
+  margin: 0;
+  color: var(--cnb-white);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--cnb-ink) 45%, transparent);
+}
+
+.cnb-album__name {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.cnb-album__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.cnb-album__credit {
+  margin: 0;
+  color: var(--cnb-muted);
+  font-size: var(--text-sm);
+}
+
+/* Buttons at the bottom, so the rows of tiles line up */
+.cnb-album__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* ---------- 3. Empty message ---------- */
+
+.cnb-media-empty {
+  margin-top: var(--space-6);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  background-color: var(--cnb-white);
+  border: 2px dashed var(--cnb-red-200);
+  border-radius: var(--radius-lg);
+}
+
+.cnb-media-empty__title {
+  color: var(--cnb-red);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.cnb-media-empty p:last-child {
+  margin-bottom: 0;
+}
