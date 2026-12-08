@@ -17,17 +17,19 @@ To see everything described here, open `styleguide.html` in the local preview
 | `public/style/home.css` | Homepage, part 1: sections, hero, countdown, stats band | `index.html` |
 | `public/style/home-stages.css` | Homepage, part 2: "Prossima tappa" card, stage strip | `index.html` |
 | `public/style/home-news.css` | Homepage, part 3: news cards, article dialog, letter of the board | `index.html` |
-| `public/style/pages.css` | Rules of the inner pages | `tappe.html`, `classifiche.html`, `media.html` |
+| `public/style/pages.css` | Old rules of the inner pages not restyled yet | `tappe.html`, `classifiche.html`, `media.html` |
+| `public/style/band.css` | Title band of the inner pages (`.cnb-band`) | `tappe.html` (Phase 5: the other inner pages) |
+| `public/style/tappe.css` | Stage cards, shared info dialog | `tappe.html` |
 | `public/fonts/` | Font files and their licences | `tokens.css` |
 | `styleguide.html`, `src/javascript/styleguide.js` | The living reference | — |
 
 **Load order in every page:** Bootstrap CSS (CDN) → `tokens.css` → `style.css?v=2` → `chrome.css` → page file(s)
-(`index.html`: `home.css` → `home-stages.css` → `home-news.css`).
+(`index.html`: `home.css` → `home-stages.css` → `home-news.css`; `tappe.html`: `pages.css` → `band.css` → `tappe.css`).
 Our files come after Bootstrap, so a rule with the same selector as Bootstrap's wins without `!important`
 and without an id in front. Keep this order in a new page.
 
-The homepage files are new (Phase 2). `pages.css` holds today only rules written before the redesign,
-moved there unchanged; each inner page replaces its own when it is restyled.
+The homepage files are new (Phase 2), `band.css` and `tappe.css` too (Phase 4). `pages.css` holds rules written before the redesign, moved there unchanged; each inner page replaces its
+own when it is restyled, and a restyled page gets its own file.
 
 ## Colours
 
@@ -69,7 +71,7 @@ Consequences already applied: navbar links are white (gold on hover) and the cur
 line, not orange text; the main button is ink on orange.
 
 Still to fix when the pages are restyled: the subtitle "XIX^ Edizione…" of the inner pages is orange on a
-light background (inline style in the HTML).
+light background (inline style in the HTML). Fixed on `tappe.html`: it is gold on the maroon title band.
 
 On the homepage hero the text is white on a photo. It stays readable because of two layers under it:
 `--cnb-hero-overlay` (maroon from the bottom) and a dark veil on the left (`.cnb-hero__shade`). The year is
@@ -179,6 +181,9 @@ dropdown). Those are set per component at the end of `tokens.css`; add a new one
 | `.cnb-stages…`, `.cnb-stage…` | `home-stages.css` | Stage strip: pins on a dashed gold route; states `--done`, `--next` (orange ring), `--upcoming` |
 | `.cnb-news-card…`, `.cnb-article` | `home-news.css` | News card; Markdown article inside the dialog |
 | `.cnb-letter…`, `.hl-yellow`, `.hl-green` | `home-news.css` | Folded letter (`<details>`); highlighted words (gold, flag green; ink text) |
+| `.cnb-band…` | `band.css` | Title band of an inner page, right under the navbar: kicker (gold), title, text (white) on maroon, or on a photo (`.cnb-band__photo`) under a maroon veil (66 % even on phones; from 768 px 76 % on the left to 10 % on the right). No flag strip of its own: the navbar's closes it |
+| `.cnb-tappa…` | `tappe.css` | Stage card: photo left from 992 px (on top below), pin, status label (maroon on `red-100`; ink on orange for the next race), badges, info buttons, registration buttons; states `--done`, `--next` (orange outline), `--upcoming` |
+| `.cnb-dl`, `.cnb-dialog…` | `tappe.css` | Label / value rows in a dialog (side by side from 576 px), dialog sections, Percorso accordion (length on the right of the header), course maps in one 4:3 frame (`object-fit: contain`) |
 
 New classes start with `cnb-` and are named `block__part--variant`.
 
@@ -203,6 +208,7 @@ they are always in colour.
 
 1. A new colour, size or shadow is a token in `tokens.css` first; then use the variable.
 2. A component used by more than one page goes in `style.css` and gets a sample in `styleguide.html`.
-   A rule for one page goes in `home.css` or `pages.css`.
+   A rule for one page goes in that page's file (`home*.css`, `tappe.css`), or in `pages.css` while the
+   page is not restyled.
 3. Check the text pair in the contrast table before combining two colours.
 4. Keep each CSS file's table of contents (the comment at the top) true.

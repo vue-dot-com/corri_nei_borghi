@@ -35,32 +35,213 @@
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
     <link rel="stylesheet" href="public/style/pages.css" />
+    <link rel="stylesheet" href="public/style/band.css" />
+    <link rel="stylesheet" href="public/style/tappe.css" />
   </head>
   <body>
-    <!------>
     <div id="navbar"></div>
 
-    <!------>
-
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10 px-3">
-        <h1
-          class="display-5 fw-bold text-body-emphasis lh-1 mb-3"
-          style="color: var(--cnb-red) !important"
-        >
-          <b>Corri nei Borghi 2026</b>
-        </h1>
-        <h2
-          class="display-10 text-body-emphasis lh-3 mb-3"
-          style="color: var(--cnb-orange) !important"
-        >
-          XIX^ Edizione <i>- una tappa tira l'altra...</i>
-        </h2>
-        <div class="row flex-lg-column align-items-center g-5 py-3">
-          <div id="cardContainer" class="container mt-5"></div>
+    <main id="main">
+      <!-- Title band: cover of the next race behind, under a maroon veil (tappe/cards.js, setBandImage).
+           "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
+      <header class="cnb-band" id="tappe-band">
+        <div class="container cnb-band__content">
+          <p class="cnb-band__kicker">XIX^ Edizione · una tappa tira l'altra…</p>
+          <h1 class="cnb-band__title">Le tappe 2026</h1>
+          <p class="cnb-band__text">
+            Le serate di corsa tra i borghi della Val Seriana: programma, percorsi,
+            regolamenti, classifiche e iscrizioni di ogni tappa.
+          </p>
         </div>
+      </header>
+
+      <div class="container cnb-tappe-page">
+        <ol class="cnb-tappe" id="tappe-list"></ol>
       </div>
     </main>
+
+    <!-- One card per race (tappe/cards.js). The words stay here, the data comes from JSON. -->
+    <template id="tappa-card">
+      <li class="cnb-tappa" data-reveal="fade-up">
+        <div class="cnb-tappa__media" data-field="cover"></div>
+        <div class="cnb-tappa__body">
+          <div class="cnb-tappa__head">
+            <span data-field="pin"></span>
+            <div class="cnb-tappa__heading">
+              <span class="cnb-tappa__status" data-status="done">✓ Conclusa</span>
+              <span class="cnb-tappa__status" data-status="next">Prossima tappa</span>
+              <h2 class="cnb-tappa__title" data-field="location"></h2>
+              <p class="cnb-tappa__name" data-field="name"></p>
+            </div>
+            <img class="cnb-tappa__logo" data-field="logo" alt="" width="64" height="64" loading="lazy" />
+          </div>
+          <p class="cnb-tappa__text" data-field="description"></p>
+          <ul class="cnb-tappa__badges">
+            <li class="cnb-badge" data-badge="nc">Non competitiva <strong data-value></strong></li>
+            <li class="cnb-badge" data-badge="km">Competitiva <strong data-value></strong></li>
+            <li class="cnb-badge" data-badge="partenza">Prima partenza <strong data-value></strong></li>
+          </ul>
+          <div class="cnb-tappa__info" role="group" aria-label="Informazioni sulla tappa">
+            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tappa-dialog" data-dialog="programma">Programma</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tappa-dialog" data-dialog="percorso">Percorso</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tappa-dialog" data-dialog="regolamento">Regolamento</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tappa-dialog" data-dialog="classifica">Classifiche</button>
+          </div>
+          <div class="cnb-tappa__actions">
+            <a class="btn btn-primary bouncing-text" data-field="iscrizioni" target="_blank" rel="noopener"><b>ISCRIZIONE</b></a>
+            <a class="btn btn-secondary" data-field="babyrun" target="_blank" rel="noopener"><b>ISCRIZIONE BABY RUN</b></a>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <!-- Bodies of the shared dialog (tappe/dialog.js): rows without a value are removed -->
+    <template id="dialog-programma">
+      <dl class="cnb-dl">
+        <div data-row="partenzaBaby"><dt>Partenza Baby Run</dt><dd data-value></dd></div>
+        <div data-row="partenzaNonCompetitiva"><dt>Partenza non competitiva</dt><dd data-value></dd></div>
+        <div data-row="partenzaCompetitivaF"><dt>Partenza competitiva femminile</dt><dd data-value></dd></div>
+        <div data-row="partenzaCompetitivaM"><dt>Partenza competitiva maschile</dt><dd data-value></dd></div>
+        <div data-row="ritrovo"><dt>Ritrovo</dt><dd data-value></dd></div>
+        <div data-row="parcheggi"><dt>Parcheggi</dt><dd data-value></dd></div>
+        <div data-row="docce"><dt>Docce</dt><dd data-value></dd></div>
+        <div data-row="ristoro"><dt>Ristoro</dt><dd data-value></dd></div>
+        <div data-row="altro"><dt>Altro</dt><dd data-value></dd></div>
+      </dl>
+    </template>
+
+    <!-- One accordion item per race; the first one with data opens (tappe/dialog.js) -->
+    <template id="dialog-percorso">
+      <div class="accordion cnb-dialog__accordion" id="percorso-accordion">
+        <section class="accordion-item" data-section="baby">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percorso-baby" aria-expanded="false" aria-controls="percorso-baby">
+              <span data-field="label">Baby Run</span>
+              <span class="cnb-dialog__summary" data-field="summary"></span>
+            </button>
+          </h3>
+          <div class="accordion-collapse collapse" id="percorso-baby" data-bs-parent="#percorso-accordion">
+            <div class="accordion-body">
+              <dl class="cnb-dl">
+                <div data-row="km"><dt>Lunghezza</dt><dd data-value></dd></div>
+                <div data-row="dislivello"><dt>Dislivello</dt><dd data-value></dd></div>
+              </dl>
+              <figure class="cnb-dialog__map" data-row="img">
+                <a class="cnb-dialog__map-frame" data-field="mapLink" target="_blank" rel="noopener"></a>
+                <figcaption>Tocca la mappa per vederla a tutta grandezza.</figcaption>
+              </figure>
+              <a class="btn btn-outline-primary btn-sm" data-row="gpx" download>Scarica la traccia GPX</a>
+            </div>
+          </div>
+        </section>
+        <section class="accordion-item" data-section="nonCompetitiva">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percorso-nonCompetitiva" aria-expanded="false" aria-controls="percorso-nonCompetitiva">
+              <span data-field="label">Non competitiva</span>
+              <span class="cnb-dialog__summary" data-field="summary"></span>
+            </button>
+          </h3>
+          <div class="accordion-collapse collapse" id="percorso-nonCompetitiva" data-bs-parent="#percorso-accordion">
+            <div class="accordion-body">
+              <dl class="cnb-dl">
+                <div data-row="km"><dt>Lunghezza</dt><dd data-value></dd></div>
+                <div data-row="dislivello"><dt>Dislivello</dt><dd data-value></dd></div>
+              </dl>
+              <figure class="cnb-dialog__map" data-row="img">
+                <a class="cnb-dialog__map-frame" data-field="mapLink" target="_blank" rel="noopener"></a>
+                <figcaption>Tocca la mappa per vederla a tutta grandezza.</figcaption>
+              </figure>
+              <a class="btn btn-outline-primary btn-sm" data-row="gpx" download>Scarica la traccia GPX</a>
+            </div>
+          </div>
+        </section>
+        <section class="accordion-item" data-section="competitivaF">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percorso-competitivaF" aria-expanded="false" aria-controls="percorso-competitivaF">
+              <span data-field="label">Competitiva femminile</span>
+              <span class="cnb-dialog__summary" data-field="summary"></span>
+            </button>
+          </h3>
+          <div class="accordion-collapse collapse" id="percorso-competitivaF" data-bs-parent="#percorso-accordion">
+            <div class="accordion-body">
+              <dl class="cnb-dl">
+                <div data-row="km"><dt>Lunghezza</dt><dd data-value></dd></div>
+                <div data-row="dislivello"><dt>Dislivello</dt><dd data-value></dd></div>
+              </dl>
+              <figure class="cnb-dialog__map" data-row="img">
+                <a class="cnb-dialog__map-frame" data-field="mapLink" target="_blank" rel="noopener"></a>
+                <figcaption>Tocca la mappa per vederla a tutta grandezza.</figcaption>
+              </figure>
+              <a class="btn btn-outline-primary btn-sm" data-row="gpx" download>Scarica la traccia GPX</a>
+            </div>
+          </div>
+        </section>
+        <section class="accordion-item" data-section="competitivaM">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#percorso-competitivaM" aria-expanded="false" aria-controls="percorso-competitivaM">
+              <span data-field="label">Competitiva maschile</span>
+              <span class="cnb-dialog__summary" data-field="summary"></span>
+            </button>
+          </h3>
+          <div class="accordion-collapse collapse" id="percorso-competitivaM" data-bs-parent="#percorso-accordion">
+            <div class="accordion-body">
+              <dl class="cnb-dl">
+                <div data-row="km"><dt>Lunghezza</dt><dd data-value></dd></div>
+                <div data-row="dislivello"><dt>Dislivello</dt><dd data-value></dd></div>
+              </dl>
+              <figure class="cnb-dialog__map" data-row="img">
+                <a class="cnb-dialog__map-frame" data-field="mapLink" target="_blank" rel="noopener"></a>
+                <figcaption>Tocca la mappa per vederla a tutta grandezza.</figcaption>
+              </figure>
+              <a class="btn btn-outline-primary btn-sm" data-row="gpx" download>Scarica la traccia GPX</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <template id="dialog-regolamento">
+      <p>Il regolamento della tappa: iscrizioni, categorie, premi e norme di gara.</p>
+      <a class="btn btn-primary" data-field="pdf" target="_blank" rel="noopener">Apri il regolamento (PDF)</a>
+      <p data-field="missing">Il regolamento di questa tappa non è ancora disponibile.</p>
+    </template>
+
+    <template id="dialog-classifica">
+      <p data-field="missing">Le classifiche saranno pubblicate su Endu dopo la gara.</p>
+      <div class="cnb-dialog__rankings" data-field="links">
+        <section class="cnb-dialog__section">
+          <h3>Non competitiva</h3>
+          <a class="btn btn-outline-primary" data-link="ncF" target="_blank" rel="noopener">Femminile</a>
+          <a class="btn btn-outline-primary" data-link="ncM" target="_blank" rel="noopener">Maschile</a>
+        </section>
+        <section class="cnb-dialog__section">
+          <h3>Competitiva</h3>
+          <a class="btn btn-outline-primary" data-link="cF" target="_blank" rel="noopener">Femminile</a>
+          <a class="btn btn-outline-primary" data-link="cM" target="_blank" rel="noopener">Maschile</a>
+        </section>
+      </div>
+    </template>
+
+    <div
+      class="modal fade"
+      id="tappa-dialog"
+      tabindex="-1"
+      aria-labelledby="tappa-dialog-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tappa-dialog-title"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body cnb-dialog"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!---Sponsors-->
     <div id="sponsor"></div>
@@ -72,30 +253,31 @@
       crossorigin="anonymous"
     ></script>
 
-    <script src="src/javascript/utils.js"></script>
+    <script type="module">
+      import { initMotion } from "./src/javascript/motion.js";
+      initMotion();
+    </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
-      const currentYear = constants.config.currentYear;
-      // Call the fetch navbar
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { renderTappe, setBandImage } from "./src/javascript/tappe/cards.js";
+      import { wireTappaDialog } from "./src/javascript/tappe/dialog.js";
+
+      const yearData = getYearData(constants.tappe, constants.config.currentYear);
+
       fetchAndInsertNavbar("tappe");
-      // Call other functions to insert components
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
-      // For each tappa generate a card and its modals
-      generateTappePageContent(
-        constants.tappe,
-        currentYear,
-        {
-          cardContainerId: "cardContainer",
-          modals: ["percorso", "programma", "regolamento", "classifica"],
-        },
-        constants.config.babyRunFormUrl,
-      );
-      enablePopovers();
+
+      if (yearData) {
+        setBandImage(yearData, "tappe-band");
+        renderTappe(yearData, constants.config.babyRunFormUrl, "tappe-list");
+        wireTappaDialog(yearData, "tappa-dialog");
+      }
     </script>
   </body>
 </html>

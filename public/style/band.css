@@ -1,0 +1,88 @@
+/*
+ * band.css — the title band at the top of an inner page: kicker, title, text, optional photo.
+ *
+ * Used by: tappe.html (the other inner pages from redesign Phase 5), loaded after pages.css.
+ * Reads:   the variables of tokens.css. Markup: <header class="cnb-band"> in the page; the photo
+ *          <img class="cnb-band__photo"> is added by JavaScript (tappe/cards.js, setBandImage).
+ *
+ * Its own file, not a section of pages.css: the photo is absolutely positioned by these rules, and a
+ * browser still holding an older pages.css (cached up to 10 minutes) would show it full size.
+ * A file new to the browser is always fetched fresh.
+ */
+
+/* <header class="cnb-band"> with kicker, title, text, right under the navbar (whose flag strip
+   closes it at the top). JavaScript may put a photo in it: <img class="cnb-band__photo">, shown
+   under a maroon veil like the homepage hero; without it the band is plain maroon.
+   White text on the veil: at least 5 : 1 on a white photo (66 % maroon-900 is the lightest spot
+   under the text). Gold and white on maroon: see the contrast table in docs/DESIGN_SYSTEM.md. */
+
+.cnb-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--space-7) 0;
+  color: var(--cnb-white);
+  background-color: var(--cnb-red-flyer);
+}
+
+.cnb-band__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Maroon veil: even on phones (the text spans the whole width), from 768 px darker on the left
+   under the text and almost clear on the right */
+.cnb-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--cnb-red-900) 66%, transparent);
+}
+
+.cnb-band__content {
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--cnb-ink) 45%, transparent);
+}
+
+@media (min-width: 768px) {
+  .cnb-band {
+    padding: var(--space-8) 0;
+  }
+
+  .cnb-band::after {
+    background-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cnb-red-900) 76%, transparent) 0%,
+      color-mix(in srgb, var(--cnb-red-900) 66%, transparent) 45%,
+      color-mix(in srgb, var(--cnb-red-900) 10%, transparent) 100%
+    );
+  }
+}
+
+.cnb-band__kicker {
+  margin-bottom: var(--space-2);
+  color: var(--cnb-gold);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cnb-band__title {
+  margin-bottom: var(--space-3);
+  color: var(--cnb-white);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+}
+
+.cnb-band__text {
+  max-width: 40rem;
+  margin: 0;
+  font-size: var(--text-lg);
+}

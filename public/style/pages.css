@@ -5,11 +5,12 @@
  *          A page that needs a rule of its own gets this file too.
  * Reads:   the variables of tokens.css.
  *
- * Everything here was written before the redesign and moved from style.css unchanged.
- * Each page replaces its rules when it is restyled.
+ * Everything here was written before the redesign and moved from style.css unchanged; each page
+ * replaces its rules when it is restyled. A restyled page gets its own file (tappe.html: tappe.css)
+ * and the title band of the inner pages is in band.css.
  *
  * Contents
- *   1. Cards          tappe.html, media.html
+ *   1. Cards          media.html
  *   2. Rankings       classifiche.html
  *   3. Carousel       src/components/carousel.html (not used by any page)
  */
@@ -19,47 +20,6 @@
 .card-img-top {
   object-fit: cover;
   height: 400px;
-}
-
-#btn-group-modals .btn:hover {
-  background-color: rgb(233, 230, 230);
-  font-weight: 500;
-}
-
-#btn-group-modals .btn-check:checked + .btn {
-  background-color: rgba(233, 230, 230, 0.694);
-  font-weight: 500;
-  color: var(--cnb-red);
-}
-
-#btn-group-modals .btn-check:checked + .btn:hover {
-  background-color: rgb(233, 230, 230);
-  font-weight: 500;
-}
-
-#btn-group-modals .btn {
-  background-color: whitesmoke;
-  border-color: white;
-  color: var(--cnb-red);
-}
-
-/* Target of links like tappe.html#tappa-clusone, at the top of each card (added by utils.js):
-   stop below the fixed navbar */
-.card-tappe-anchor {
-  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
-}
-
-#card-tappe .card-buttons {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* The two registration buttons split the full width of the card: flex-basis 0
-   with equal grow makes each one exactly half, independent of its label,
-   so the pair always reaches the left and right edges of the card */
-#card-tappe .card-buttons-iscrizioni .btn {
-  flex: 1 1 0;
 }
 
 .card-container-media {

@@ -27,7 +27,7 @@ File: `src/data/tappe/<anno>.json`, elenco `gare` (in ordine di data).
 | `date` | data come appare sul sito, es. `"11 Luglio"` |
 | `isoDate` | la stessa data in formato `AAAA-MM-GG`, es. `"2026-07-11"`. **Serve al conto alla rovescia: se manca o è sbagliata il conto alla rovescia non funziona** |
 | `logo` | logo della gara, in `public/images/logos/` |
-| `imgCopertina` | immagine della scheda nella pagina Tappe |
+| `imgCopertina` | immagine della scheda, usata solo se `foto.copertina` è vuoto |
 | `programma` | orari di partenza, ritrovo, parcheggi, docce, ristoro, altro |
 | `percorso` | per `baby`, `nonCompetitiva`, `competitiva` (`m` e `f`): `km`, `dislivello`, `img` (mappa in `public/images/courses/`) |
 | `links.iscrizioni` | link Endu per iscriversi. Vuoto = pulsante "Iscriviti" disattivato |
@@ -161,13 +161,35 @@ Quasi tutta la home si aggiorna da sola dai dati della stagione (`src/data/tappe
 - **striscia delle tappe**: una puntina per gara, con la copertina (`foto.copertina`, altrimenti
   `imgCopertina`); cliccando la foto si apre la scheda della gara nella pagina Tappe. Dopo la gara
   compaiono i link "Classifica" (`links.classifiche`) e "Foto" (se c'è almeno un album);
-- **numeri**: edizione (da `edition` in `config.json`), numero di borghi, km della gara competitiva
-  maschile (`percorso.competitiva.m.km`) sommati;
-- la scheda "Prossima tappa" mostra km, dislivello e prima partenza se i campi contengono un numero
+- **numeri**: edizione (da `edition` in `config.json`), numero di borghi, km di tutte le gare
+  sommati: Baby Run (ogni categoria), non competitiva, competitiva femminile e maschile. Conta solo
+  le distanze con l'unità (`"700 mt"`, `"1,2 km"`): un `"700"` da solo non viene sommato;
+- la scheda "Prossima tappa" mostra i km della competitiva (femminile e maschile, es.
+  "4,5 km F · 6 km M") e la prima partenza se i campi contengono un numero
   (es. `"6,4 km"`, `"130m"`, `"18:45"`); se no il valore viene nascosto.
 
 I testi fissi (titolo, lettera del direttivo, etichette) sono in `index.html`; la lettera ha date
 scritte a mano da aggiornare a ogni stagione.
+
+## La pagina Tappe
+
+Anche la pagina Tappe si costruisce dai dati della stagione, una scheda per gara:
+
+- **foto**: `foto.copertina`, altrimenti `imgCopertina`. Dietro al titolo della pagina c'è la foto
+  della prossima gara (dell'ultima, finita la stagione);
+- **etichette**: km della non competitiva, km della competitiva femminile e maschile (es.
+  "4,5 km F · 6 km M"; un solo valore se sono uguali), orario della Baby Run come "Prima partenza".
+  Un'etichetta senza un numero leggibile non compare;
+- **Programma, Percorso, Regolamento, Classifiche** aprono una finestra con i dati della gara; le
+  righe vuote non vengono mostrate. Percorso ha una sezione apribile per gara (Baby Run, non
+  competitiva, competitiva femminile, competitiva maschile); le mappe hanno tutte la stessa cornice e
+  si aprono a tutta grandezza toccandole. Mappa e GPX della competitiva valgono per entrambe, se non
+  sono indicati in `competitiva.f` / `competitiva.m`. Classifiche: i link `nonCompetitiva` / `competitiva` se ci sono,
+  altrimenti `links.classifiche`;
+- **Iscrizione** (`links.iscrizioni`) e **Iscrizione Baby Run** (`babyRunFormUrl` in `config.json`):
+  disattivati se il link è vuoto.
+
+I testi fissi della scheda e delle finestre sono in `tappe.html`, dentro i `<template>`.
 
 ## Passare alla nuova stagione
 

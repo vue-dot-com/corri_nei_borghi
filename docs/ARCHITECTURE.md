@@ -12,7 +12,7 @@ index.html (or any other root page)
  │
  ├─ <head>   Bootstrap 5.3.3 CSS (CDN)  →  public/style/tokens.css  →  style.css?v=2  →  chrome.css
  │           →  home.css + home-stages.css + home-news.css (index.html)
-              or pages.css (tappe, classifiche, media)
+ │           or pages.css (classifiche, media), pages.css + band.css + tappe.css (tappe)
  │           tokens.css loads the fonts from public/fonts/
  │
  └─ end of <body>
@@ -53,7 +53,9 @@ public/
   style/home.css           rules of index.html: sections, hero, countdown, stats
   style/home-stages.css    rules of index.html: "Prossima tappa" card, stage strip
   style/home-news.css      rules of index.html: news cards, article dialog, letter
-  style/pages.css          rules of tappe.html, classifiche.html, media.html
+  style/pages.css          old rules of classifiche.html, media.html
+  style/band.css           title band of the inner pages (.cnb-band)
+  style/tappe.css          rules of tappe.html: stage cards, info dialog
   fonts/                   Bitter and Rubik (.woff2) and their licences
   images/                  logos/, sponsor/, courses/ (course maps), flyers, <year>_tappe_tile.webp
   media/<year>/<borgo>/    one cover photo per stage: <year>_<borgo>.webp
@@ -70,6 +72,7 @@ src/
   javascript/core/race.js         numbers out of prose fields, cover of a race, date pin
   javascript/home/*.js            the parts of index.html (table below)
   javascript/motion.js            reveals on scroll, count-up numbers
+  javascript/tappe/*.js           the parts of tappe.html (cards.js, dialog.js)
   javascript/styleguide.js        live parts of styleguide.html
   javascript/utils.js      every other function (index below)
 tools/
@@ -92,7 +95,7 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 | Page | Also loads | What its script does |
 |---|---|---|
 | `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) and the motion layer (`initMotion`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
-| `tappe.html` | `pages.css`, `constants.js`, `card.html`, `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `generateTappePageContent` (one card and four dialogs per race). Each card (`#card-tappe`, the id `pages.css` styles) starts with an empty `span.card-tappe-anchor` whose id is `tappa-<borgo>`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist |
+| `tappe.html` | `pages.css`, `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` (no `utils.js` function) | `setBandImage` (cover of the next race behind the title band), `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
 | `classifiche.html` | `pages.css`, `constants.js`, `year_tab_button.html` | `generateClassificheHTML`, `generateYearsNavTabs` |
 | `media.html` | `pages.css`, `constants.js`, `card_media.html`, `year_tab_button.html` | `generateMediaCards`, `generateYearsNavTabs` |
 | `archive.html` | `constants.js` | nothing else: the rankings of the old editions are static HTML |
@@ -110,8 +113,6 @@ and inserts the navbar, `sponsor.html` and `footer.html`.
 | `footer.html`, `sponsor.html` | all pages | `sponsor.html` contains the year (`<year>_banner_comuni.webp`), rewritten by `new-year.py` |
 | `countdown.html` | `index.html` | four tiles (`[data-unit]`) and a message; the race-day and off-season sentences are its `data-message-*` attributes. Filled by `home/countdown.js` |
 | `news.html` | `index.html` | news grid, `<template id="news-card">`, shared dialog `#news-modal`. Filled by `home/news.js` |
-| `card.html` | `tappe.html` | stage card with the four dialog buttons and four placeholder dialogs |
-| `programma.html`, `percorso.html`, `regolamento.html`, `classifica.html` | `tappe.html` | dialog templates; ids become `modal-<name>-<borgo>` |
 | `card_media.html` | `media.html` | photo card |
 | `year_tab_button.html` | `classifiche.html`, `media.html` | one tab per year |
 | `carousel.html` | nothing | unused |
@@ -130,7 +131,7 @@ the JSDoc type definitions of the data (`Gara`, `Programma`, `Percorso`, `Foto`,
 | `setActivePage(id)` | Gives the nav link with that id the class `active` and `aria-current`, and removes them from the others |
 
 `src/javascript/motion.js` — `initMotion()`, imported by `index.html` and `styleguide.html`; a page that
-uses the attributes below imports it too (the inner pages will in Phases 4–5). It hides and then fades in
+uses the attributes below imports it too (`tappe.html`; the other inner pages will in Phase 5). It hides and then fades in
 every `[data-reveal]` element (`"fade-up"` or `"fade-in"`, optional `--reveal-delay`; elements that appear
 together are staggered) the first time it is on screen, and counts `[data-count-to]` numbers up from 0.
 A MutationObserver picks up elements added later (components, cards built from data). After its fade the
@@ -146,9 +147,11 @@ spotlight and stage strip all use `getNextGara`, so they always agree.
 `optimize-images.py`, false for remote URLs), `originalPath`, `variantPath(path, width)`, `srcsetFor(path)`,
 `createResponsiveImage(path, alt, sizes, { lazy, className })`.
 
-`src/javascript/core/race.js` — `parseKm`, `parseMeters` (first number in a prose field, or `null`),
+`src/javascript/core/race.js` — `parseKm`, `parseMeters` (first number in a prose field, or `null`), `sumDistancesKm` (every distance in a
+prose field added up, in km; a number without unit is skipped),
 `formatNumber` (Italian), `coverOf(gara)` (`foto.copertina`, else `imgCopertina`), `tappaUrl(gara)`
-(`tappe.html#tappa-<borgo>`), `createPin(iso)`.
+(`tappe.html#tappa-<borgo>`), `createPin(iso)`, `formatCompetitiva(competitiva, "km" | "dislivello")`
+(women's and men's value of the competitive race: `"4,5 km F · 6 km M"`, once when equal).
 
 Homepage modules (`src/javascript/home/`), each imported by `index.html`:
 
@@ -156,10 +159,18 @@ Homepage modules (`src/javascript/home/`), each imported by `index.html`:
 |---|---|---|
 | `hero.js` | `initHero(id)` | Reads `hero.json`; video, or two stacked slides with zoom and crossfade every 7 s; paused while the tab is hidden; first slide only under reduced motion |
 | `countdown.js` | `startCountdown(gare, id)` | Ticks the four tiles to local midnight of race day; race-day and off-season sentences |
-| `spotlight.js` | `renderSpotlight(yearData, id)` | Next-race card (cover, pin, logo, km / dislivello / first start badges, Endu link) or end-of-season card |
+| `spotlight.js` | `renderSpotlight(yearData, id)` | Next-race card (cover, pin, logo, km badge for women and men (`formatCompetitiva`), first start badge, Endu link) or end-of-season card |
 | `stages.js` | `renderStages(yearData, railId, prevId, nextId)` | One pin per race with state done / next / upcoming; scrolls the next one into view; prev / next buttons |
-| `stats.js` | `renderStats(config, yearData, id)` | Edition (Roman → number), borghi, km; also sets `data-count-to` for the Phase 3 counters |
+| `stats.js` | `renderStats(config, yearData, id)` | Edition (Roman → number), borghi, km of every race of the year (Baby Run categories, non competitiva, competitiva F and M, via `sumDistancesKm`); also sets `data-count-to` for the counters |
 | `news.js` | `renderNews(news, id)` | Published news as cards (excerpt = first paragraph), first 6 visible, shared dialog filled on open |
+
+Modules of `tappe.html` (`src/javascript/tappe/`):
+
+| Module | Export | What it does |
+|---|---|---|
+| `cards.js` | `renderTappe(yearData, babyRunFormUrl, listId)` | One card per race from `<template id="tappa-card">`: cover (`coverOf`, srcset), date pin, status done / next / upcoming, logo, badges (non-competitive km, competitive km for women and men, first start; a badge whose value cannot be read is removed), four info buttons (`data-dialog`, `data-gara` = position of the race), Iscrizione / Baby Run links (disabled when empty). Then scrolls to `#tappa-<borgo>` |
+| `cards.js` | `setBandImage(yearData, bandId)` | Puts a decorative `<img class="cnb-band__photo">` (srcset) of the next race's cover (last race off-season) at the start of the title band |
+| `dialog.js` | `wireTappaDialog(yearData, dialogId)` | On `show.bs.modal` reads the button that opened the dialog and fills title and body from `<template id="dialog-programma">` / `-percorso` / `-regolamento` / `-classifica`; rows without a value are removed; values are written as text. Percorso is a Bootstrap accordion, one item per race (Baby Run, non competitiva, competitiva femminile, competitiva maschile; length in the header when the field starts with it; first item open); course maps (`createResponsiveImage`) sit in a fixed 4:3 frame that links to the full-size file. Map and GPX of the competitive race come from `competitiva.f` / `.m` when set there, else from `competitiva` |
 
 `src/javascript/styleguide.js` — ES module, `styleguide.html` only: `fillSwatches()` and
 `fillContrastTable()` read the CSS variables and write colours, hex values and contrast ratios.
@@ -170,24 +181,20 @@ moves to a module under `src/javascript/` when its page is restyled.
 | Function | What it does |
 |---|---|
 | `enablePopovers()` | Activates Bootstrap popovers |
-| `setElementAttibutes(el, attrs)` | Sets several attributes on an element |
-| `generateTappePageContent(tappe, year, ids, babyRunFormUrl)` | Entry point of `tappe.html`: cards first, then dialogs |
-| `generateTappeCards(tappe, year, id, babyRunFormUrl)` | One `card.html` per race, with buttons wired to that race's dialogs |
-| `generateModalsForCards(tappe, year, name)` | Fills the dialogs of one kind for every race |
-| `generateProgrammaModalBodyContent(gara)`, `generatePercorsoModalBodyContent(gara)`, `generateRegolamentoModalBodyContent(gara)`, `generateClassificaModalBodyContent(gara)` | HTML of each dialog body |
 | `generateClassificheHTML(tappe, year, ids)` | Rankings table and trophy links of a year |
 | `generateYearsNavTabs(tappe, curYear, id)` | Year tabs |
 | `generateMediaCards(tappe, year, id)` | Photo cards of a year, or a "coming soon" bar when there is none |
 | `validateFormAndSend(formClass)`, `sendEmail()` | Contact form validation, then a `mailto:` link |
 
-The race is identified everywhere by `gara.location.toLowerCase()` (element ids, dialog ids).
+The race is identified by `gara.location.toLowerCase()` in element ids (`tappa-<borgo>`) and by its
+position in `gare[]` inside a page (`data-gara`).
 
 ## Data (`src/data/`)
 
 | File | Content |
 |---|---|
 | `config.json` | `currentYear`, `edition` (Roman numeral), `siteName`, `siteUrl`, `babyRunFormUrl`, `dataYears` (the years that have a `tappe/<year>.json`, three at most) |
-| `tappe/<year>.json` | `{ year, gare[], trofeo }`. Each `gara`: `name`, `location`, `date` (text shown), `isoDate` (`YYYY-MM-DD`, used by the countdown), `logo`, `description`, `imgCopertina` (remote cover used by the tappe card), `programma`, `percorso` (`baby`, `nonCompetitiva`, `competitiva.m/f`; `km`, `dislivello`, `img`, `gpx`), `nonCompetitiva` / `competitiva` (`m`, `f`: direct ranking links, optional), `links` (`iscrizioni`, `classifiche`), `regolamento` (PDF path), `foto` (`description`, `copertina`, `category[] { name, link }`). `trofeo`: `individuale`, `squadre`, `links.classifiche` |
+| `tappe/<year>.json` | `{ year, gare[], trofeo }`. Each `gara`: `name`, `location`, `date` (text shown), `isoDate` (`YYYY-MM-DD`, used by the countdown), `logo`, `description`, `imgCopertina` (remote cover, used when `foto.copertina` is empty), `programma`, `percorso` (`baby`, `nonCompetitiva`, `competitiva.m/f`; `km`, `dislivello`, `img`, `gpx`), `nonCompetitiva` / `competitiva` (`m`, `f`: direct ranking links, optional), `links` (`iscrizioni`, `classifiche`), `regolamento` (PDF path), `foto` (`description`, `copertina`, `category[] { name, link }`). `trofeo`: `individuale`, `squadre`, `links.classifiche` |
 | `news.json` | Array, newest first: `title`, `image` (optional), `bodyFile` (Markdown file in `public/news/`) or `body`, `published` (only `true` is shown) |
 | `archive-years.json` | Years shown only in `archive.html` |
 | `hero.json` | Media of the homepage hero, read by `home/hero.js`. `video`: `null`, or `{ src, poster }` (a muted looping video replaces the slides). `slides[]`, in order: `src` (a `-1600.webp` copy), `alt` (Italian), `focal` (CSS `object-position`, also the origin of the zoom) |

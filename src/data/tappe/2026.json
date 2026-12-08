@@ -499,7 +499,7 @@
       },
       "percorso": {
         "baby": {
-          "km": "700",
+          "km": "700 mt",
           "dislivello": "50m",
           "img": "public/images/courses/ardesio_baby.webp",
           "gpx": ""

@@ -1,6 +1,6 @@
 /**
  * stats.js — the numbers of the stats band on the homepage: edition, number of borghi,
- * kilometres of competitive racing.
+ * kilometres of all the races (Baby Run, non competitiva, competitiva femminile and maschile).
  *
  * Used by: index.html.
  * Reads:   config.edition (a Roman numeral, src/data/config.json) and the races of the current
@@ -9,7 +9,7 @@
  *          motion layer (redesign Phase 3). A stat whose number cannot be computed is hidden.
  */
 
-import { parseKm } from "../core/race.js";
+import { sumDistancesKm } from "../core/race.js";
 
 /**
  * Converts a Roman numeral to a number: "XIX" → 19.
@@ -38,9 +38,17 @@ export function romanToNumber(roman) {
 export function renderStats(config, yearData, containerId) {
   const container = document.getElementById(containerId);
 
+  // Every race of every stage: Baby Run (all its categories), non competitiva,
+  // competitiva femminile and maschile
   const km = yearData.gare.reduce((sum, gara) => {
-    const competitiva = gara.percorso && gara.percorso.competitiva;
-    return sum + (parseKm(competitiva && competitiva.m && competitiva.m.km) || 0);
+    const percorso = gara.percorso || {};
+    const competitiva = percorso.competitiva || {};
+    return (
+      sum +
+      [percorso.baby, percorso.nonCompetitiva, competitiva.f, competitiva.m]
+        .map((race) => sumDistancesKm(race && race.km))
+        .reduce((a, b) => a + b, 0)
+    );
   }, 0);
 
   const stats = {

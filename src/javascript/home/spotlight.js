@@ -10,14 +10,7 @@
 
 import { getNextGara } from "../core/dates.js";
 import { createResponsiveImage } from "../core/images.js";
-import {
-  coverOf,
-  createPin,
-  formatNumber,
-  parseKm,
-  parseMeters,
-  tappaUrl,
-} from "../core/race.js";
+import { coverOf, createPin, formatCompetitiva, tappaUrl } from "../core/race.js";
 
 /** The cover is half the container on large windows, full width below. */
 const COVER_SIZES = "(min-width: 992px) 640px, 100vw";
@@ -93,11 +86,9 @@ function buildNextCard(gara) {
 
   // Badges: the template holds one per value; a value that cannot be read hides its badge
   const competitiva = (gara.percorso && gara.percorso.competitiva) || {};
-  const km = parseKm(competitiva.m && competitiva.m.km);
-  const dislivello = parseMeters(competitiva.m && competitiva.m.dislivello);
   const partenza = gara.programma && gara.programma.partenzaBaby;
-  fillBadge(root, "km", km === null ? "" : `${formatNumber(km)} km`);
-  fillBadge(root, "dislivello", dislivello === null ? "" : `${formatNumber(dislivello)} m`);
+  // Women's and men's race: "4,5 km F · 6 km M"
+  fillBadge(root, "km", formatCompetitiva(competitiva, "km"));
   fillBadge(root, "partenza", partenza || "");
 
   const iscrizioni = field(root, "iscrizioni");
