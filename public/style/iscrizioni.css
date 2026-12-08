@@ -1,0 +1,51 @@
+/*
+ * iscrizioni.css — rules of iscrizioni.html: the Baby Run pre-registration page (the news
+ * "preiscrizioni Baby Run" links to it). The races themselves are booked on Endu, from each tappa
+ * card: this page holds only the Baby Run form.
+ *
+ * Used by: iscrizioni.html, loaded after band.css (title band).
+ * Reads:   the variables of tokens.css. Markup: iscrizioni.html; the form is a Google Form in an
+ *          iframe whose address is set from config.babyRunFormUrl.
+ *
+ * Contents
+ *   1. Page   spacing
+ *   2. Form   the iframe in a white card, full width
+ */
+
+/* ---------- 1. Page ---------- */
+
+.cnb-signup-page {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- 2. Form ---------- */
+
+.cnb-signup-form {
+  padding: var(--space-4);
+  background-color: var(--cnb-white);
+  border: 1px solid var(--cnb-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  /* a link to #babyrun stops below the fixed navbar */
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+@media (min-width: 576px) {
+  .cnb-signup-form {
+    padding: var(--space-6);
+  }
+}
+
+.cnb-signup-form__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.cnb-signup-form__frame {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  border: 0;
+}

@@ -37,41 +37,40 @@
     <link rel="stylesheet" href="public/style/tokens.css" />
     <link rel="stylesheet" href="public/style/style.css?v=2" />
     <link rel="stylesheet" href="public/style/chrome.css" />
+    <link rel="stylesheet" href="public/style/band.css" />
+    <link rel="stylesheet" href="public/style/iscrizioni.css" />
   </head>
   <body>
-    <!------>
-
     <div id="navbar"></div>
 
-    <!------>
+    <main id="main">
+      <!-- Title band. "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
+      <header class="cnb-band">
+        <div class="container cnb-band__content">
+          <p class="cnb-band__kicker">XIX^ Edizione · una tappa tira l'altra…</p>
+          <h1 class="cnb-band__title">Baby Run 2026</h1>
+          <p class="cnb-band__text">
+            Preiscrizioni alla Baby Run, le corse per bambini e ragazzi delle tappe: compila il
+            modulo qui sotto.
+          </p>
+        </div>
+      </header>
 
-    <main role="main" class="container container-main mt-2">
-      <div class="container col-xxl-10 px-3">
-        <h1
-          class="display-5 fw-bold text-body-emphasis lh-1 mb-3"
-          style="color: var(--cnb-red) !important"
-        >
-          <b>Corri nei Borghi 2026</b>
-        </h1>
-        <h2
-          class="display-10 text-body-emphasis lh-3 mb-3"
-          style="color: var(--cnb-orange) !important"
-        >
-          XIX^ Edizione <i>- una tappa tira l'altra...</i>
-        </h2>
-        <div class="row flex-lg-column align-items-center g-5 py-3">
+      <div class="container cnb-signup-page">
+        <section class="cnb-signup-form" id="babyrun" aria-labelledby="form-title">
+          <h2 class="cnb-signup-form__title" id="form-title">Modulo di preiscrizione</h2>
+          <!-- Google Form; the address is config.babyRunFormUrl (set below) -->
           <iframe
             id="babyrun-form"
-            width="640"
+            class="cnb-signup-form__frame"
+            title="Modulo di preiscrizione Baby Run"
             height="1028"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
             >Caricamento…</iframe
           >
-        </div>
+        </section>
       </div>
     </main>
+
     <div id="sponsor"></div>
 
     <div id="footer"></div>
@@ -80,16 +79,18 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="src/javascript/utils.js"></script>
+    <script type="module">
+      import { initMotion } from "./src/javascript/motion.js";
+      initMotion();
+    </script>
     <script type="module">
       import constants from "./src/javascript/constants.js";
       import {
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
-      // Call the fetch navbar
+      // No nav link for this page
       fetchAndInsertNavbar("");
-      // Call other functions to insert components
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");
       // Baby Run form, kept in config.json so every page points to the same link
