@@ -3,7 +3,7 @@
  * the date pin.
  *
  * Used by: index.html (home/spotlight.js, home/stages.js, home/stats.js), tappe.html
- *          (tappe/cards.js).
+ *          (tappe/cards.js), every inner page (core/band.js).
  * Reads:   Gara objects of src/data/tappe/<year>.json (via constants.js).
  *
  * The data fields are prose written by hand ("6 km", "6,4 km", "6.4 km (4 giri percorso rosso)",

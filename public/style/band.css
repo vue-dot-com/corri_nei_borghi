@@ -1,9 +1,9 @@
 /*
  * band.css — the title band at the top of an inner page: kicker, title, text, optional photo.
  *
- * Used by: tappe.html (the other inner pages from redesign Phase 5), loaded after pages.css.
+ * Used by: every inner page, loaded before the page's own stylesheet.
  * Reads:   the variables of tokens.css. Markup: <header class="cnb-band"> in the page; the photo
- *          <img class="cnb-band__photo"> is added by JavaScript (tappe/cards.js, setBandImage).
+ *          <img class="cnb-band__photo"> is added by JavaScript (core/band.js, setBandImage).
  *
  * Its own file, not a section of pages.css: the photo is absolutely positioned by these rules, and a
  * browser still holding an older pages.css (cached up to 10 minutes) would show it full size.

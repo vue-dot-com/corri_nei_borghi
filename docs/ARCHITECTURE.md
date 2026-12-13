@@ -72,6 +72,7 @@ src/
   components/              HTML fragments (table below)
   data/                    JSON content (section "Data")
   javascript/constants.js  data loader
+  javascript/core/band.js         photo behind the title band of the inner pages
   javascript/core/components.js   navbar and component insertion
   javascript/core/dates.js        race dates, next race, date-pin parts
   javascript/core/images.js       names of the -480/-960/-1600 copies, srcset, <img> builder
@@ -102,18 +103,20 @@ docs/                      this documentation
 
 Every page loads Bootstrap, `tokens.css`, `style.css`, `chrome.css` and `core/components.js`, and
 inserts the navbar, `sponsor.html` and `footer.html`. All scripts are ES modules (no globals). Every inner
-page has the maroon title band (`band.css`, `<header class="cnb-band">`) and imports `motion.js`.
+page has the maroon title band (`band.css`, `<header class="cnb-band" id="<page>-band">`) with the
+cover of the current year's next race behind it (`core/band.js`, `setBandImage`; the same photo on every
+inner page), and imports `motion.js`.
 
 | Page | Also loads | What its script does |
 |---|---|---|
 | `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) and the motion layer (`initMotion`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
-| `tappe.html` | `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` | `setBandImage` (cover of the next race behind the title band), `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
-| `classifiche.html` | `band.css`, `years.css`, `classifiche.css`, `constants.js`, `core/dates.js`, `core/years.js`, `classifiche.js`, `motion.js` | `renderYearPicker` (one button per loaded year) and `renderClassifiche` for the chosen year: two trophy cards (`trofeo.individuale`, `trofeo.squadre`), or one combined card when both point to the same page, and one result card per race from `<template id="result-row">` |
-| `media.html` | `band.css`, `years.css`, `media.css`, `constants.js`, `core/*.js`, `media.js`, `motion.js` | `renderYearPicker` and `renderMedia`: one photo tile per race with an album (`<template id="media-tile">`), else the `#media-empty` message |
-| `archive.html` | `band.css`, `archive.css`, `constants.js` | nothing else: the rankings of the old editions are static HTML, restyled by `archive.css` only (not restructured) |
-| `regolamenti.html` | `band.css`, `regolamenti.css`, `constants.js`, `core/dates.js`, `regolamenti.js`, `motion.js` | The circuit regulation card (`public/files/regulations/<year>_circuito.pdf`) and the regulation text are static HTML; `renderRegolamenti` adds one PDF card per race from `<template id="regolamento-card">` ("In arrivo" when `regolamento` is empty) |
-| `contatti.html` | `band.css`, `contatti.css`, `contatti.js`, `motion.js` | `wireContactForm` (Bootstrap validation, then opens the visitor's mail program; nothing is sent by the site) |
-| `iscrizioni.html` | `band.css`, `iscrizioni.css`, `constants.js`, `motion.js` | Baby Run pre-registration page (not in the menu; the Baby Run news links to it): sets the Google Form as `src` of the `iframe`. Races are booked on Endu from the tappe cards |
+| `tappe.html` | `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` | `setBandImage`, `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
+| `classifiche.html` | `band.css`, `years.css`, `classifiche.css`, `constants.js`, `core/band.js`, `core/dates.js`, `core/years.js`, `classifiche.js`, `motion.js` | `setBandImage` (current year, whatever year is picked), `renderYearPicker` (one button per loaded year) and `renderClassifiche` for the chosen year: two trophy cards (`trofeo.individuale`, `trofeo.squadre`), or one combined card when both point to the same page, and one result card per race from `<template id="result-row">` |
+| `media.html` | `band.css`, `years.css`, `media.css`, `constants.js`, `core/*.js`, `media.js`, `motion.js` | `setBandImage` (current year), `renderYearPicker` and `renderMedia`: one photo tile per race with an album (`<template id="media-tile">`), else the `#media-empty` message |
+| `archive.html` | `band.css`, `archive.css`, `constants.js`, `core/band.js`, `core/dates.js` | `setBandImage`, nothing else: the rankings of the old editions are static HTML, restyled by `archive.css` only (not restructured) |
+| `regolamenti.html` | `band.css`, `regolamenti.css`, `constants.js`, `core/band.js`, `core/dates.js`, `regolamenti.js`, `motion.js` | `setBandImage`; the circuit regulation card (`public/files/regulations/<year>_circuito.pdf`) and the regulation text are static HTML; `renderRegolamenti` adds one PDF card per race from `<template id="regolamento-card">` ("In arrivo" when `regolamento` is empty) |
+| `contatti.html` | `band.css`, `contatti.css`, `constants.js`, `core/band.js`, `core/dates.js`, `contatti.js`, `motion.js` | `setBandImage`, `wireContactForm` (Bootstrap validation, then opens the visitor's mail program; nothing is sent by the site) |
+| `iscrizioni.html` | `band.css`, `iscrizioni.css`, `constants.js`, `core/band.js`, `core/dates.js`, `motion.js` | `setBandImage`; Baby Run pre-registration page (not in the menu; the Baby Run news links to it): sets the Google Form as `src` of the `iframe`. Races are booked on Endu from the tappe cards |
 | `styleguide.html` | `styleguide.js`, `motion.js` | `fillSwatches`, `fillContrastTable`, `initMotion`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
 
 ## Components (`src/components/`)
@@ -152,6 +155,11 @@ without IntersectionObserver it does nothing and every element stays visible. CS
 `isToday`; `null` in the off-season), `pinParts(iso)` (Italian weekday / day / month). Countdown,
 spotlight and stage strip all use `getNextGara`, so they always agree.
 
+`src/javascript/core/band.js` — `setBandImage(yearData, bandId)`, imported by every inner page with the
+current year's data: puts a decorative `<img class="cnb-band__photo">` (srcset) of the next race's cover
+(`coverOf`; the last race in the off-season) at the start of the title band. No cover, no year data or no
+band: nothing changes, the band stays maroon.
+
 `src/javascript/core/images.js` — `hasVariants(path)` (true for the folders handled by
 `optimize-images.py`, false for remote URLs), `originalPath`, `variantPath(path, width)`, `srcsetFor(path)`,
 `createResponsiveImage(path, alt, sizes, { lazy, className })`.
@@ -178,7 +186,6 @@ Modules of `tappe.html` (`src/javascript/tappe/`):
 | Module | Export | What it does |
 |---|---|---|
 | `cards.js` | `renderTappe(yearData, babyRunFormUrl, listId)` | One card per race from `<template id="tappa-card">`: cover (`coverOf`, srcset), date pin, status done / next / upcoming, logo, badges (non-competitive km, competitive km for women and men, first start; a badge whose value cannot be read is removed), four info buttons (`data-dialog`, `data-gara` = position of the race), Iscrizione / Baby Run links (disabled when empty). Then scrolls to `#tappa-<borgo>` |
-| `cards.js` | `setBandImage(yearData, bandId)` | Puts a decorative `<img class="cnb-band__photo">` (srcset) of the next race's cover (last race off-season) at the start of the title band |
 | `dialog.js` | `wireTappaDialog(yearData, dialogId)` | On `show.bs.modal` reads the button that opened the dialog and fills title and body from `<template id="dialog-programma">` / `-percorso` / `-regolamento` / `-classifica`; rows without a value are removed; values are written as text. Percorso is a Bootstrap accordion, one item per race (Baby Run, non competitiva, competitiva femminile, competitiva maschile; length in the header when the field starts with it; first item open); course maps (`createResponsiveImage`) sit in a fixed 4:3 frame that links to the full-size file. Map and GPX of the competitive race come from `competitiva.f` / `.m` when set there, else from `competitiva` |
 
 `src/javascript/styleguide.js` — ES module, `styleguide.html` only: `fillSwatches()` and

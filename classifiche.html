@@ -46,7 +46,7 @@
 
     <main id="main">
       <!-- Title band. No year here: the year shown is the one picked below (classifiche.js). -->
-      <header class="cnb-band">
+      <header class="cnb-band" id="classifiche-band">
         <div class="container cnb-band__content">
           <p class="cnb-band__kicker">Risultati · una tappa tira l'altra…</p>
           <h1 class="cnb-band__title">Classifiche</h1>
@@ -160,6 +160,7 @@
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
+      import { setBandImage } from "./src/javascript/core/band.js";
       import { getYearData } from "./src/javascript/core/dates.js";
       import { renderYearPicker } from "./src/javascript/core/years.js";
       import { renderClassifiche } from "./src/javascript/classifiche.js";
@@ -178,6 +179,8 @@
         }
       };
 
+      // Band photo: always the current year, whatever year is picked below
+      setBandImage(getYearData(constants.tappe, constants.config.currentYear), "classifiche-band");
       fetchAndInsertNavbar("classifiche");
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");
       fetchAndInsertComponent("src/components/footer.html", "footer");

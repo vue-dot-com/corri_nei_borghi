@@ -1,7 +1,8 @@
 /**
  * images.js — the resized copies of an image (-480, -960, -1600) for srcset.
  *
- * Used by: index.html (home/hero.js, home/spotlight.js, home/stages.js, home/news.js).
+ * Used by: index.html (home/hero.js, home/spotlight.js, home/stages.js, home/news.js), every inner
+ *          page (core/band.js).
  * Reads:   nothing; it builds file names. The copies are written by tools/optimize-images.py
  *          for public/media/**, public/images/courses/* and public/images/*_tappe_tile.webp,
  *          and always exist there (see docs/ARCHITECTURE.md, "Images").

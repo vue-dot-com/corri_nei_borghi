@@ -195,8 +195,10 @@ scritte a mano da aggiornare a ogni stagione.
 
 Anche la pagina Tappe si costruisce dai dati della stagione, una scheda per gara:
 
-- **foto**: `foto.copertina`, altrimenti `imgCopertina`. Dietro al titolo della pagina c'è la foto
-  della prossima gara (dell'ultima, finita la stagione);
+- **foto**: `foto.copertina`, altrimenti `imgCopertina`. Dietro al titolo di ogni pagina interna
+  (Tappe, Classifiche, Media, Regolamenti, Contatti, Iscrizioni, Archivio) c'è la stessa foto: quella
+  della prossima gara dell'anno in corso (dell'ultima, finita la stagione). Senza foto il titolo resta
+  su fondo bordeaux;
 - **etichette**: km della non competitiva, km della competitiva femminile e maschile (es.
   "4,5 km F · 6 km M"; un solo valore se sono uguali), orario della Baby Run come "Prima partenza".
   Un'etichetta senza un numero leggibile non compare;

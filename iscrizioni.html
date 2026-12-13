@@ -45,7 +45,7 @@
 
     <main id="main">
       <!-- Title band. "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
-      <header class="cnb-band">
+      <header class="cnb-band" id="iscrizioni-band">
         <div class="container cnb-band__content">
           <p class="cnb-band__kicker">XIX^ Edizione · una tappa tira l'altra…</p>
           <h1 class="cnb-band__title">Baby Run 2026</h1>
@@ -89,6 +89,10 @@
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { setBandImage } from "./src/javascript/core/band.js";
+
+      setBandImage(getYearData(constants.tappe, constants.config.currentYear), "iscrizioni-band");
       // No nav link for this page
       fetchAndInsertNavbar("");
       fetchAndInsertComponent("src/components/sponsor.html", "sponsor");

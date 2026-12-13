@@ -58,8 +58,9 @@ corri_nei_borghi/
 │   ├── components/          pezzi di pagina riutilizzati (menu, footer, schede…)
 │   ├── data/                contenuti: config.json, tappe/<anno>.json, news.json…
 │   └── javascript/          constants.js (carica i dati), core/ (menu, componenti, date,
-│                            immagini, anni, popover), home/ e tappe/ (le parti della home e
-│                            della pagina Tappe), un file per ciascuna delle altre pagine
+│                            immagini, anni, popover, foto della testata), home/ e tappe/
+│                            (le parti della home e della pagina Tappe), un file per
+│                            ciascuna delle altre pagine
 │                            (classifiche.js, media.js, regolamenti.js, contatti.js)
 ├── tools/                   script da eseguire a mano
 ├── docs/                    documentazione

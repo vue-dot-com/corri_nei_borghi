@@ -1,7 +1,8 @@
 /**
  * dates.js — race dates: the races of a year, the next race, the parts of a date pin.
  *
- * Used by: index.html (home/countdown.js, home/spotlight.js, home/stages.js).
+ * Used by: index.html (home/countdown.js, home/spotlight.js, home/stages.js), every inner page
+ *          (core/band.js) and the pages that pick a year (getYearData).
  * Reads:   the Tappa objects of constants.js (src/data/tappe/<year>.json); each race has
  *          an "isoDate" (YYYY-MM-DD).
  *

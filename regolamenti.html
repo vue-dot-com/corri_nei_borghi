@@ -48,7 +48,7 @@
 
     <main id="main">
       <!-- Title band. "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
-      <header class="cnb-band">
+      <header class="cnb-band" id="regolamenti-band">
         <div class="container cnb-band__content">
           <p class="cnb-band__kicker">XIX^ Edizione · una tappa tira l'altra…</p>
           <h1 class="cnb-band__title">Regolamenti</h1>
@@ -239,6 +239,7 @@
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
+      import { setBandImage } from "./src/javascript/core/band.js";
       import { getYearData } from "./src/javascript/core/dates.js";
       import { renderRegolamenti } from "./src/javascript/regolamenti.js";
 
@@ -247,6 +248,7 @@
       fetchAndInsertComponent("src/components/footer.html", "footer");
 
       const yearData = getYearData(constants.tappe, constants.config.currentYear);
+      setBandImage(yearData, "regolamenti-band");
       if (yearData) {
         renderRegolamenti(yearData, "regolamenti-list");
       }

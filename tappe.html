@@ -41,7 +41,7 @@
     <div id="navbar"></div>
 
     <main id="main">
-      <!-- Title band: cover of the next race behind, under a maroon veil (tappe/cards.js, setBandImage).
+      <!-- Title band: cover of the next race behind, under a maroon veil (core/band.js, setBandImage).
            "XIX^" and "2026" are literal text: tools/new-year.py rewrites them. -->
       <header class="cnb-band" id="tappe-band">
         <div class="container cnb-band__content">
@@ -263,7 +263,8 @@
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
       import { getYearData } from "./src/javascript/core/dates.js";
-      import { renderTappe, setBandImage } from "./src/javascript/tappe/cards.js";
+      import { setBandImage } from "./src/javascript/core/band.js";
+      import { renderTappe } from "./src/javascript/tappe/cards.js";
       import { wireTappaDialog } from "./src/javascript/tappe/dialog.js";
 
       const yearData = getYearData(constants.tappe, constants.config.currentYear);

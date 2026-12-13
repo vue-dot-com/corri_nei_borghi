@@ -150,23 +150,3 @@ function scrollToAddress() {
     document.fonts.ready.then(() => target.scrollIntoView());
   }
 }
-
-/**
- * Puts the photo behind the title band: the cover of the next race, or of the last one in the
- * off-season. A decorative <img> with srcset (the band is full width), first child of the band;
- * without a cover the band stays maroon.
- * @param {import("../constants.js").Tappa} yearData
- * @param {string} bandId - Id of the band element.
- */
-export function setBandImage(yearData, bandId) {
-  const next = getNextGara(yearData.gare);
-  const gara = next ? next.gara : yearData.gare[yearData.gare.length - 1];
-  const cover = gara ? coverOf(gara) : "";
-  if (cover) {
-    const photo = createResponsiveImage(cover, "", "100vw", {
-      lazy: false,
-      className: "cnb-band__photo",
-    });
-    document.getElementById(bandId).prepend(photo);
-  }
-}

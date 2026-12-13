@@ -45,7 +45,7 @@
 
     <main id="main">
       <!-- Title band. The list below is the pre-redesign markup, restyled by archive.css only. -->
-      <header class="cnb-band">
+      <header class="cnb-band" id="archive-band">
         <div class="container cnb-band__content">
           <p class="cnb-band__kicker">Archivio · una tappa tira l'altra…</p>
           <h1 class="cnb-band__title">Edizioni dal 2011 al 2023</h1>
@@ -2109,6 +2109,10 @@
         fetchAndInsertComponent,
         fetchAndInsertNavbar,
       } from "./src/javascript/core/components.js";
+      import { getYearData } from "./src/javascript/core/dates.js";
+      import { setBandImage } from "./src/javascript/core/band.js";
+
+      setBandImage(getYearData(constants.tappe, constants.config.currentYear), "archive-band");
       // Call the fetch navbar
       fetchAndInsertNavbar("classifiche");
       // Call other functions to insert components
