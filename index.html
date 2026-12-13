@@ -284,7 +284,6 @@
       crossorigin="anonymous"
     ></script>
 
-    <script src="src/javascript/utils.js"></script>
     <!-- The hero and the motion layer do not wait for the race data: they start at once -->
     <script type="module">
       import { initHero } from "./src/javascript/home/hero.js";
@@ -304,6 +303,7 @@
       import { renderStages } from "./src/javascript/home/stages.js";
       import { renderStats } from "./src/javascript/home/stats.js";
       import { renderNews } from "./src/javascript/home/news.js";
+      import { enablePopovers } from "./src/javascript/core/popovers.js";
 
       const currentYear = constants.config.currentYear;
       const yearData = getYearData(constants.tappe, currentYear);

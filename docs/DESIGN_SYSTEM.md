@@ -17,7 +17,6 @@ To see everything described here, open `styleguide.html` in the local preview
 | `public/style/home.css` | Homepage, part 1: sections, hero, countdown, stats band | `index.html` |
 | `public/style/home-stages.css` | Homepage, part 2: "Prossima tappa" card, stage strip | `index.html` |
 | `public/style/home-news.css` | Homepage, part 3: news cards, article dialog, letter of the board | `index.html` |
-| `public/style/pages.css` | Pre-redesign leftovers (unused carousel); goes in Phase 6 | `tappe.html` |
 | `public/style/band.css` | Title band of the inner pages (`.cnb-band`) | every inner page |
 | `public/style/years.css` | Year picker (`.cnb-years`) | `classifiche.html`, `media.html` |
 | `public/style/tappe.css` | Stage cards, shared info dialog | `tappe.html` |
@@ -31,14 +30,15 @@ To see everything described here, open `styleguide.html` in the local preview
 | `styleguide.html`, `src/javascript/styleguide.js` | The living reference | — |
 
 **Load order in every page:** Bootstrap CSS (CDN) → `tokens.css` → `style.css?v=2` → `chrome.css` → page file(s)
-(`index.html`: `home.css` → `home-stages.css` → `home-news.css`; `tappe.html`: `pages.css` → `band.css` → `tappe.css`;
+(`index.html`: `home.css` → `home-stages.css` → `home-news.css`; `tappe.html`: `band.css` → `tappe.css`;
 the other inner pages: `band.css` → [`years.css` →] their own file).
 Our files come after Bootstrap, so a rule with the same selector as Bootstrap's wins without `!important`
 and without an id in front. Keep this order in a new page.
 
 The homepage files are new (Phase 2), `band.css` and `tappe.css` too (Phase 4), the other page files and
-`years.css` in Phase 5. Every page now has its own file; `pages.css` keeps only unused pre-redesign rules
-and is removed in Phase 6.
+`years.css` in Phase 5. Every page has its own file; the pre-redesign `pages.css` and the "older rules"
+section of `style.css` were removed in Phase 6. No stylesheet outside `tokens.css` holds a literal colour
+(translucent white is `color-mix(in srgb, var(--cnb-white) N%, transparent)`).
 
 ## Colours
 
@@ -225,6 +225,5 @@ they are always in colour.
 1. A new colour, size or shadow is a token in `tokens.css` first; then use the variable.
 2. A component used by more than one page goes in `style.css` and gets a sample in `styleguide.html`.
    A rule for one page goes in that page's file (`home*.css`, `tappe.css`, `classifiche.css`, …).
-   Never in `pages.css`.
 3. Check the text pair in the contrast table before combining two colours.
 4. Keep each CSS file's table of contents (the comment at the top) true.

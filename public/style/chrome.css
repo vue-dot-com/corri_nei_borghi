@@ -207,14 +207,14 @@
 
 .cnb-offcanvas__links .nav-link {
   padding: var(--space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid color-mix(in srgb, var(--cnb-white) 14%, transparent);
   border-left: 4px solid transparent;
   font-size: var(--text-lg);
 }
 
 .cnb-offcanvas__links .nav-link.active {
   color: var(--cnb-white);
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, var(--cnb-white) 10%, transparent);
   border-left-color: var(--cnb-orange);
 }
 
@@ -244,7 +244,7 @@
 .cnb-social a:hover,
 .cnb-social a:focus-visible {
   color: var(--cnb-gold);
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: color-mix(in srgb, var(--cnb-white) 12%, transparent);
 }
 
 /* ---------- 2. Footer ----------
@@ -337,7 +337,7 @@
 
 .cnb-footer a {
   color: var(--cnb-white);
-  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-decoration-color: color-mix(in srgb, var(--cnb-white) 45%, transparent);
   text-underline-offset: 0.2em;
 }
 

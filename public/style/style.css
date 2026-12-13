@@ -14,7 +14,6 @@
  *   3. Components    kicker, display title, card, date pin, badge, dialog header
  *   4. Motion        reveals (src/javascript/motion.js), hover and focus feedback, link
  *                    underline, pulse of the ISCRIVITI buttons
- *   5. Older rules   shared by more than one page, kept until those pages are restyled
  */
 
 /* ---------- 1. Base ---------- */
@@ -42,10 +41,6 @@ h1 {
 
 .text-cnb-red {
   color: var(--cnb-red) !important;
-}
-
-.text-cnb-orange {
-  color: var(--cnb-orange) !important;
 }
 
 .container-main {
@@ -175,10 +170,6 @@ h1 {
   filter: var(--bs-btn-close-white-filter);
 }
 
-.modal-titles {
-  color: var(--cnb-red);
-}
-
 /* ---------- 4. Motion ----------
    Everything here is stopped by the reduced-motion switch at the end of tokens.css.
    Reveals use the "translate" property, not "transform", so they never fight a hover
@@ -253,7 +244,7 @@ a:focus-visible {
   background-size: 100% 2px;
 }
 
-/* The ISCRIVITI buttons (index.html, src/components/card.html): an orange ring that grows and
+/* The ISCRIVITI buttons (index.html, tappe.html cards): an orange ring that grows and
    fades, three times, two seconds after the page opens. The class name is older than the
    effect: it stays, because cached pages still use it. */
 @keyframes cnb-pulse {
@@ -267,30 +258,4 @@ a:focus-visible {
 
 .bouncing-text {
   animation: cnb-pulse 1.4s var(--ease) 2s 3;
-}
-
-/* ---------- 5. Older rules ----------
-   Written before the redesign and used by more than one page. Do not add new rules here. */
-
-/* A wide table scrolls inside an accordion. Written for the old news accordion and the old rankings
-   table, both gone (redesign Phases 2 and 5): delete in Phase 6 once no accordion holds a table. */
-.accordion-body {
-  overflow: auto;
-}
-
-.accordion-body table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-bottom: 30px;
-}
-
-.accordion-body table th,
-.accordion-body table td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: left;
-}
-
-.accordion-body table th {
-  background-color: #e0ffe0;
 }

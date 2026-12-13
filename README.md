@@ -48,7 +48,7 @@ corri_nei_borghi/
 ├── public/
 │   ├── style/               fogli di stile: tokens.css, style.css, chrome.css, home*.css, band.css,
 │   │                        years.css e uno per pagina (tappe.css, classifiche.css, media.css,
-│   │                        regolamenti.css, contatti.css, iscrizioni.css, archive.css), pages.css
+│   │                        regolamenti.css, contatti.css, iscrizioni.css, archive.css)
 │   ├── fonts/               caratteri Bitter e Rubik, con le licenze
 │   ├── images/              loghi, sponsor, mappe dei percorsi, volantini
 │   ├── media/               foto di copertina, per anno e borgo
@@ -58,9 +58,9 @@ corri_nei_borghi/
 │   ├── components/          pezzi di pagina riutilizzati (menu, footer, schede…)
 │   ├── data/                contenuti: config.json, tappe/<anno>.json, news.json…
 │   └── javascript/          constants.js (carica i dati), core/ (menu, componenti, date,
-│                            immagini, anni), home/ e tappe/ (le parti della home e della pagina
-│                            Tappe), un file per ciascuna delle altre pagine (classifiche.js,
-│                            media.js, regolamenti.js, contatti.js), utils.js (popover della home)
+│                            immagini, anni, popover), home/ e tappe/ (le parti della home e
+│                            della pagina Tappe), un file per ciascuna delle altre pagine
+│                            (classifiche.js, media.js, regolamenti.js, contatti.js)
 ├── tools/                   script da eseguire a mano
 ├── docs/                    documentazione
 └── .claude/agents/          agenti di Claude Code
@@ -71,7 +71,7 @@ corri_nei_borghi/
 | Comando | Quando |
 |---|---|
 | `python tools/new-year.py <anno>` | Una volta l'anno, per aprire la nuova stagione |
-| `python tools/optimize-images.py` | Dopo aver aggiunto copertine, mappe di percorso o l'immagine delle tappe |
+| `python tools/optimize-images.py` | Dopo aver aggiunto copertine, mappe di percorso, l'immagine delle tappe, loghi, sponsor o il banner dei comuni |
 
 `optimize-images.py` richiede la libreria Pillow, da installare una volta sola:
 

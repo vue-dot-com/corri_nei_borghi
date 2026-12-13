@@ -89,8 +89,8 @@ sempre prima di metterlo a `true`.
 
 ## Ottimizzare le immagini
 
-Da eseguire ogni volta che aggiungi una copertina, un'immagine `…_tappe_tile.webp` o una mappa di
-percorso. La prima volta installa la libreria necessaria:
+Da eseguire ogni volta che aggiungi una copertina, un'immagine `…_tappe_tile.webp`, una mappa di
+percorso, il logo di una tappa, un'immagine degli sponsor o il banner dei comuni. La prima volta installa la libreria necessaria:
 
 ```bash
 pip install -r tools/requirements.txt
@@ -104,8 +104,10 @@ python tools/optimize-images.py
 
 Lo strumento:
 
-- crea accanto a ogni immagine tre copie più leggere (`-480`, `-960`, `-1600`);
-- comprime gli originali troppo grandi (più larghi di 1920 px o più pesanti di 500 KB), una volta sola;
+- crea accanto a copertine, `…_tappe_tile` e mappe tre copie più leggere (`-480`, `-960`, `-1600`);
+- converte davvero in WebP le immagini che sono JPEG o PNG con il nome cambiato in `.webp` (rinominare
+  un file non lo alleggerisce) e comprime gli originali troppo grandi, una volta sola. Loghi delle tappe,
+  sponsor, banner e foto della pagina Contatti vengono anche rimpiccioliti alla misura che serve;
 - elimina dalle foto i dati nascosti (fotocamera, posizione GPS);
 - alla fine stampa quanto spazio ha risparmiato.
 
@@ -219,7 +221,8 @@ Lo script aggiorna anno ed edizione in `config.json` e nelle pagine, sposta l'an
 nell'archivio, crea `src/data/tappe/2027.json` partendo dalle gare dell'anno prima (con date e link
 svuotati) e alla fine **stampa l'elenco delle cose da fare a mano**: date delle gare, testi con le date
 in `index.html` e `regolamenti.html`, nuove immagini (`2027_tappe_tile.webp`,
-`2027_banner_comuni.webp`), regolamento del circuito, ottimizzazione delle immagini, foto della home.
+`2027_banner_comuni.webp`: se ha misure diverse, aggiorna `width` e `height` in
+`src/components/sponsor.html`), regolamento del circuito, ottimizzazione delle immagini, foto della home.
 
 Controlla tutto con `git diff` prima di pubblicare.
 

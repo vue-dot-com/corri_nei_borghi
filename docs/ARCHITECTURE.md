@@ -12,14 +12,13 @@ index.html (or any other root page)
  │
  ├─ <head>   Bootstrap 5.3.3 CSS (CDN)  →  public/style/tokens.css  →  style.css?v=2  →  chrome.css
  │           →  home.css + home-stages.css + home-news.css (index.html)
- │           or band.css + the page's own file: tappe.css (+ pages.css), classifiche.css and
+ │           or band.css + the page's own file: tappe.css, classifiche.css and
  │           media.css (+ years.css), regolamenti.css, contatti.css, iscrizioni.css, archive.css
  │           tokens.css loads the fonts from public/fonts/
  │
  └─ end of <body>
      1. Bootstrap JS bundle (CDN)
-     2. src/javascript/utils.js          classic script, index.html only: its function is a global
-     3. inline <script type="module">
+     2. inline <script type="module">
           import constants from "./src/javascript/constants.js"
             └─ fetches src/data/config.json, archive-years.json, news.json and one
                src/data/tappe/<year>.json for each year in config.dataYears
@@ -28,7 +27,7 @@ index.html (or any other root page)
           fetchAndInsertNavbar(page)     → src/components/header.html (wider than 1200 px)
                                            or offcanvas_header.html (otherwise)
           fetchAndInsertComponent(...)   → sponsor.html, footer.html, page components
-          generate…(constants.tappe, …)  → builds cards / tables / dialogs from the data
+          render…(yearData, …)           → builds cards / dialogs from the data (page modules)
 ```
 
 - The stylesheets come after Bootstrap, in this order, so that our rules win by position. What each one
@@ -54,7 +53,6 @@ public/
   style/home.css           rules of index.html: sections, hero, countdown, stats
   style/home-stages.css    rules of index.html: "Prossima tappa" card, stage strip
   style/home-news.css      rules of index.html: news cards, article dialog, letter
-  style/pages.css          leftover pre-redesign rules (unused carousel), loaded by tappe.html; goes in Phase 6
   style/band.css           title band of the inner pages (.cnb-band)
   style/years.css          year picker of classifiche.html and media.html (.cnb-years)
   style/tappe.css          rules of tappe.html: stage cards, info dialog
@@ -79,6 +77,7 @@ src/
   javascript/core/images.js       names of the -480/-960/-1600 copies, srcset, <img> builder
   javascript/core/race.js         numbers out of prose fields, cover of a race, date pin
   javascript/core/years.js        year picker of the inner pages
+  javascript/core/popovers.js     Bootstrap popovers (index.html)
   javascript/home/*.js            the parts of index.html (table below)
   javascript/motion.js            reveals on scroll, count-up numbers
   javascript/tappe/*.js           the parts of tappe.html (cards.js, dialog.js)
@@ -87,7 +86,6 @@ src/
   javascript/regolamenti.js       regulation cards of regolamenti.html
   javascript/contatti.js          contact form of contatti.html
   javascript/styleguide.js        live parts of styleguide.html
-  javascript/utils.js      enablePopovers, the last global function (index.html)
 tools/
   new-year.py              season rollover
   optimize-images.py       image copies and compression
@@ -103,20 +101,20 @@ docs/                      this documentation
 ## Pages
 
 Every page loads Bootstrap, `tokens.css`, `style.css`, `chrome.css` and `core/components.js`, and
-inserts the navbar, `sponsor.html` and `footer.html`. Only `index.html` still loads `utils.js`. Every inner
+inserts the navbar, `sponsor.html` and `footer.html`. All scripts are ES modules (no globals). Every inner
 page has the maroon title band (`band.css`, `<header class="cnb-band">`) and imports `motion.js`.
 
 | Page | Also loads | What its script does |
 |---|---|---|
 | `index.html` | `home.css`, `home-stages.css`, `home-news.css`, `constants.js`, `core/dates.js`, `home/*.js`, `marked` (CDN), `countdown.html`, `news.html`, `src/data/hero.json` | A first inline module starts the hero (`initHero`) and the motion layer (`initMotion`) without waiting for the data; the second one calls `startCountdown`, `renderSpotlight`, `renderStages`, `renderStats`, `renderNews`, `enablePopovers`. `#button-color` is a link to `tappe.html`. The photo of each stage in the strip and the "Dettagli" links open `tappe.html#tappa-<borgo>`. The words of the spotlight and of one stage are `<template>`s in the page |
-| `tappe.html` | `pages.css`, `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` (no `utils.js` function) | `setBandImage` (cover of the next race behind the title band), `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
+| `tappe.html` | `band.css`, `tappe.css`, `constants.js`, `core/*.js`, `tappe/*.js`, `motion.js` | `setBandImage` (cover of the next race behind the title band), `renderTappe` (one card per race), `wireTappaDialog` (one shared dialog `#tappa-dialog`), `initMotion`. Each card is `<li id="tappa-<borgo>">`; when the address ends with `#tappa-<borgo>` the page scrolls there once the cards exist. The words of the card and of the four dialog bodies are `<template>`s in the page |
 | `classifiche.html` | `band.css`, `years.css`, `classifiche.css`, `constants.js`, `core/dates.js`, `core/years.js`, `classifiche.js`, `motion.js` | `renderYearPicker` (one button per loaded year) and `renderClassifiche` for the chosen year: two trophy cards (`trofeo.individuale`, `trofeo.squadre`), or one combined card when both point to the same page, and one result card per race from `<template id="result-row">` |
 | `media.html` | `band.css`, `years.css`, `media.css`, `constants.js`, `core/*.js`, `media.js`, `motion.js` | `renderYearPicker` and `renderMedia`: one photo tile per race with an album (`<template id="media-tile">`), else the `#media-empty` message |
 | `archive.html` | `band.css`, `archive.css`, `constants.js` | nothing else: the rankings of the old editions are static HTML, restyled by `archive.css` only (not restructured) |
 | `regolamenti.html` | `band.css`, `regolamenti.css`, `constants.js`, `core/dates.js`, `regolamenti.js`, `motion.js` | The circuit regulation card (`public/files/regulations/<year>_circuito.pdf`) and the regulation text are static HTML; `renderRegolamenti` adds one PDF card per race from `<template id="regolamento-card">` ("In arrivo" when `regolamento` is empty) |
 | `contatti.html` | `band.css`, `contatti.css`, `contatti.js`, `motion.js` | `wireContactForm` (Bootstrap validation, then opens the visitor's mail program; nothing is sent by the site) |
 | `iscrizioni.html` | `band.css`, `iscrizioni.css`, `constants.js`, `motion.js` | Baby Run pre-registration page (not in the menu; the Baby Run news links to it): sets the Google Form as `src` of the `iframe`. Races are booked on Endu from the tappe cards |
-| `styleguide.html` | `styleguide.js`, `motion.js` (no `utils.js`) | `fillSwatches`, `fillContrastTable`, `initMotion`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
+| `styleguide.html` | `styleguide.js`, `motion.js` | `fillSwatches`, `fillContrastTable`, `initMotion`. Reference of the design system for the developer: `noindex`, not in `sitemap.xml`, not in the menu |
 
 ## Components (`src/components/`)
 
@@ -127,7 +125,6 @@ page has the maroon title band (`band.css`, `<header class="cnb-band">`) and imp
 | `footer.html`, `sponsor.html` | all pages | `sponsor.html` contains the year (`<year>_banner_comuni.webp`), rewritten by `new-year.py` |
 | `countdown.html` | `index.html` | four tiles (`[data-unit]`) and a message; the race-day and off-season sentences are its `data-message-*` attributes. Filled by `home/countdown.js` |
 | `news.html` | `index.html` | news grid, `<template id="news-card">`, shared dialog `#news-modal`. Filled by `home/news.js` |
-| `carousel.html` | nothing | unused |
 
 ## JavaScript
 
@@ -197,11 +194,9 @@ Modules of the other inner pages:
 | `regolamenti.js` | `renderRegolamenti(yearData, listId)` | One PDF card per race (`regolamento`); without a PDF the card stays, marked "In arrivo", not a link |
 | `contatti.js` | `wireContactForm(formSelector)` | On submit: no page reload; invalid → Bootstrap messages; valid → `mailto:` link (address stored base64-encoded) with name, email and message in the body |
 
-`src/javascript/utils.js` — classic script, `index.html` only. What is left of the pre-redesign file:
-
-| Function | What it does |
-|---|---|
-| `enablePopovers()` | Activates Bootstrap popovers |
+`src/javascript/core/popovers.js` — `enablePopovers()`, imported by `index.html`: creates a Bootstrap
+popover for every `[data-bs-toggle="popover"]` (the "Iscrizioni chiuse" wrapper of the ISCRIVITI button,
+commented out in the page while registrations are open).
 
 The race is identified by `gara.location.toLowerCase()` in element ids (`tappa-<borgo>`) and by its
 position in `gare[]` inside a page (`data-gara`).
@@ -230,10 +225,15 @@ Empty strings mean "not available yet": the code disables the button or falls ba
 - The three copies **always exist** (an image is never enlarged: a 900 px original gives 900 px copies),
   so code can build the names without checking.
 - Data files keep pointing to the original name. `core/images.js` builds the copy names
-  (`srcsetFor`, `createResponsiveImage`); today the homepage uses them (hero, spotlight, stage strip,
-  news). Other pages follow in the next phases.
-- Originals wider than 1920 px or heavier than 500 KB are compressed in place, once (the tool signs the
-  files it writes and never compresses a signed original again).
+  (`srcsetFor`, `createResponsiveImage`); every image built from data uses them.
+- Originals that are not a real WebP (a JPEG or PNG renamed `.webp`), wider than 1920 px or heavier
+  than 500 KB are re-encoded in place as WebP, once (the tool signs the files it writes and never
+  re-encodes a signed original again). Same picture, so the same name is safe in the 1-year cache.
+  A camera MPO file (JPEG with a preview picture) is processed, not mistaken for an animation.
+- `REENCODE_ONLY` images get no copies, only that in-place WebP re-encoding, scaled down to a maximum
+  width: stage logos `public/images/logos/*` (400 px), `public/images/sponsor/*` (1600 px),
+  `public/images/*_banner_comuni.webp` (2400 px), `public/images/contatti.webp` (1200 px). PNG
+  sources (logos, banners) are encoded at quality 90 or more, photos at 80.
 
 ## Third-party code
 

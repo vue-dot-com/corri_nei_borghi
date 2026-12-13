@@ -171,7 +171,8 @@ def main():
   □ Update prose dates in index.html (e.g. "11 luglio al 29 agosto")
   □ Update specific dates in regolamenti.html (e.g. "sabato 23.08.{old_year}")
   □ Create public/images/{new_year}_tappe_tile.webp
-  □ Create public/images/{new_year}_banner_comuni.webp
+  □ Create public/images/{new_year}_banner_comuni.webp; if its size differs, update its
+    width / height in src/components/sponsor.html
   □ Upload public/files/regulations/{new_year}_circuito.pdf
   □ Update race descriptions with new edition numbers in tappe/{new_year}.json
   □ After adding the tile and, during the season, each cover in

@@ -33,8 +33,10 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
   does, which pages use it, which data it reads. Every function has JSDoc.
 - **Languages:** Italian for everything a visitor reads, for `README.md` and `docs/CONTENT_GUIDE.md`.
   English for code, comments and the other documents.
-- **Images:** after adding a cover, a tappe tile or a course map, run `python tools/optimize-images.py`.
-  It creates the `-480` / `-960` / `-1600` copies and shrinks heavy originals. Data files always point to
+- **Images:** after adding a cover, a tappe tile, a course map, a stage logo, a sponsor image or the
+  banner, run `python tools/optimize-images.py`. It creates the `-480` / `-960` / `-1600` copies (covers,
+  tiles, maps) and re-encodes as real WebP, scaled down, every original that is a renamed JPEG / PNG or
+  too heavy. Data files always point to
   the original file name; only `src/data/hero.json` points to a `-1600` copy.
 
 ## Cache (read before renaming or replacing a file)
@@ -54,7 +56,7 @@ Read first: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the site works),
   `http://localhost:8919/`. Not `python -m http.server`: it sends no cache header and the browser mixes
   new pages with old cached stylesheets and components.
 - Check **all eight pages**, not only the one you changed: they share the stylesheets,
-  `src/javascript/utils.js` and the components. After a CSS change also open `styleguide.html`. Console clean, no failed request, 375 / 768 / 1280 px. The `site-qa` agent does this.
+  `src/javascript/core/` and the components. After a CSS change also open `styleguide.html`. Console clean, no failed request, 375 / 768 / 1280 px. The `site-qa` agent does this.
 - The preview is Python, production is IIS: MIME types and cache headers can only be checked on the live
   site after the deploy.
 
